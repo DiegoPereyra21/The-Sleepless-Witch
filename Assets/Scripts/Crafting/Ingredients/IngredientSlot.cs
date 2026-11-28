@@ -16,6 +16,9 @@ public class IngredientSlot : MonoBehaviour, IDragSource, ICraftingPart
     [SerializeField] private TextMeshPro countLabel;
     [Tooltip("Material del modelo atenuado que queda cuando no hay stock")]
     [SerializeField] private Material emptyMaterial;
+    [Tooltip("Cuánto crece lo que se señala, para verlo mejor")]
+    [SerializeField, Min(1f)] private float hoverScale = 1.3f;
+    [SerializeField, Min(0.01f)] private float hoverTime = 0.12f;
 
     private static readonly Color Available = Color.white;
     private static readonly Color Missing = new Color(1f, 1f, 1f, 0.4f);
@@ -25,6 +28,8 @@ public class IngredientSlot : MonoBehaviour, IDragSource, ICraftingPart
     private Transform emptyVisual;
     private Transform dragged;
     private CraftingService service;
+    private bool pointed;
+    private float zoom;
 
     public ItemKey Key => new ItemKey(item, state);
     public bool CanDrag => Count > 0;
@@ -51,10 +56,32 @@ public class IngredientSlot : MonoBehaviour, IDragSource, ICraftingPart
 
     public void SetHovered(bool hovered)
     {
+        pointed = hovered;
+
         foreach (InteractableOutline outline in outlines)
         {
             if (outline != null) outline.SetHighlighted(hovered);
         }
+    }
+
+    // Lo señalado se agranda; sin stock también, para reconocer qué falta
+    private void Update()
+    {
+        float target = pointed ? 1f : 0f;
+        if (zoom == target) return;
+
+        zoom = Mathf.MoveTowards(zoom, target, Time.deltaTime / hoverTime);
+        ApplyZoom();
+    }
+
+    private void ApplyZoom()
+    {
+        Vector3 scale = Vector3.one * Mathf.Lerp(1f, hoverScale, Mathf.SmoothStep(0f, 1f, zoom));
+
+        foreach (Transform visual in visuals)
+            visual.localScale = scale;
+
+        if (emptyVisual != null) emptyVisual.localScale = scale;
     }
 
     public Transform BeginDrag()
@@ -110,6 +137,7 @@ public class IngredientSlot : MonoBehaviour, IDragSource, ICraftingPart
         }
 
         ShowEmpty(count == 0);
+        ApplyZoom();
 
         if (countLabel != null)
         {

@@ -12,6 +12,7 @@ public class CauldronLadle : MonoBehaviour, IClickTarget
     public event Action Clicked;
 
     public InteractableOutline Outline => outline;
+    public float StirTime => stirTime;
     public string HoverText => GameText.Pick("Revolver y preparar", "Stir and brew");
 
     public void Click() => Clicked?.Invoke();

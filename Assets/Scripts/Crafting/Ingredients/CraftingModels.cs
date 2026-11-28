@@ -40,6 +40,10 @@ public static class CraftingModels
         return root;
     }
 
+    // Alto del modelo en las unidades de su padre
+    public static float HeightOf(Transform model) =>
+        TryGetBounds(model, out Bounds bounds) ? bounds.size.y / model.parent.lossyScale.y : 0f;
+
     // Apaga física y detección: al modelo lo detecta el lugar que lo contiene
     private static void DisableBehaviour(GameObject model)
     {

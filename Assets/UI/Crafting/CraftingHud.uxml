@@ -10,6 +10,7 @@
             <ui:Label name="RecipeTitle" class="recipe__title" />
             <ui:VisualElement name="RecipeRows" />
         </ui:VisualElement>
+        <ui:VisualElement name="CauldronLabels" picking-mode="Ignore" class="screen" style="display: none;" />
         <ui:VisualElement name="PotionTray" picking-mode="Ignore" class="tray" />
         <ui:VisualElement name="PotionReveal" picking-mode="Ignore" class="screen reveal" style="display: none;">
             <ui:VisualElement name="RevealVeil" picking-mode="Ignore" class="screen" />

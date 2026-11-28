@@ -6,6 +6,7 @@ using UnityEngine;
 public class CauldronBrewer : MonoBehaviour, ICraftingPart
 {
     [SerializeField] private CauldronLadle ladle;
+    [SerializeField] private CauldronView cauldron;
     [SerializeField] private PotionShowcase showcase;
 
     public event Action<PotionData> PotionCrafted;
@@ -24,6 +25,7 @@ public class CauldronBrewer : MonoBehaviour, ICraftingPart
         if (!brewing) return;
 
         brewing = false;
+        cauldron.Restore();
         service.EndBusy();
     }
 
@@ -39,7 +41,10 @@ public class CauldronBrewer : MonoBehaviour, ICraftingPart
         brewing = true;
         service.BeginBusy();
 
+        // Solo se hunden si va a salir una poción; si no, quedan a la vista antes de volver a su estante
+        Coroutine swallow = service.HasRecipe() ? StartCoroutine(cauldron.Swallow(ladle.StirTime)) : null;
         yield return ladle.Stir();
+        if (swallow != null) yield return swallow;
 
         PotionData potion = service.Brew();
         if (potion != null)

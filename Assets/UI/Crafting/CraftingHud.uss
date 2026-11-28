@@ -207,6 +207,42 @@
     display: none;
 }
 
+/* Nombre y cantidad de cada ingrediente del caldero, centrados debajo de él */
+.chip {
+    position: absolute;
+    flex-direction: row;
+    align-items: center;
+    max-width: 196px;
+    translate: -50% 0;
+    padding: 2px 12px 3px 4px;
+    background-color: rgba(36, 14, 56, 0.88);
+    border-width: 2px;
+    border-color: rgba(206, 168, 255, 0.75);
+    border-radius: 22px;
+}
+
+.chip__count {
+    min-width: 36px;
+    margin: 0 8px 0 0;
+    padding: 0 6px;
+    font-size: 24px;
+    color: rgb(36, 14, 56);
+    background-color: rgb(255, 214, 74);
+    border-radius: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.chip__name {
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+    font-size: 21px;
+    color: rgb(255, 238, 200);
+    white-space: normal;
+    -unity-font-style: bold;
+}
+
 .tooltip {
     position: absolute;
     padding: 6px 14px;

@@ -18,6 +18,9 @@ public enum BrewFailure
 // Es el único que modifica la despensa y el caldero desde la mesa, y guarda después de cada cambio.
 public class CraftingService
 {
+    // Ingredientes distintos que entran a la vez en el caldero (ninguna receta lleva más)
+    public const int MaxIngredientKinds = 4;
+
     private readonly HomeStorage storage;
     private readonly RecipeBook recipes;
     private int busyCount;
@@ -31,6 +34,7 @@ public class CraftingService
     public event Action<ProcessCheck, TableType> ProcessRejected;
     public event Action<BrewFailure> BrewFailed;
     public event Action<PotionData> PotionBrewed;
+    public event Action CauldronFull;
 
     public ItemContainer Pantry => storage.Pantry;
     public ItemContainer Cauldron => storage.Cauldron;
@@ -42,7 +46,16 @@ public class CraftingService
 
     // ---------- Caldero ----------
 
-    public bool AddToCauldron(ItemKey key) => Move(key, Pantry, Cauldron);
+    public bool AddToCauldron(ItemKey key)
+    {
+        if (Pantry.Has(key) && !Cauldron.Has(key) && Cauldron.Contents.Count >= MaxIngredientKinds)
+        {
+            CauldronFull?.Invoke();
+            return false;
+        }
+
+        return Move(key, Pantry, Cauldron);
+    }
 
     public bool RemoveFromCauldron(ItemKey key) => Move(key, Cauldron, Pantry);
 
@@ -88,6 +101,8 @@ public class CraftingService
         BrewFailed?.Invoke(BrewFailure.EmptyCauldron);
         return false;
     }
+
+    public bool HasRecipe() => recipes.Match(Cauldron.Contents) != null;
 
     // Devuelve la poción creada. Si no coincide ninguna receta, los ingredientes vuelven a la despensa.
     public PotionData Brew()
