@@ -12,7 +12,6 @@ public class CraftingFeedback : MonoBehaviour, ICraftingPart
         service = craftingService;
         service.ProcessRejected += HandleProcessRejected;
         service.BrewFailed += HandleBrewFailed;
-        service.PotionBrewed += HandlePotionBrewed;
     }
 
     private void OnDestroy()
@@ -21,7 +20,6 @@ public class CraftingFeedback : MonoBehaviour, ICraftingPart
 
         service.ProcessRejected -= HandleProcessRejected;
         service.BrewFailed -= HandleBrewFailed;
-        service.PotionBrewed -= HandlePotionBrewed;
     }
 
     private void HandleProcessRejected(ProcessCheck reason, TableType station)
@@ -48,9 +46,6 @@ public class CraftingFeedback : MonoBehaviour, ICraftingPart
             ? GameText.Pick("El caldero está vacío.", "The cauldron is empty.")
             : GameText.Pick("Ninguna receta coincide con los ingredientes en el caldero.", "No recipe matches what's in the cauldron."));
     }
-
-    private void HandlePotionBrewed(PotionData potion) =>
-        Say(GameText.Pick($"Creaste: {potion.DisplayName}", $"You brewed: {potion.DisplayName}"));
 
     private void Say(string message)
     {

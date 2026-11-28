@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 6178183304683227681}
   - component: {fileID: 8044246069514368758}
   - component: {fileID: 3222825686491784406}
+  - component: {fileID: 5120736648813905217}
+  - component: {fileID: 5120736648813905218}
   m_Layer: 0
   m_Name: InterfazMesa
   m_TagString: Untagged
@@ -86,6 +88,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PointerTooltipUI
   pointer: {fileID: 6658337337038077871}
   offset: {x: 18, y: 18}
+--- !u!114 &5120736648813905217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 32029641038013633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 745becf8b9d24a0b8c4fdf98eb1f0bf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PotionRevealUI
+  sparkleCount: 26
+  fadeIn: 0.7
+  letterDelay: 0.045
+  letterFade: 0.5
+  cornerScale: 0.28
+--- !u!114 &5120736648813905218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 32029641038013633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 927960309e0a40369f4f35416e6ff99b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PotionTrayUI
+  maxNamed: 6
 --- !u!1 &39247506146750091
 GameObject:
   m_ObjectHideFlags: 0
@@ -5206,11 +5238,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 581e8adbdbe81ab4d9560362ce0d4b2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PotionShowcase
-  potionSize: 1.5
-  duration: 2.5
-  swayAngle: 12
-  swaySpeed: 3
-  shrinkDuration: 0.4
+  reveal: {fileID: 5120736648813905217}
+  tray: {fileID: 5120736648813905218}
+  screenPoint: {x: 0.5, y: 0.6}
+  screenHeight: 0.5
+  closeness: 0.45
+  lightColor: {r: 1, g: 0.9, b: 0.82, a: 1}
+  lightIntensity: 6
+  riseDuration: 0.9
+  duration: 2.6
+  flightDuration: 1
+  swayAngle: 8
+  swaySpeed: 1.8
+  turnAngle: 30
+  floatHeight: 0.025
 --- !u!1 &2966412840007259894
 GameObject:
   m_ObjectHideFlags: 0

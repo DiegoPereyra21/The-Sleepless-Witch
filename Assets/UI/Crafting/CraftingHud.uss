@@ -90,6 +90,123 @@
     color: rgb(255, 128, 110);
 }
 
+/* Presentación de la poción recién creada */
+.reveal {
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/JimNightshade-Regular.ttf?fileID=12800000&guid=18f4c9b27a364ec4582c28b0363973e9&type=3#JimNightshade-Regular");
+}
+
+.reveal__sparkle {
+    position: absolute;
+    -unity-background-image-tint-color: rgb(255, 236, 205);
+}
+
+.reveal__banner {
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    top: 66%;
+    align-items: center;
+}
+
+.reveal__halo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -60px;
+    bottom: -70px;
+    -unity-background-image-tint-color: rgba(78, 34, 128, 0.95);
+}
+
+.reveal__bar {
+    flex-direction: row;
+    align-items: center;
+}
+
+.reveal__star {
+    width: 38px;
+    height: 38px;
+    margin-left: 18px;
+    margin-right: 18px;
+}
+
+.reveal__caption {
+    font-size: 52px;
+    color: rgb(220, 198, 255);
+    text-shadow: 0 0 10px rgb(120, 70, 200);
+}
+
+.reveal__name {
+    margin-top: -14px;
+    font-size: 132px;
+    color: rgb(255, 238, 200);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(112, 58, 168);
+    text-shadow: 0 0 24px rgb(196, 134, 255);
+}
+
+/* Pociones hechas: de a tres desde la esquina y después hacia la izquierda, sin tapar la mesa */
+.tray {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    height: 206px;
+    width: 1100px;
+    flex-direction: column-reverse;
+    flex-wrap: wrap-reverse;
+    align-content: flex-start;
+    align-items: flex-start;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/JimNightshade-Regular.ttf?fileID=12800000&guid=18f4c9b27a364ec4582c28b0363973e9&type=3#JimNightshade-Regular");
+}
+
+.tray__card {
+    flex-direction: row;
+    align-items: center;
+    margin: 6px 0 0 10px;
+    padding: 3px 20px 3px 8px;
+    background-color: rgba(36, 14, 56, 0.82);
+    border-width: 2px;
+    border-color: rgba(206, 168, 255, 0.75);
+    border-radius: 30px;
+    transition-property: opacity, scale;
+    transition-duration: 0.35s;
+    transition-timing-function: ease-out;
+}
+
+.tray__card--held {
+    opacity: 0;
+    scale: 0.8 0.8;
+    transition-duration: 0s;
+}
+
+.tray__icon {
+    width: 50px;
+    height: 50px;
+    margin-right: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.tray__name {
+    margin: 0;
+    padding: 0;
+    font-size: 31px;
+    color: rgb(255, 238, 200);
+    text-shadow: 0 0 8px rgb(150, 95, 220);
+}
+
+.tray--compact .tray__card {
+    padding: 3px 8px;
+}
+
+.tray--compact .tray__icon {
+    margin-right: 0;
+}
+
+.tray--compact .tray__name {
+    display: none;
+}
+
 .tooltip {
     position: absolute;
     padding: 6px 14px;
