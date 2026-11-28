@@ -31,7 +31,11 @@ public class CraftingTable : MonoBehaviour
 
     private void Start()
     {
-        Service = new CraftingService(HomeStorage.Instance, new RecipeBook(GameDatabase.Instance.Potions));
+        Service = new CraftingService(HomeStorage.Instance, new RecipeBook(GameDatabase.Instance.Potions))
+        {
+            // En el tutorial no se puede volver a juntar: perderlos lo dejaría trabado
+            SpoilsWrongMix = !TutorialModeFlag.IsActive
+        };
 
         foreach (ICraftingPart part in GetComponentsInChildren<ICraftingPart>(true))
             part.Bind(Service);

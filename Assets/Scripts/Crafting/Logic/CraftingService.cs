@@ -25,6 +25,9 @@ public class CraftingService
     private readonly RecipeBook recipes;
     private int busyCount;
 
+    // Preparar una mezcla que no es receta arruina los ingredientes. En false no deja prepararla
+    public bool SpoilsWrongMix { get; set; } = true;
+
     public CraftingService(HomeStorage storage, RecipeBook recipes)
     {
         this.storage = storage;
@@ -96,15 +99,21 @@ public class CraftingService
 
     public bool CanBrew()
     {
-        if (!Cauldron.IsEmpty) return true;
+        if (Cauldron.IsEmpty)
+        {
+            BrewFailed?.Invoke(BrewFailure.EmptyCauldron);
+            return false;
+        }
 
-        BrewFailed?.Invoke(BrewFailure.EmptyCauldron);
+        if (SpoilsWrongMix || HasRecipe()) return true;
+
+        BrewFailed?.Invoke(BrewFailure.NoRecipe);
         return false;
     }
 
     public bool HasRecipe() => recipes.Match(Cauldron.Contents) != null;
 
-    // Devuelve la poción creada. Si no coincide ninguna receta, los ingredientes vuelven a la despensa.
+    // Devuelve la poción creada. Si no coincide ninguna receta devuelve null y se pierden los ingredientes.
     public PotionData Brew()
     {
         if (!CanBrew()) return null;
@@ -113,7 +122,7 @@ public class CraftingService
 
         if (potion == null)
         {
-            storage.ReturnCauldronToPantry();
+            Cauldron.Clear();
             storage.Save();
             BrewFailed?.Invoke(BrewFailure.NoRecipe);
             return null;

@@ -46,6 +46,16 @@ public class CauldronView : MonoBehaviour, IPointerTarget, IDropTarget, ICraftin
     public float ItemSize => itemSize;
     public bool IsSwallowing { get; private set; }
 
+    // Disco blanco difuminado de 1 unidad, para resplandores y efectos
+    public Sprite SoftCircle
+    {
+        get
+        {
+            if (auraSprite == null) CreateAuraSprite();
+            return auraSprite;
+        }
+    }
+
     public void Bind(CraftingService craftingService)
     {
         service = craftingService;

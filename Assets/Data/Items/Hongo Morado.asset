@@ -25,3 +25,4 @@ MonoBehaviour:
   processedName: Hongo Morado Polvo
   processedIcon: {fileID: 21300000, guid: dbe06d47e538973408305051d072894e, type: 3}
   processedModel: {fileID: 6306181808556498813, guid: 66f50df8f0fc7b140a871fe0f160a77f, type: 3}
+  processedTableScale: 0.76

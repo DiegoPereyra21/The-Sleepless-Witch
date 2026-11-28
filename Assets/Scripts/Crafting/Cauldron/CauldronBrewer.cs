@@ -2,12 +2,15 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-// Secuencia de preparar: revolver, resolver la receta y mostrar la poción
+// Secuencia de preparar: revolver, resolver la receta y mostrar la poción, o el fallo
 public class CauldronBrewer : MonoBehaviour, ICraftingPart
 {
     [SerializeField] private CauldronLadle ladle;
     [SerializeField] private CauldronView cauldron;
     [SerializeField] private PotionShowcase showcase;
+    [SerializeField] private CauldronEffects effects;
+    [Tooltip("Segundos entre el estallido y la aparición de la poción")]
+    [SerializeField, Min(0f)] private float revealDelay = 0.6f;
 
     public event Action<PotionData> PotionCrafted;
 
@@ -25,6 +28,8 @@ public class CauldronBrewer : MonoBehaviour, ICraftingPart
         if (!brewing) return;
 
         brewing = false;
+        StopAllCoroutines(); // desactivar solo el componente no las corta
+        effects.Stop();
         cauldron.Restore();
         service.EndBusy();
     }
@@ -41,14 +46,29 @@ public class CauldronBrewer : MonoBehaviour, ICraftingPart
         brewing = true;
         service.BeginBusy();
 
-        // Solo se hunden si va a salir una poción; si no, quedan a la vista antes de volver a su estante
-        Coroutine swallow = service.HasRecipe() ? StartCoroutine(cauldron.Swallow(ladle.StirTime)) : null;
+        Coroutine swallow = StartCoroutine(cauldron.Swallow(ladle.StirTime));
         yield return ladle.Stir();
-        if (swallow != null) yield return swallow;
+        yield return swallow;
 
-        PotionData potion = service.Brew();
-        if (potion != null)
-            yield return showcase.Play(potion);
+        bool succeeds = service.HasRecipe();
+        yield return effects.Rumble(succeeds);
+
+        PotionData potion = null;
+
+        if (succeeds)
+        {
+            effects.Burst();
+            yield return new WaitForSeconds(revealDelay);
+
+            potion = service.Brew();
+            if (potion != null) yield return showcase.Play(potion);
+        }
+        else
+        {
+            service.Brew();
+            effects.Burst();
+            yield return effects.FloatSkull();
+        }
 
         brewing = false;
         service.EndBusy();

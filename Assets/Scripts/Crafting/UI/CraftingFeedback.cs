@@ -44,9 +44,12 @@ public class CraftingFeedback : MonoBehaviour, ICraftingPart
 
     private void HandleBrewFailed(BrewFailure reason)
     {
-        Say(reason == BrewFailure.EmptyCauldron
-            ? GameText.Pick("El caldero está vacío.", "The cauldron is empty.")
-            : GameText.Pick("Ninguna receta coincide con los ingredientes en el caldero.", "No recipe matches what's in the cauldron."));
+        if (reason == BrewFailure.EmptyCauldron)
+            Say(GameText.Pick("El caldero está vacío.", "The cauldron is empty."));
+        else if (service.SpoilsWrongMix)
+            Say(GameText.Pick("No era ninguna receta... se arruinaron los ingredientes.", "That was no recipe... the ingredients are ruined."));
+        else
+            Say(GameText.Pick("Ninguna receta coincide con los ingredientes en el caldero.", "No recipe matches what's in the cauldron."));
     }
 
     private void HandleCauldronFull() => Say(GameText.Pick(

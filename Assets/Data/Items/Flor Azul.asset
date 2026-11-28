@@ -25,3 +25,4 @@ MonoBehaviour:
   processedName: Flor Azul Polvo
   processedIcon: {fileID: 21300000, guid: 127132a622cbdf74bb750f5959ba9b39, type: 3}
   processedModel: {fileID: 6306181808556498813, guid: 4ec71a3ebe7218849bc21a51d250d89e, type: 3}
+  processedTableScale: 0.76

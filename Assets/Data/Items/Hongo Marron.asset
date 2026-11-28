@@ -24,3 +24,4 @@ MonoBehaviour:
   processedName: Hongo Marron Polvo
   processedIcon: {fileID: 21300000, guid: 2fa1ec7c39fbd094e8aa4fdc90e583d7, type: 3}
   processedModel: {fileID: 6306181808556498813, guid: 133c881e3aae1e541b499433f12bc643, type: 3}
+  processedTableScale: 0.76

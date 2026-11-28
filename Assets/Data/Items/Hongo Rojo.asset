@@ -24,3 +24,4 @@ MonoBehaviour:
   processedName: Hongo Rojo Polvo
   processedIcon: {fileID: 21300000, guid: 97c8b8be6ddcfb3419f30e930d0ece96, type: 3}
   processedModel: {fileID: 6306181808556498813, guid: 8c3585dc399756e4e953e7bcd07f41c3, type: 3}
+  processedTableScale: 0.76

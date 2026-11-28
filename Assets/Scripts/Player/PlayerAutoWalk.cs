@@ -158,8 +158,9 @@ public class PlayerAutoWalk : MonoBehaviour
         Begin(doorSpeed);
         Vector3 feet = transform.position - pivotOffset;
 
-        // La puerta se abre alejándose de Faunita; ella arranca un instante después
-        // y el círculo se cierra mientras cruza
+        // La puerta se abre alejándose de Faunita (al entrar hacia adentro, al salir hacia afuera);
+        // ella arranca un instante después y el círculo se cierra mientras cruza
+        bool outward = !entering;
         Vector3 target = OnGround(from.door.position);
         Vector3 towardsDoor = Flat(from.door.position - from.end.position);
         float walkDelay = passage.SwingTime * 0.4f;
@@ -168,7 +169,7 @@ public class PlayerAutoWalk : MonoBehaviour
 
         for (float time = 0f; time < closeDelay + closeTime || feet != target; time += Time.deltaTime)
         {
-            passage.SetOpen(time / passage.SwingTime, !entering);
+            passage.SetOpen(time / passage.SwingTime, outward);
 
             Vector3 remaining = Flat(target - feet);
             Vector3 facing = remaining.magnitude > 0.5f ? remaining : towardsDoor;
@@ -184,9 +185,9 @@ public class PlayerAutoWalk : MonoBehaviour
         ShowIris(1f, feet);
         yield return null;
 
-        // Con la pantalla en negro aparece del otro lado, en el vano, con la puerta abierta detrás
-        passage.SetOpen(1f, entering);
-        feet = OnGround(to.door.position);
+        // Con la pantalla en negro aparece del otro lado, junto al vano, con la puerta abierta detrás
+        passage.SetOpen(1f, outward);
+        feet = OnGround(Vector3.MoveTowards(to.door.position, to.end.position, to.arrivalGap));
         Vector3 doorway = feet;
         target = OnGround(to.end.position);
         Vector3 heading = Flat(target - feet);
@@ -209,14 +210,14 @@ public class PlayerAutoWalk : MonoBehaviour
 
             if (feet == target || Flat(feet - doorway).magnitude > DoorClearance)
                 shut = Mathf.MoveTowards(shut, 1f, Time.deltaTime / passage.SwingTime);
-            passage.SetOpen(1f - shut, entering);
+            passage.SetOpen(1f - shut, outward);
 
             Follow(to.camera, feet, cameraTransition);
             ShowIris(1f - time / openTime, feet);
             yield return null;
         }
 
-        passage.SetOpen(0f, entering);
+        passage.SetOpen(0f, outward);
         End(heading, cameraTransition, onArrived);
     }
 

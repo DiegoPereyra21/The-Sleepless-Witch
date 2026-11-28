@@ -17,7 +17,9 @@ public class IngredientSlot : MonoBehaviour, IDragSource, ICraftingPart
     [Tooltip("Material del modelo atenuado que queda cuando no hay stock")]
     [SerializeField] private Material emptyMaterial;
     [Tooltip("Cuánto crece lo que se señala, para verlo mejor")]
-    [SerializeField, Min(1f)] private float hoverScale = 1.3f;
+    [SerializeField, Min(1f)] private float hoverScale = 1.15f;
+    [Tooltip("Cuánto se acerca a la cámara lo que se señala, para que el estante de arriba no lo tape")]
+    [SerializeField, Min(0f)] private float hoverPull = 1.5f;
     [SerializeField, Min(0.01f)] private float hoverTime = 0.12f;
 
     private static readonly Color Available = Color.white;
@@ -76,12 +78,30 @@ public class IngredientSlot : MonoBehaviour, IDragSource, ICraftingPart
 
     private void ApplyZoom()
     {
-        Vector3 scale = Vector3.one * Mathf.Lerp(1f, hoverScale, Mathf.SmoothStep(0f, 1f, zoom));
+        float eased = Mathf.SmoothStep(0f, 1f, zoom);
+        Vector3 scale = Vector3.one * Mathf.Lerp(1f, hoverScale, eased);
 
-        foreach (Transform visual in visuals)
-            visual.localScale = scale;
+        for (int i = 0; i < visuals.Count && i < places.Length; i++)
+        {
+            visuals[i].localScale = scale;
+            visuals[i].localPosition = Pulled(places[i], eased);
+        }
 
-        if (emptyVisual != null) emptyVisual.localScale = scale;
+        if (emptyVisual != null)
+        {
+            emptyVisual.localScale = scale;
+            emptyVisual.localPosition = Pulled(places.Length > 0 ? places[0] : Vector3.zero, eased);
+        }
+    }
+
+    // El lugar acercado a la cámara por su línea de visión: en pantalla casi no se corre
+    private Vector3 Pulled(Vector3 place, float amount)
+    {
+        Camera view = Camera.main;
+        if (amount <= 0f || view == null) return place;
+
+        Vector3 towards = (view.transform.position - transform.TransformPoint(place)).normalized;
+        return place + transform.InverseTransformVector(towards * (hoverPull * amount));
     }
 
     public Transform BeginDrag()
@@ -131,7 +151,6 @@ public class IngredientSlot : MonoBehaviour, IDragSource, ICraftingPart
             visuals[i].gameObject.SetActive(visible);
             if (!visible) continue;
 
-            visuals[i].localPosition = places[i];
             InteractableOutline outline = visuals[i].GetComponentInChildren<InteractableOutline>();
             if (outline != null) outlines.Add(outline);
         }
@@ -153,7 +172,6 @@ public class IngredientSlot : MonoBehaviour, IDragSource, ICraftingPart
             emptyVisual = CraftingModels.Create(Key, transform, itemSize);
             if (emptyVisual == null) return;
 
-            emptyVisual.localPosition = places.Length > 0 ? places[0] : Vector3.zero;
             Dim(emptyVisual);
         }
 
