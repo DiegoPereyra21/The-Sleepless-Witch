@@ -5,24 +5,18 @@ using UnityEngine.UIElements;
 [RequireComponent(typeof(UIDocument))]
 public class CompassUI : MonoBehaviour
 {
-    [Header("Jugador")]
-    [SerializeField] private Transform playerTransform;
+    [Header("Camara")]
+    [SerializeField] private Camera targetCamera;
 
-    [Header("Configuración")]
+    [Header("Configuracion")]
     [SerializeField] private float degreesVisibleEachSide = 90f;
 
-    // Norte definido según tu antiguo NorthReference
     private const float NORTH_ROTATION_Y = -42.68f;
 
     private UIDocument uiDocument;
-
     private VisualElement compassViewport;
-    private VisualElement compassContent;
-
     private DirectionElement[] directions;
-
-    private bool initialized = false;
-
+    private bool initialized;
 
     private class DirectionElement
     {
@@ -36,25 +30,24 @@ public class CompassUI : MonoBehaviour
         }
     }
 
-
     private void Awake()
     {
         // Hace que el Compass sobreviva al cambiar de escena
         DontDestroyOnLoad(gameObject);
 
         uiDocument = GetComponent<UIDocument>();
-    }
 
+        if (targetCamera == null)
+            targetCamera = Camera.main;
+    }
 
     private void OnEnable()
     {
         StartCoroutine(InitializeCompass());
     }
 
-
     private IEnumerator InitializeCompass()
     {
-        // Esperamos un frame para que UI Toolkit construya la interfaz
         yield return null;
 
         if (initialized)
@@ -62,7 +55,7 @@ public class CompassUI : MonoBehaviour
 
         if (uiDocument == null)
         {
-            Debug.LogError("CompassUI: No se encontró UIDocument.");
+            Debug.LogError("CompassUI: No se encontro UIDocument.");
             yield break;
         }
 
@@ -74,24 +67,13 @@ public class CompassUI : MonoBehaviour
             yield break;
         }
 
-
         compassViewport = root.Q<VisualElement>("CompassViewport");
 
         if (compassViewport == null)
         {
-            Debug.LogError("CompassUI: No encontré CompassViewport.");
+            Debug.LogError("CompassUI: No encontre CompassViewport.");
             yield break;
         }
-
-
-        compassContent = root.Q<VisualElement>("CompassContent");
-
-        if (compassContent == null)
-        {
-            Debug.LogError("CompassUI: No encontré CompassContent.");
-            yield break;
-        }
-
 
         directions = new DirectionElement[]
         {
@@ -107,128 +89,78 @@ public class CompassUI : MonoBehaviour
 
         initialized = true;
 
-        Debug.Log("🧭 Compass inicializada correctamente.");
+        Debug.Log("CompassUI: Brújula inicializada.");
     }
-
 
     private void Update()
     {
         if (!initialized)
             return;
 
-        // Si todavía no existe el jugador, intentamos encontrarlo
-        if (playerTransform == null)
-        {
-            FindPlayer();
+        if (targetCamera == null)
+            targetCamera = Camera.main;
 
-            // Todavía no apareció el jugador
-            if (playerTransform == null)
-                return;
-        }
-
-
-        if (compassViewport == null || directions == null)
+        if (targetCamera == null || compassViewport == null)
             return;
 
+        if (GameProgressManager.Instance != null &&
+            !GameProgressManager.Instance.IsOutside)
+        {
+            compassViewport.style.display = DisplayStyle.None;
+            return;
+        }
+
+        compassViewport.style.display = DisplayStyle.Flex;
 
         float width = compassViewport.resolvedStyle.width;
         float height = compassViewport.resolvedStyle.height;
 
-        if (width <= 0 || height <= 0)
+        if (width <= 0f || height <= 0f)
             return;
 
+        Vector3 cameraForward = targetCamera.transform.forward;
+        cameraForward.y = 0f;
 
-        // Dirección del Norte usando la antigua rotación
-        Vector3 northDirection =
-            Quaternion.Euler(0f, NORTH_ROTATION_Y, 0f) * Vector3.forward;
+        if (cameraForward.sqrMagnitude < 0.001f)
+        {
+            cameraForward = targetCamera.transform.up;
+            cameraForward.y = 0f;
+        }
 
-
-        // Dirección horizontal del jugador
-        Vector3 playerForward = playerTransform.forward;
-        playerForward.y = 0f;
-
-        if (playerForward.sqrMagnitude < 0.001f)
+        if (cameraForward.sqrMagnitude < 0.001f)
             return;
 
-        playerForward.Normalize();
+        cameraForward.Normalize();
 
+        Vector3 northDirection = Quaternion.Euler(0f, NORTH_ROTATION_Y, 0f) * Vector3.forward;
 
-        // Ángulo del jugador respecto al Norte
-        float playerAngle = Vector3.SignedAngle(
-            northDirection,
-            playerForward,
-            Vector3.up
-        );
+        float cameraAngle = Vector3.SignedAngle(northDirection, cameraForward, Vector3.up);
 
-        playerAngle = Mathf.Repeat(playerAngle, 360f);
+        cameraAngle = Mathf.Repeat(cameraAngle, 360f);
 
-
-        // Actualizamos cada dirección
         foreach (DirectionElement direction in directions)
         {
             if (direction.element == null)
                 continue;
 
+            float difference = Mathf.DeltaAngle(cameraAngle, direction.angle);
 
-            float difference = Mathf.DeltaAngle(
-                playerAngle,
-                direction.angle
-            );
+            bool visible = Mathf.Abs(difference) <= degreesVisibleEachSide;
 
-
-            // ¿Está dentro del rango visible?
-            bool visible =
-                Mathf.Abs(difference) <= degreesVisibleEachSide;
-
-
-            direction.element.style.display =
-                visible
-                    ? DisplayStyle.Flex
-                    : DisplayStyle.None;
-
+            direction.element.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
 
             if (!visible)
                 continue;
 
+            float normalized = difference / degreesVisibleEachSide;
 
-            // Convertimos la diferencia angular
-            // en posición horizontal
-            float normalized =
-                difference / degreesVisibleEachSide;
-
-
-            float xPosition =
-                width * 0.5f +
-                normalized * width * 0.5f;
-
+            float xPosition = width * 0.5f + normalized * width * 0.5f;
 
             direction.element.style.left = xPosition;
 
+            direction.element.style.translate = new Translate(new Length(-50, LengthUnit.Percent), new Length(-50, LengthUnit.Percent));
 
-            // Centramos horizontalmente la letra
-            direction.element.style.translate =
-                new Translate(
-                    new Length(-50, LengthUnit.Percent),
-                    new Length(-50, LengthUnit.Percent)
-                );
-
-
-            // Centro vertical
             direction.element.style.top = height * 0.5f;
-        }
-    }
-
-
-    private void FindPlayer()
-    {
-        GameObject player =
-            GameObject.FindGameObjectWithTag("Player");
-
-        if (player != null)
-        {
-            playerTransform = player.transform;
-
-            Debug.Log("🧭 Compass: Player encontrado.");
         }
     }
 }
