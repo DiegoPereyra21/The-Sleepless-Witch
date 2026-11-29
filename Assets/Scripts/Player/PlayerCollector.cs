@@ -1,5 +1,5 @@
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Game.Collectibles;
 //para q el player al apretar "E" agfgarre directamente el hongo, hada o baya o lo que sea
 public class PlayerCollector : MonoBehaviour
@@ -16,44 +16,21 @@ public class PlayerCollector : MonoBehaviour
     // Sonido de pickup
     [SerializeField] private AK.Wwise.Event pickupEvent;
 
-    [SerializeField] private float pickupDelay = 0.2f; //tiempo para que la animación de agacharse se asiente antes de soltar el item en el canasto
-    [SerializeField] private float dropPauseDuration = 0.15f; //pausa la animación mientras el item cae al canasto
+    [SerializeField] private float pickupDelay = 0.2f; //tiempo para que la animación de agacharse se asiente antes de que el item salga volando al canasto
 
     public bool CollectionBlocked { get; set; }
-    private InputAction interactAction;
-    private void Awake()
-    {
-        interactAction = GetComponent<PlayerInput>().actions["Interact"];
-    }
-
-    private Collectible currentHighlighted;
-
-    private void Update()
-    {
-        Collectible nearest = FindNearestCollectible();
-
-        if (nearest != currentHighlighted)
-        {
-            if (currentHighlighted != null)
-                currentHighlighted.SetHighlighted(false);
-
-            if (nearest != null)
-                nearest.SetHighlighted(true);
-
-            currentHighlighted = nearest;
-        }
-    }
-
-    private void OnEnable() => interactAction.performed += OnInteract;
-    private void OnDisable() => interactAction.performed -= OnInteract;
-    private void OnInteract(InputAction.CallbackContext ctx)
+    public void Collect(Collectible target)
     {
         if (basketDisplay.IsOpen) return;
         if (playerMovement.IsPickupInProgress) return;
-        if (inventory.IsFull) return;
-
-        Collectible target = FindNearestCollectible();
         if (target == null || target.IsCollected) return;
+
+        // se revisa antes de agarrarlo, para no hacer desaparecer algo que no entra
+        if (!inventory.Container.CanAdd(ItemKey.Raw(target.Item), target.Value))
+        {
+            DialogueUI.Instance.ShowMessage("Ofelia", "No me entra nada más en el canasto.");
+            return;
+        }
 
         if (!GameProgressManager.Instance.IsNightActive)
         {
@@ -66,6 +43,10 @@ public class PlayerCollector : MonoBehaviour
             DialogueUI.Instance.ShowMessage("Ofelia", "Todavía no acepté todos los pedidos, mejor reviso el buzón primero.");
             return;
         }
+
+        // el hada deja de escapar apenas se la agarra
+        if (target.TryGetComponent(out FairyHover fairy))
+            fairy.Catch();
 
         playerMovement.FreezeMovement(target.FreezeDuration);
         animator.SetTrigger("Interact");
@@ -80,6 +61,7 @@ public class PlayerCollector : MonoBehaviour
 
         ItemData item = target.Item;
         int value = target.Value;
+        Vector3 from = VisibleCenter(target);
 
         target.Collect(() =>
         {
@@ -87,36 +69,29 @@ public class PlayerCollector : MonoBehaviour
 
             if (!inventory.TryAdd(item, value)) return;
 
-            for (int i = 0; i < value; i++)
-                basketDisplay.Drop(item);
+            // lo que se "chupa" sale desde donde terminó; los árboles y arbustos sueltan desde su follaje
+            Vector3 origin = target.ConsumedOnCollect ? target.transform.position : from;
 
-            StartCoroutine(PauseAnimatorBriefly());
+            for (int i = 0; i < value; i++)
+                basketDisplay.Drop(item, origin);
         });
     }
 
-    private System.Collections.IEnumerator PauseAnimatorBriefly()
+    private static Vector3 VisibleCenter(Collectible target)
     {
-        animator.speed = 0f;
-        yield return new WaitForSeconds(dropPauseDuration);
-        animator.speed = 1f;
+        Renderer part = target.GetComponentInChildren<Renderer>();
+        return part != null ? part.bounds.center : target.transform.position;
     }
 
     //hace como un collider frente al player para que "agarre" lo que tenga al frente suyo(luego tengo q hacer un inventario en el player para q los "guarde")
-    private Collectible FindNearestCollectible()
+    public void AddNearby(List<Interactable> results)
     {
         Collider[] hits = Physics.OverlapSphere(transform.position, collectRadius, collectibleLayer);
-        Collectible nearest = null;
-        float minDist = float.MaxValue;
 
         foreach (var hit in hits)
         {
             if (hit.TryGetComponent(out Collectible c))
-            {
-                float dist = Vector3.Distance(transform.position, hit.transform.position);
-                if (dist < minDist) { minDist = dist; nearest = c; }
-            }
+                results.Add(c);
         }
-
-        return nearest;
     }
 }

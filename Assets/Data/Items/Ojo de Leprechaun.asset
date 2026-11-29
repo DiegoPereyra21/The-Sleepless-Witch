@@ -20,7 +20,7 @@ MonoBehaviour:
   isKeyItem: 1
   rawIcon: {fileID: 21300000, guid: dd1ef966fbfb16649883561f091286bf, type: 3}
   rawModel: {fileID: 6493264391912842508, guid: acbec884eed54304e8dd9e29f8fe555e, type: 3}
-  basketScale: 0.6
+  basketScale: 1
   processedName: 
   processedIcon: {fileID: 0}
   processedModel: {fileID: 0}

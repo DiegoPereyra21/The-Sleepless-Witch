@@ -20,7 +20,8 @@ MonoBehaviour:
   isKeyItem: 0
   rawIcon: {fileID: 21300000, guid: 3e8d3a59c6a9e4740852665e573535ff, type: 3}
   rawModel: {fileID: 7255502035055602732, guid: 297cda47cf4f2f24bbdbd8b9c9b4360d, type: 3}
-  basketScale: 0.68
+  basketScale: 1
   processedName: Flor Blanca Polvo
   processedIcon: {fileID: 21300000, guid: 79f325906a42a68418bbb4cdb1af3051, type: 3}
   processedModel: {fileID: 6306181808556498813, guid: 30a6335083ddc0a4e88f274a8a95c378, type: 3}
+  processedTableScale: 0.76

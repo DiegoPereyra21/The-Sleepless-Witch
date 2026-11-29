@@ -46,14 +46,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasketDisplay
   playerInput: {fileID: 0}
   playerMovement: {fileID: 0}
-  cameraTransition: {fileID: 0}
-  dropPoint: {fileID: 0}
-  spawnHorizontalSpread: 0.24
-  spawnHeight: 0.28
-  settleDelay: 0.5
   inventory: {fileID: 0}
   basketItemLayer:
     serializedVersion: 2
     m_Bits: 512
-  basketViewAnchor: {fileID: 0}
   basketRoot: {fileID: 0}
+  basket: {fileID: 0}
+  sparkles: {fileID: 0}
+  contents: {fileID: 0}
+  area: {x: 2.62, y: 1.62}
+  columns: 6
+  rows: 4
+  rowStep: 0.15
+  fill: 1.12
+  maxItemHeight: 0.55
+  flightTime: 1.2
+  flightArc: 6
+  flightBow: 5
+  flightScale: 4.5
+  flightGap: 0.15
+  rearrangeTime: 0.25
+  hoverLift: 0.18
+  openLean: 22
