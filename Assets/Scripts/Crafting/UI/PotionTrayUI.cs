@@ -116,7 +116,7 @@ public class PotionTrayUI : MonoBehaviour
         }
     }
 
-    // El dibujo es un paquete atado, con la poción de etiqueta
+    // El dibujo es la caja de la mesa, atada y lacrada, con la poción de etiqueta
     private static VisualElement CreateParcelCard(PotionData potion)
     {
         VisualElement card = CreateCard(potion);
@@ -128,23 +128,13 @@ public class PotionTrayUI : MonoBehaviour
         icon.style.backgroundImage = StyleKeyword.Null;
         icon.AddToClassList("parcel");
 
-        icon.Add(Part("parcel__box"));
-        icon.Add(Part("parcel__string-across"));
-        icon.Add(Part("parcel__string-down"));
-
-        VisualElement tag = Part("parcel__tag");
+        VisualElement tag = new VisualElement { pickingMode = PickingMode.Ignore };
+        tag.AddToClassList("parcel__tag");
         if (image != null)
             tag.style.backgroundImage = new StyleBackground(image);
         icon.Add(tag);
 
         return card;
-    }
-
-    private static VisualElement Part(string className)
-    {
-        VisualElement part = new VisualElement { pickingMode = PickingMode.Ignore };
-        part.AddToClassList(className);
-        return part;
     }
 
     private static VisualElement CreateCard(PotionData potion)

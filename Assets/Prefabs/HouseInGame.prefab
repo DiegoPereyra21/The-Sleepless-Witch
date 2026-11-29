@@ -12771,15 +12771,17 @@ MonoBehaviour:
   packagePrefab: {fileID: 4393807573842773767, guid: 6f8e58ce1337bba478210dde96616550, type: 3}
   surface: {fileID: 4079888944085327557}
   tray: {fileID: 5120736648813905218}
-  size: 1.45
-  potionScale: 0.56
+  size: 1.575
+  potionScale: 0.55
+  potionLie: {x: 14, y: 8}
+  boxTurn: 45
   tableProps:
   - {fileID: 320922981616509108}
   - {fileID: 6613167009364299381}
   - {fileID: 3963739303200964976}
   - {fileID: 4479994060644751743}
   - {fileID: 1442700270940544030}
-  orbitRadius: 1.8
+  orbitRadius: 1.65
   lightColor: {r: 1, g: 0.86, b: 0.68, a: 1}
   lightIntensity: 16
   sparkleColor: {r: 1, g: 0.86, b: 0.5, a: 1}

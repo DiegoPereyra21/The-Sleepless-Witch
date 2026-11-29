@@ -1,9 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// La poción que se empaqueta sola: llega el papel, se arma la caja, entra la poción,
-// se tapa, se ata y el paquete vuela a la esquina
+// La poción que se empaqueta sola: llega el papel, se arma la caja, entra la poción, se cierra,
+// se envuelve, se ata, se lacra y el paquete vuela a la esquina
 public class PackingShow : MonoBehaviour
 {
     [SerializeField] private PackageModel packagePrefab;
@@ -12,16 +13,20 @@ public class PackingShow : MonoBehaviour
     [SerializeField] private PotionTrayUI tray;
 
     [Header("Medidas (unidades de mundo)")]
-    [Tooltip("Ancho de la caja")]
-    [SerializeField, Min(0.1f)] private float size = 1.1f;
-    [Tooltip("Alto de la poción respecto del ancho de la caja")]
-    [SerializeField, Range(0.2f, 1.5f)] private float potionScale = 0.75f;
+    [Tooltip("Largo de la caja")]
+    [SerializeField, Min(0.1f)] private float size = 1.575f;
+    [Tooltip("Largo de la poción, que va acostada, respecto del largo de la caja")]
+    [SerializeField, Range(0.2f, 1.5f)] private float potionScale = 0.55f;
+    [Tooltip("Cómo queda acostada: giro sobre la mesa y cuánto levanta el pico, en grados")]
+    [SerializeField] private Vector2 potionLie = new Vector2(14f, 8f);
+    [Tooltip("Giro de la caja sobre la mesa, para que la cámara la vea de tres cuartos")]
+    [SerializeField, Range(-180f, 180f)] private float boxTurn = 45f;
 
     [Header("Cosas de la mesa que dan vueltas mientras se arma")]
     [Tooltip("Se levantan, giran alrededor de la caja y vuelven a su lugar")]
     [SerializeField] private Transform[] tableProps;
-    [Tooltip("Radio de la vuelta respecto del ancho de la caja")]
-    [SerializeField, Min(0.5f)] private float orbitRadius = 1.8f;
+    [Tooltip("Radio de la vuelta respecto del largo de la caja")]
+    [SerializeField, Min(0.5f)] private float orbitRadius = 1.65f;
 
     [Header("Luz")]
     [Tooltip("Ilumina la mesa mientras se arma, para que se vea también de noche")]
@@ -59,21 +64,23 @@ public class PackingShow : MonoBehaviour
 
     public IEnumerator Play(PotionData potion)
     {
-        package = Instantiate(packagePrefab, surface.position, surface.rotation);
+        package = Instantiate(packagePrefab, surface.position, surface.rotation * Quaternion.Euler(0f, boxTurn, 0f));
         package.transform.localScale = Vector3.one * size;
         Transform box = package.transform;
 
-        if (package.LabelImage != null) FitLabel(package.LabelImage, potion.Image);
-
         // Todo empieza escondido; cada pieza aparece cuando le toca llegar
-        Pose paper = Hide(package.Paper);
+        PaperSheet sheet = package.Sheet;
+        Pose paper = Hide(sheet.transform);
         Pose bottom = Hide(package.Bottom);
-        Pose lid = Hide(package.Lid);
+        Pose wrap = Hide(package.Wrap);
         Pose bow = Hide(package.Bow);
-        Pose label = Hide(package.Label);
+        Pose seal = Hide(package.Seal);
         Pose[] walls = HideAll(package.Walls);
         Pose[] straws = HideAll(package.Straws);
-        Pose[] strings = HideAll(package.Strings);
+        HideAll(package.Strings);
+
+        // Las solapas de cartón empiezan estiradas
+        Quaternion[] flaps = Unfold(package.Flaps);
 
         glow = CreateLight();
         StartCoroutine(Dim(0f, lightIntensity, 0.6f));
@@ -82,7 +89,9 @@ public class PackingShow : MonoBehaviour
         Coroutine orbit = StartCoroutine(Orbit());
 
         // 1. Papel y cartón
-        StartCoroutine(Arrive(package.Paper, paper, new Vector3(-2.2f, 1.2f, 0.4f), 0.7f, 1f));
+        // El papel no gira: viene flotando y ondeando hasta asentarse
+        StartCoroutine(Arrive(sheet.transform, paper, new Vector3(-2.2f, 1.2f, 0.4f), 0.7f, 0f));
+        StartCoroutine(Animate(1f, progress => sheet.Flutter = 1f - progress));
         yield return Wait(0.35f);
         StartCoroutine(Arrive(package.Bottom, bottom, new Vector3(2.2f, 1.5f, -0.3f), 0.6f, 1f));
         yield return Wait(0.25f);
@@ -100,14 +109,16 @@ public class PackingShow : MonoBehaviour
 
         yield return Wait(0.6f);
 
-        // 2. Se levantan los lados
+        // 2. Se levantan los lados y las solapas quedan abiertas hacia afuera
         for (int i = 0; i < walls.Length; i++)
         {
             StartCoroutine(Turn(package.Walls[i], walls[i].Rotation, 0.35f));
+            Quaternion open = Quaternion.SlerpUnclamped(Quaternion.identity, flaps[i], -0.45f);
+            StartCoroutine(Turn(package.Flaps[i], open, 0.5f));
             yield return Wait(0.12f);
         }
 
-        yield return Wait(0.3f);
+        yield return Wait(0.4f);
 
         // 3. El relleno
         for (int i = 0; i < straws.Length; i++)
@@ -123,19 +134,47 @@ public class PackingShow : MonoBehaviour
         // 4. La poción aparece, gira y se acomoda adentro
         yield return DropPotion(potion);
 
-        // 5. La tapa
-        yield return Arrive(package.Lid, lid, new Vector3(1.4f, 2.2f, -0.5f), 0.75f, 1f);
-        sparks.Burst(box.position + box.up * (lid.Position.y * size), size, sparkleCount / 2, sparkleColor);
+        // 5. Se cierran las solapas, de a pares
+        yield return FoldPairs(package.Flaps, flaps, 0.3f, 0.18f);
+        sparks.Burst(box.position + box.up * (size * 0.55f), size, sparkleCount / 2, sparkleColor);
         yield return Squash(box, 0.25f);
 
-        // 6. El hilo, el moño y la etiqueta
-        for (int i = 0; i < strings.Length; i++)
-            yield return Grow(package.Strings[i], strings[i].Scale, new Vector3(0f, 0f, 1f), 0.35f);
+        // 6. El papel sube por los costados y se cierra por arriba
+        // Cada tapa empieza antes de que termine su costado, para que no quede parado como una pared
+        StartCoroutine(Animate(0.55f, progress => sheet.FrontSide = progress));
+        yield return Wait(0.15f);
+        StartCoroutine(Animate(0.55f, progress => sheet.BackSide = progress));
+        yield return Wait(0.2f);
+        StartCoroutine(Animate(0.55f, progress => sheet.FrontLid = progress));
+        yield return Wait(0.22f);
+        yield return Animate(0.55f, progress => sheet.BackLid = progress);
+
+        // 7. Las puntas: los costados, la de abajo y la de arriba
+        StartCoroutine(Animate(0.4f, progress => sheet.EndSides = progress));
+        yield return Wait(0.28f);
+        StartCoroutine(Animate(0.35f, progress => sheet.EndBottom = progress));
+        yield return Wait(0.22f);
+        yield return Animate(0.35f, progress => sheet.EndTop = progress);
+
+        // Ya cerrado, queda el paquete; lo de adentro no se ve más
+        sheet.gameObject.SetActive(false);
+        package.Bottom.gameObject.SetActive(false);
+        package.PotionSpot.gameObject.SetActive(false);
+        SetActive(package.Walls, false);
+        SetActive(package.Straws, false);
+        Show(package.Wrap, wrap);
+        yield return Squash(box, 0.2f);
+
+        // 8. El cordel da las vueltas y se hace el moño
+        foreach (Transform loop in package.Strings)
+            yield return Tie(loop, 0.45f);
 
         yield return Grow(package.Bow, bow.Scale, Vector3.zero, 0.3f);
-        yield return Arrive(package.Label, label, new Vector3(-1.8f, 1.6f, 0.8f), 0.5f, 1f);
 
-        sparks.Burst(box.position + box.up * (size * 0.5f), size, sparkleCount, sparkleColor);
+        // 9. El lacre
+        yield return Stamp(package.Seal, seal, 0.3f);
+        sparks.Burst(box.position + box.up * (size * 0.65f), size, sparkleCount, sparkleColor);
+        yield return Squash(box, 0.25f);
 
         // Las cosas de la mesa vuelven a su lugar
         for (float time = 0f; time < 0.9f * pace; time += Time.deltaTime)
@@ -201,6 +240,33 @@ public class PackingShow : MonoBehaviour
         return poses;
     }
 
+    private static void Show(Transform part, Pose pose)
+    {
+        part.localPosition = pose.Position;
+        part.localRotation = pose.Rotation;
+        part.localScale = pose.Scale;
+        part.gameObject.SetActive(true);
+    }
+
+    private static void SetActive(Transform[] parts, bool active)
+    {
+        foreach (Transform part in parts)
+            part.gameObject.SetActive(active);
+    }
+
+    // Estira las bisagras y devuelve cómo quedan dobladas
+    private static Quaternion[] Unfold(Transform[] hinges)
+    {
+        Quaternion[] folded = new Quaternion[hinges.Length];
+        for (int i = 0; i < hinges.Length; i++)
+        {
+            folded[i] = hinges[i].localRotation;
+            hinges[i].localRotation = Quaternion.identity;
+        }
+
+        return folded;
+    }
+
     private WaitForSeconds Wait(float seconds) => new WaitForSeconds(seconds * pace);
 
     // Avance de 0 a 1 en esos segundos
@@ -243,6 +309,40 @@ public class PackingShow : MonoBehaviour
         }
     }
 
+    // Dobla sin pasarse, para que no atraviese lo que tiene debajo
+    private IEnumerator Fold(Transform part, Quaternion target, float seconds)
+    {
+        Quaternion start = part.localRotation;
+
+        foreach (float progress in Steps(seconds))
+        {
+            part.localRotation = Quaternion.Slerp(start, target, Mathf.SmoothStep(0f, 1f, progress));
+            yield return null;
+        }
+    }
+
+    private IEnumerator Animate(float seconds, Action<float> apply)
+    {
+        foreach (float progress in Steps(seconds))
+        {
+            apply(progress);
+            yield return null;
+        }
+    }
+
+    // De a dos: cada par empieza un poco después que el anterior
+    private IEnumerator FoldPairs(Transform[] parts, Quaternion[] targets, float seconds, float gap)
+    {
+        for (int i = 0; i + 1 < parts.Length; i += 2)
+        {
+            StartCoroutine(Fold(parts[i], targets[i], seconds));
+            StartCoroutine(Fold(parts[i + 1], targets[i + 1], seconds));
+            yield return Wait(gap);
+        }
+
+        yield return Wait(seconds - gap);
+    }
+
     // from: qué fracción del tamaño tiene al empezar, por eje
     private IEnumerator Grow(Transform part, Vector3 scale, Vector3 from, float seconds)
     {
@@ -251,6 +351,39 @@ public class PackingShow : MonoBehaviour
         foreach (float progress in Steps(seconds))
         {
             part.localScale = Vector3.Scale(scale, Vector3.LerpUnclamped(from, Vector3.one, Overshoot(progress)));
+            yield return null;
+        }
+    }
+
+    // El cordel aparece tramo por tramo
+    private IEnumerator Tie(Transform loop, float seconds)
+    {
+        foreach (Transform segment in loop)
+            segment.gameObject.SetActive(false);
+
+        loop.gameObject.SetActive(true);
+
+        int shown = 0;
+        foreach (float progress in Steps(seconds))
+        {
+            int count = Mathf.CeilToInt(progress * loop.childCount);
+            while (shown < count)
+                loop.GetChild(shown++).gameObject.SetActive(true);
+
+            yield return null;
+        }
+    }
+
+    // Cae desde arriba, más grande, y se asienta
+    private IEnumerator Stamp(Transform part, Pose pose, float seconds)
+    {
+        part.gameObject.SetActive(true);
+
+        foreach (float progress in Steps(seconds))
+        {
+            float fall = progress * progress;
+            part.localPosition = pose.Position + Vector3.up * (0.8f * (1f - fall));
+            part.localScale = pose.Scale * Mathf.Lerp(1.8f, 1f, fall);
             yield return null;
         }
     }
@@ -288,21 +421,33 @@ public class PackingShow : MonoBehaviour
         if (potion.Model == null) yield break;
 
         Transform model = CraftingModels.Create(potion.Model, potion.DisplayName, package.PotionSpot, potionScale);
+
+        // Se la gira desde su centro, para poder acostarla
+        Transform pivot = new GameObject("PocionCentro").transform;
+        pivot.SetParent(package.PotionSpot, false);
+        pivot.localPosition = Vector3.up * (CraftingModels.HeightOf(model) * 0.5f);
+        model.SetParent(pivot, true);
+
+        Quaternion lying = Quaternion.Euler(0f, potionLie.x, potionLie.y - 90f);
+        pivot.localRotation = lying;
+        float rest = CraftingModels.HeightOf(pivot) * 0.5f;
         Vector3 high = Vector3.up * 1.5f;
 
         foreach (float progress in Steps(0.9f))
         {
-            model.localPosition = high + Vector3.up * (Mathf.Sin(progress * Mathf.PI * 2f) * 0.08f);
-            model.localRotation = Quaternion.Euler(0f, progress * 360f, 0f);
-            model.localScale = Vector3.one * Mathf.Clamp01(Overshoot(progress * 2f));
+            pivot.localPosition = high + Vector3.up * (Mathf.Sin(progress * Mathf.PI * 2f) * 0.08f);
+            pivot.localRotation = Quaternion.Euler(0f, progress * 360f, 0f);
+            pivot.localScale = Vector3.one * Mathf.Clamp01(Overshoot(progress * 2f));
             yield return null;
         }
 
-        sparks.Burst(model.position + package.transform.up * (size * potionScale * 0.5f), size, sparkleCount / 2, sparkleColor);
+        sparks.Burst(pivot.position, size, sparkleCount / 2, sparkleColor);
 
+        // Baja acostándose
         foreach (float progress in Steps(0.55f))
         {
-            model.localPosition = Vector3.Lerp(high, Vector3.zero, progress * progress);
+            pivot.localPosition = Vector3.Lerp(high, Vector3.up * rest, progress * progress);
+            pivot.localRotation = Quaternion.Slerp(Quaternion.identity, lying, Mathf.SmoothStep(0f, 1f, progress * 1.4f));
             yield return null;
         }
 
@@ -407,21 +552,6 @@ public class PackingShow : MonoBehaviour
         const float strength = 1.7f;
         float t = Mathf.Clamp01(progress) - 1f;
         return 1f + t * t * ((strength + 1f) * t + strength);
-    }
-
-    // ---------- Etiqueta ----------
-
-    // La imagen de la poción, del tamaño que ocupaba la de muestra
-    private static void FitLabel(SpriteRenderer image, Sprite sprite)
-    {
-        if (sprite == null || image.sprite == null) return;
-
-        Vector3 before = image.sprite.bounds.size;
-        Vector3 after = sprite.bounds.size;
-        float factor = Mathf.Max(before.x, before.y) / Mathf.Max(0.0001f, Mathf.Max(after.x, after.y));
-
-        image.sprite = sprite;
-        image.transform.localScale *= factor;
     }
 
     private void OnDisable() => Clear();
