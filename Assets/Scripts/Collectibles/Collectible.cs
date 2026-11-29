@@ -18,6 +18,7 @@ namespace Game.Collectibles
 
         //para que al quitar un arbol, arbusto y tronco no se los "chupe", sino que los sacuda
         [SerializeField] private bool destroyOnCollect = true;
+        public bool ConsumedOnCollect => destroyOnCollect;
         [SerializeField] private float shakeDuration = 0.3f;
         [SerializeField] private float shakeStrength = 0.1f;
         

@@ -22,8 +22,10 @@ public class ItemData : GameDataAsset
     [SerializeField] private Sprite rawIcon;
     [Tooltip("Modelo en la mesa y el caldero.")]
     [SerializeField] private GameObject rawModel;
-    [Tooltip("Escala del modelo crudo dentro del canasto.")]
+    [Tooltip("Agranda o achica el modelo crudo dentro del canasto, que ya se ajusta solo a su lugar.")]
     [SerializeField, Min(0.01f)] private float basketScale = 1f;
+    [Tooltip("Giro extra dentro del canasto, para que muestre su mejor lado")]
+    [SerializeField] private Vector3 basketRotation;
 
     [Header("Procesado (solo si es procesable)")]
     [SerializeField] private string processedName;
@@ -35,6 +37,7 @@ public class ItemData : GameDataAsset
     public bool Processable => processable;
     public bool IsKeyItem => isKeyItem;
     public float BasketScale => basketScale;
+    public Vector3 BasketRotation => basketRotation;
     public float GetTableScale(ItemState state) => state == ItemState.Raw ? rawTableScale : processedTableScale;
 
     public bool IsGrindable => processable && table == TableType.Mortar;

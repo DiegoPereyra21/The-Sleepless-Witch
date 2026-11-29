@@ -21,7 +21,7 @@ MonoBehaviour:
   isKeyItem: 0
   rawIcon: {fileID: 21300000, guid: a022b7251510a5a46b35809bf944cb74, type: 3}
   rawModel: {fileID: 3448400778578221797, guid: 48eaa9b3fad42f242b22109457d0339a, type: 3}
-  basketScale: 1.12
+  basketScale: 1
   processedName: Hongo Morado Polvo
   processedIcon: {fileID: 21300000, guid: dbe06d47e538973408305051d072894e, type: 3}
   processedModel: {fileID: 6306181808556498813, guid: 66f50df8f0fc7b140a871fe0f160a77f, type: 3}

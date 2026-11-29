@@ -36,7 +36,9 @@ public class InteractionPromptUI : MonoBehaviour
         bool playing = Time.timeScale > 0f;
         Interactable target = interactor.Captured != null ? interactor.Captured : interactor.Focused;
 
-        Show(dot, playing && interactor.IsLooking && movement.IsFollowView && interactor.Captured == null);
+        // Con el mouse libre (canasto abierto) no hace falta el punto
+        Show(dot, playing && interactor.IsLooking && movement.IsFollowView && interactor.Captured == null
+            && UnityEngine.Cursor.lockState == CursorLockMode.Locked);
         Show(prompt, playing && target != null);
 
         if (target == null) return;

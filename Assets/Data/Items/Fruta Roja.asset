@@ -21,7 +21,7 @@ MonoBehaviour:
   isKeyItem: 0
   rawIcon: {fileID: 21300000, guid: f6465b347c5eff0449b160e526286d5a, type: 3}
   rawModel: {fileID: 2354549108154012539, guid: d344fc4055031334a8ef3d959fa05cc7, type: 3}
-  basketScale: 0.65
+  basketScale: 0.9
   processedName: Fruta Roja Cortada
   processedIcon: {fileID: 21300000, guid: ecb7d42d891a9f34dae04058af6ad07c, type: 3}
   processedModel: {fileID: 1529832154013381966, guid: 7716751b6fe802741800c53eace40329, type: 3}

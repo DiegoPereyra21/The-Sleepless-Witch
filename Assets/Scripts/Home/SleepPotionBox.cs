@@ -37,7 +37,7 @@ public class SleepPotionBox : TriggerInteractable
                 return;
             }
 
-            basketDisplay.Drop(sleepIngredient);
+            basketDisplay.Drop(sleepIngredient, transform.position + Vector3.up * 2f);
 
             progress.MarkSleepIngredientObtained();
             progress.Save();

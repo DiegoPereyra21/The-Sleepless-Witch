@@ -12,7 +12,6 @@ public class CameraTransition : MonoBehaviour
 
 
     [SerializeField] private Camera targetCamera;
-    [SerializeField] private float basketViewFov = 87f;
     private float defaultFov;
 
     private Coroutine blendRoutine;
@@ -25,7 +24,6 @@ public class CameraTransition : MonoBehaviour
     }
 
 
-    public float BasketViewFov => basketViewFov;
     // true mientras la cámara viaja desde una vista fija hacia la del player
     public bool IsReturningToPlayer { get; private set; }
     // true mientras la cámara está viajando, de ida o de vuelta
@@ -33,8 +31,7 @@ public class CameraTransition : MonoBehaviour
 
     public void TransitionTo(Transform anchor, Action onComplete = null) => TransitionTo(anchor, defaultFov, onComplete);
 
-    // duration: segundos que tarda el viaje; en 0 usa Blend Duration
-    public void TransitionTo(Transform anchor, float targetFov, Action onComplete = null, float duration = 0f)
+    public void TransitionTo(Transform anchor, float targetFov, Action onComplete = null)
     {
         cinemachineBrain.enabled = false;
         activeAnchor = null;
@@ -42,14 +39,14 @@ public class CameraTransition : MonoBehaviour
 
         SetCursorLocked(false);
 
-        StartBlend(anchor, targetFov, duration, () =>
+        StartBlend(anchor, targetFov, () =>
         {
             activeAnchor = anchor;
             onComplete?.Invoke();
         });
     }
 
-    public void TransitionToPlayer(Action onComplete = null, float duration = 0f)
+    public void TransitionToPlayer(Action onComplete = null)
     {
         activeAnchor = null;
         RefreshFollowCamera();
@@ -65,7 +62,7 @@ public class CameraTransition : MonoBehaviour
         }
 
         IsReturningToPlayer = true;
-        StartBlend(liveCamera, liveFov, duration, () =>
+        StartBlend(liveCamera, liveFov, () =>
         {
             IsReturningToPlayer = false;
             cinemachineBrain.enabled = true;
@@ -141,24 +138,23 @@ public class CameraTransition : MonoBehaviour
         }
     }
 
-    private void StartBlend(Transform liveTarget, float targetFov, float duration, Action onComplete)
+    private void StartBlend(Transform liveTarget, float targetFov, Action onComplete)
     {
         if (blendRoutine != null) StopCoroutine(blendRoutine);
-        if (duration <= 0f) duration = blendDuration;
-        blendRoutine = StartCoroutine(BlendRoutine(liveTarget, targetFov, duration, onComplete));
+        blendRoutine = StartCoroutine(BlendRoutine(liveTarget, targetFov, onComplete));
     }
 
-    private IEnumerator BlendRoutine(Transform liveTarget, float targetFov, float duration, Action onComplete)
+    private IEnumerator BlendRoutine(Transform liveTarget, float targetFov, Action onComplete)
     {
         Vector3 startPos = transform.position;
         Quaternion startRot = transform.rotation;
         float startFov = targetCamera.fieldOfView;
         float t = 0f;
 
-        while (t < duration)
+        while (t < blendDuration)
         {
             t += Time.deltaTime;
-            float p = Mathf.SmoothStep(0f, 1f, t / duration);
+            float p = Mathf.SmoothStep(0f, 1f, t / blendDuration);
             transform.position = Vector3.Lerp(startPos, liveTarget.position, p);
             transform.rotation = Quaternion.Slerp(startRot, liveTarget.rotation, p);
             targetCamera.fieldOfView = Mathf.Lerp(startFov, targetFov, p);

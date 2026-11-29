@@ -21,7 +21,7 @@ MonoBehaviour:
   isKeyItem: 0
   rawIcon: {fileID: 21300000, guid: bb4064a999271bc499d2b0ff3319d736, type: 3}
   rawModel: {fileID: 8083948910245881578, guid: 5944f500c1acb8c44b90e84e71b84710, type: 3}
-  basketScale: 0.83
+  basketScale: 1
   processedName: Baya Cortada
   processedIcon: {fileID: 21300000, guid: c8d17e38879aebb43af2e7664c4f5f1d, type: 3}
   processedModel: {fileID: 4584401948836683489, guid: 623356aab28cf4e49b8e7a2cbde7f27b, type: 3}

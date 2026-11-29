@@ -21,7 +21,7 @@ MonoBehaviour:
   isKeyItem: 0
   rawIcon: {fileID: 21300000, guid: 878502d119523d548bc7df7f6ba9f7c6, type: 3}
   rawModel: {fileID: 7521555679540378837, guid: b649cda0a1df89040a7f1735e65e5d5f, type: 3}
-  basketScale: 0.69
+  basketScale: 1
   processedName: Flor Azul Polvo
   processedIcon: {fileID: 21300000, guid: 127132a622cbdf74bb750f5959ba9b39, type: 3}
   processedModel: {fileID: 6306181808556498813, guid: 4ec71a3ebe7218849bc21a51d250d89e, type: 3}

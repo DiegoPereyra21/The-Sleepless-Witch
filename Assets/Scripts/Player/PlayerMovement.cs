@@ -46,7 +46,7 @@ public class PlayerMovement : MonoBehaviour
     
     public bool IsPickupInProgress { get; private set; }
 
-    // true con la cámara que sigue al personaje; false en las vistas fijas (canasto, crafteo, escalera)
+    // true con la cámara que sigue al personaje; false en las vistas fijas (crafteo, escalera)
     public bool IsFollowView => cinemachineBrain != null && cinemachineBrain.isActiveAndEnabled;
     public float HorizontalSpeed => horizontalVelocity.magnitude;
     public bool IsGrounded => controller.isGrounded;
