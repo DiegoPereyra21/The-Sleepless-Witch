@@ -2,6 +2,7 @@
   "dependencies": {
     "agm.urp.outline": "https://github.com/AGM-GR/UnityURP.Outline.git",
     "com.audiokinetic.wwise.addressables": "https://github.com/audiokinetic/WwiseUnityAddressables.git#v25.1.10",
+    "com.unity.2d.sprite": "1.0.0",
     "com.unity.ai.navigation": "2.0.16",
     "com.unity.cinemachine": "3.1.7",
     "com.unity.collab-proxy": "2.14.0",
