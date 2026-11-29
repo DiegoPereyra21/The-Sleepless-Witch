@@ -46,6 +46,18 @@ public class PlayerCameraRig : MonoBehaviour
     private bool renderersHidden;
     public bool IsFirstPerson { get; private set; }
     public CinemachineCamera ActiveCamera => IsFirstPerson ? firstPersonCamera : thirdPersonCamera;
+    public float FieldOfView => firstPersonCamera.Lens.FieldOfView;
+
+    // Dónde quedan los ojos con el personaje quieto en esa pose y mirando al frente
+    public Vector3 RestEyePosition(Vector3 position, Quaternion rotation) =>
+        position + rotation * (headPosition + eyeOffset);
+
+    // Esconde el modelo entero, sombra incluida, para las vistas que mueven la cámara sin él
+    public void SetBodyHidden(bool hidden)
+    {
+        foreach (Renderer part in body.GetComponentsInChildren<Renderer>(true))
+            part.forceRenderingOff = hidden;
+    }
 
     private void Awake()
     {

@@ -28,8 +28,18 @@ public class PlayerAutoWalk : MonoBehaviour
     [Tooltip("Cuánto tarda en abrirse del otro lado")]
     [SerializeField, Min(0.05f)] private float openTime = 0.8f;
 
-    [Header("Cámara")]
-    [Tooltip("Mientras camina solo se ve a Faunita. Apagado se queda en primera persona")]
+    [Header("Puerta en primera persona")]
+    [Tooltip("Cuánto más atrás del punto 'door' se detiene a ver abrirse la puerta")]
+    [SerializeField, Min(0f)] private float doorStandBack = 1f;
+    [Tooltip("Cuánto avanza hacia el vano mientras se cierra el círculo")]
+    [SerializeField, Min(0f)] private float doorPushIn = 1f;
+    [Tooltip("Mínimo de segundos para acomodarse frente a la puerta")]
+    [SerializeField, Min(0.1f)] private float approachTime = 1f;
+    [Tooltip("Tope de giro de la vista (grados por segundo). Más bajo marea menos")]
+    [SerializeField, Min(10f)] private float maxViewTurnSpeed = 90f;
+
+    [Header("Cámara de la escalera")]
+    [Tooltip("Mientras sube o baja solo se ve a Faunita. Apagado se queda en primera persona")]
     [SerializeField] private bool showCharacter = true;
     [Tooltip("Altura sobre los pies a la que apunta esa cámara")]
     [SerializeField] private float lookHeight = 4f;
@@ -39,15 +49,16 @@ public class PlayerAutoWalk : MonoBehaviour
     private const string UpState = "StairsUp";
     private const string DownState = "StairsDown";
     private const int SamplesPerSegment = 8;
-    private const float DoorClearance = 2f; // pasos desde el vano antes de que se cierre la puerta
 
     private PlayerMovement movement;
     private PlayerLook look;
     private CharacterController controller;
     private Animator animator;
+    private PlayerCameraRig rig;
     private ScreenIris iris;
     private Vector3 pivotOffset; // distancia entre los pies y el pivote
-    private Transform view;      // cámara fija que se está usando
+    private Transform view;      // cámara fija que se está usando en la escalera
+    private Transform doorView;  // los ojos mientras cruza una puerta
 
     public bool IsBusy { get; private set; }
 
@@ -57,6 +68,7 @@ public class PlayerAutoWalk : MonoBehaviour
         look = GetComponent<PlayerLook>();
         controller = GetComponent<CharacterController>();
         animator = GetComponentInChildren<Animator>();
+        rig = GetComponent<PlayerCameraRig>();
         iris = gameObject.AddComponent<ScreenIris>();
     }
 
@@ -68,11 +80,12 @@ public class PlayerAutoWalk : MonoBehaviour
     }
 
     // whileCovered: lo que pasa con la pantalla en negro; no se abre hasta que termine
+    // lookAt: punto que queda mirando al llegar; sin él, sigue mirando hacia adelante
     public void PassDoor(DoorPassage passage, bool entering, CameraTransition cameraTransition,
-        Func<IEnumerator> whileCovered, Action onArrived)
+        Func<IEnumerator> whileCovered, Action onArrived, Vector3? lookAt = null)
     {
         if (IsBusy) return;
-        StartCoroutine(DoorRoutine(passage, entering, cameraTransition, whileCovered, onArrived));
+        StartCoroutine(DoorRoutine(passage, entering, cameraTransition, whileCovered, onArrived, lookAt));
     }
 
     // ---------- Escalera ----------
@@ -150,88 +163,110 @@ public class PlayerAutoWalk : MonoBehaviour
     // ---------- Puerta ----------
 
     private IEnumerator DoorRoutine(DoorPassage passage, bool entering, CameraTransition cameraTransition,
-        Func<IEnumerator> whileCovered, Action onArrived)
+        Func<IEnumerator> whileCovered, Action onArrived, Vector3? lookAt)
     {
         DoorPassage.Side from = entering ? passage.Outside : passage.Inside;
         DoorPassage.Side to = entering ? passage.Inside : passage.Outside;
 
         Begin(doorSpeed);
-        Vector3 feet = transform.position - pivotOffset;
-
-        // La puerta se abre alejándose de Faunita (al entrar hacia adentro, al salir hacia afuera);
-        // ella arranca un instante después y el círculo se cierra mientras cruza
-        bool outward = !entering;
-        Vector3 target = OnGround(from.door.position);
-        Vector3 towardsDoor = Flat(from.door.position - from.end.position);
-        float walkDelay = passage.SwingTime * 0.4f;
-        float closeDelay = passage.SwingTime * 0.75f;
         animator.SetBool("IsWalking", false);
+        animator.SetFloat("VelZ", 0f);
+        rig.SetBodyHidden(true);
 
-        for (float time = 0f; time < closeDelay + closeTime || feet != target; time += Time.deltaTime)
+        // La vista arranca exactamente donde estaba
+        Camera main = Camera.main;
+        if (doorView == null) doorView = new GameObject("DoorView").transform;
+        doorView.SetPositionAndRotation(main.transform.position, main.transform.rotation);
+        cameraTransition.CutTo(doorView, main.fieldOfView);
+
+        // Queda de frente a la puerta, que se abre alejándose (al entrar hacia adentro, al salir
+        // hacia afuera), y avanza hacia el vano mientras el círculo se cierra
+        bool outward = !entering;
+        Vector3 ahead = Flat(from.door.position - from.end.position).normalized;
+        Vector3 startFeet = transform.position - pivotOffset;
+        Vector3 stand = OnGround(from.door.position - ahead * doorStandBack);
+        Vector3 startEye = doorView.position;
+        Quaternion startGaze = doorView.rotation;
+        Quaternion doorGaze = Quaternion.LookRotation(ahead);
+
+        float approach = Mathf.Max(approachTime, TurnTime(startGaze, doorGaze),
+            Flat(stand - startFeet).magnitude * 1.5f / doorSpeed);
+        float openAt = approach * 0.6f;
+        float closeAt = Mathf.Max(approach, openAt + passage.SwingTime * 0.6f);
+
+        for (float time = 0f; time < closeAt + closeTime; time += Time.deltaTime)
         {
-            passage.SetOpen(time / passage.SwingTime, outward);
+            float near = Mathf.SmoothStep(0f, 1f, time / approach);
+            Place(Vector3.Lerp(startFeet, stand, near));
+            Quaternion gaze = Level(startGaze, doorGaze, near);
+            look.FaceDirection(gaze * Vector3.forward);
 
-            Vector3 remaining = Flat(target - feet);
-            Vector3 facing = remaining.magnitude > 0.5f ? remaining : towardsDoor;
+            float push = Mathf.Clamp01((time - closeAt) / closeTime);
+            Vector3 stopEye = rig.RestEyePosition(stand + pivotOffset, doorGaze);
+            doorView.SetPositionAndRotation(
+                Vector3.Lerp(startEye, stopEye, near) + ahead * (doorPushIn * push * push), gaze);
 
-            if (time >= walkDelay) feet = WalkTowards(feet, target, facing);
-            else Turn(facing.normalized, turnSpeed * Time.deltaTime);
-
-            Follow(from.camera, feet, cameraTransition);
-            ShowIris((time - closeDelay) / closeTime, feet);
+            passage.SetOpen((time - openAt) / passage.SwingTime, outward);
+            ShowIrisAhead(push);
             yield return null;
         }
 
-        ShowIris(1f, feet);
+        ShowIrisAhead(1f);
         yield return null;
 
-        // Con la pantalla en negro aparece del otro lado, junto al vano, con la puerta abierta detrás
-        passage.SetOpen(1f, outward);
-        feet = OnGround(Vector3.MoveTowards(to.door.position, to.end.position, to.arrivalGap));
-        Vector3 doorway = feet;
-        target = OnGround(to.end.position);
-        Vector3 heading = Flat(target - feet);
+        // Con la pantalla en negro aparece del otro lado, con el mismo rumbo y la puerta ya cerrada
+        // a la espalda: abierta se metería en la vista
+        passage.SetOpen(0f, outward);
+        Vector3 doorway = OnGround(Vector3.MoveTowards(to.door.position, to.end.position, to.arrivalGap));
+        Vector3 target = OnGround(to.end.position);
+        Vector3 heading = Flat(target - doorway).normalized;
+        Vector3 facing = lookAt.HasValue ? Flat(lookAt.Value - target).normalized : heading;
+        Quaternion arriveGaze = Quaternion.LookRotation(heading);
+        Quaternion endGaze = Quaternion.LookRotation(facing);
 
-        Place(feet);
-        Turn(heading.normalized, 1f);
-        view = null;
-        Follow(to.camera, feet, cameraTransition);
-        animator.SetBool("IsWalking", false);
+        Place(doorway);
+        look.FaceDirection(heading);
+        doorView.SetPositionAndRotation(rig.RestEyePosition(transform.position, transform.rotation), arriveGaze);
+        cameraTransition.CutTo(doorView, rig.FieldOfView);
+        ShowIrisAhead(1f);
 
         if (whileCovered != null) yield return whileCovered();
         yield return new WaitForSeconds(blackTime);
 
-        // Sale caminando y la puerta se cierra cuando ya dio unos pasos
-        float shut = 0f;
+        // Sigue caminando mientras se abre el círculo, frena de a poco y, si hay algo que mirar, gira hacia ahí
+        float walk = Mathf.Max(openTime, Flat(target - doorway).magnitude * 2f / doorSpeed,
+            TurnTime(arriveGaze, endGaze));
+        float progress = 0f;
 
-        for (float time = 0f; time < openTime || feet != target || shut < 1f; time += Time.deltaTime)
+        for (float time = 0f; progress < 1f; time += Time.deltaTime)
         {
-            feet = WalkTowards(feet, target, heading);
+            progress = Mathf.Clamp01(time / walk);
+            Vector3 feet = Vector3.Lerp(doorway, target, 1f - (1f - progress) * (1f - progress));
+            Place(feet);
+            Quaternion gaze = Quaternion.Slerp(arriveGaze, endGaze, Mathf.SmoothStep(0f, 1f, progress));
+            look.FaceDirection(gaze * Vector3.forward);
+            doorView.SetPositionAndRotation(rig.RestEyePosition(transform.position, transform.rotation), gaze);
 
-            if (feet == target || Flat(feet - doorway).magnitude > DoorClearance)
-                shut = Mathf.MoveTowards(shut, 1f, Time.deltaTime / passage.SwingTime);
-            passage.SetOpen(1f - shut, outward);
-
-            Follow(to.camera, feet, cameraTransition);
-            ShowIris(1f - time / openTime, feet);
+            ShowIrisAhead(1f - time / openTime);
             yield return null;
         }
 
-        passage.SetOpen(0f, outward);
-        End(heading, cameraTransition, onArrived);
+        End(facing, cameraTransition, onArrived);
     }
 
-    private Vector3 WalkTowards(Vector3 feet, Vector3 target, Vector3 heading)
+    // Cuánto tarda un giro suave sin pasar nunca de la velocidad máxima de la vista
+    private float TurnTime(Quaternion from, Quaternion to) => Quaternion.Angle(from, to) * 1.5f / maxViewTurnSpeed;
+
+    // Gira sin inclinar nunca el horizonte
+    private static Quaternion Level(Quaternion from, Quaternion to, float amount)
     {
-        feet = Vector3.MoveTowards(feet, target, doorSpeed * Time.deltaTime);
-        bool walking = feet != target;
-
-        Place(feet);
-        Turn(heading.normalized, turnSpeed * Time.deltaTime);
-        animator.SetBool("IsWalking", walking);
-        movement.SetScriptedVelocity(walking ? transform.forward * doorSpeed : Vector3.zero);
-        return feet;
+        Vector3 a = from.eulerAngles;
+        Vector3 b = to.eulerAngles;
+        return Quaternion.Euler(Mathf.LerpAngle(a.x, b.x, amount), Mathf.LerpAngle(a.y, b.y, amount), 0f);
     }
+
+    // Círculo centrado en la pantalla, para las vistas en primera persona
+    private void ShowIrisAhead(float closed) => iris.Set(closed, doorView.position + doorView.forward);
 
     // Apoya el punto en el suelo que tenga debajo
     private static Vector3 OnGround(Vector3 point)
@@ -317,6 +352,7 @@ public class PlayerAutoWalk : MonoBehaviour
 
         look.FaceDirection(facing);
         movement.ResetMotion(); // para que el giro de llegada no dispare la animación de girar
+        rig.SetBodyHidden(false);
         cameraTransition.SnapToPlayer();
         onArrived?.Invoke();
     }

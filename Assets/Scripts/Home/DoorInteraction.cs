@@ -31,8 +31,11 @@ public class DoorInteraction : Interactable
 
         int carried = inventory.TotalCount;
 
+        // Con cosas encima, entra y queda mirando la mesa, para verlas llegar
+        Vector3? lookAt = carried > 0 ? unload.Focus : (Vector3?)null;
+
         playerController.GetComponent<PlayerAutoWalk>()
-            .PassDoor(passage, true, cameraTransition, StoreBasket, () => Arrived(carried));
+            .PassDoor(passage, true, cameraTransition, StoreBasket, () => Arrived(carried), lookAt);
     }
 
     // Pasa con la pantalla en negro, antes de aparecer adentro
@@ -51,9 +54,6 @@ public class DoorInteraction : Interactable
     {
         if (carried <= 0) return;
 
-        // Entra mirando la mesa, para ver llegar las cosas
-        playerController.GetComponent<PlayerLook>().FaceDirection(unload.Focus - playerController.transform.position);
-        playerController.GetComponent<PlayerMovement>().ResetMotion();
         unload.Send();
 
         DialogueUI.Instance.ShowMessage("Ofelia", Localized(

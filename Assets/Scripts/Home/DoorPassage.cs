@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-// Puntos para cruzar una puerta caminando. De cada lado: dónde se para junto a la puerta,
-// hasta dónde camina al salir de ella y desde qué cámara se la ve.
+// Puntos para cruzar una puerta caminando. De cada lado: dónde está el paso junto a la puerta
+// y hasta dónde camina al salir de ella.
 public class DoorPassage : MonoBehaviour
 {
     [Serializable]
@@ -10,8 +10,7 @@ public class DoorPassage : MonoBehaviour
     {
         public Transform door;
         public Transform end;
-        public Transform camera;
-        [Tooltip("Cuánto más lejos de 'door' aparece al llegar de este lado, para no tocar la hoja abierta")]
+        [Tooltip("Cuánto más lejos de 'door' aparece al llegar de este lado")]
         [Min(0f)] public float arrivalGap;
     }
 
@@ -24,7 +23,7 @@ public class DoorPassage : MonoBehaviour
     [Tooltip("Eje de giro, en el borde contrario al picaporte")]
     [SerializeField] private Transform hinge;
     [Tooltip("Cuánto se abre, hacia cualquiera de los dos lados. Con más ángulo la hoja se despega del marco")]
-    [SerializeField, Range(0f, 150f)] private float openAngle = 30f;
+    [SerializeField, Range(0f, 150f)] private float openAngle = 50f;
     [Tooltip("Segundos que tarda en abrirse o cerrarse")]
     [SerializeField, Min(0.05f)] private float swingTime = 0.6f;
 
@@ -96,8 +95,5 @@ public class DoorPassage : MonoBehaviour
         Gizmos.DrawWireSphere(side.door.position, 0.4f);
         Gizmos.DrawLine(side.door.position, side.end.position);
         Gizmos.DrawWireSphere(side.end.position, 0.25f);
-
-        Gizmos.color = Color.yellow;
-        if (side.camera != null) Gizmos.DrawWireCube(side.camera.position, Vector3.one);
     }
 }

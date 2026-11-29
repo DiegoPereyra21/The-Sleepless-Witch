@@ -90,7 +90,9 @@ public class CameraTransition : MonoBehaviour
     }
 
     // Salta a una cámara fija sin mezcla y sin soltar el mouse
-    public void CutTo(Transform anchor)
+    public void CutTo(Transform anchor) => CutTo(anchor, defaultFov);
+
+    public void CutTo(Transform anchor, float fov)
     {
         if (blendRoutine != null) StopCoroutine(blendRoutine);
         blendRoutine = null;
@@ -98,7 +100,7 @@ public class CameraTransition : MonoBehaviour
 
         cinemachineBrain.enabled = false;
         activeAnchor = anchor;
-        targetCamera.fieldOfView = defaultFov;
+        targetCamera.fieldOfView = fov;
         transform.SetPositionAndRotation(anchor.position, anchor.rotation);
     }
 

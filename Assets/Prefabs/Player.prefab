@@ -1112,6 +1112,10 @@ MonoBehaviour:
   closeTime: 0.7
   blackTime: 0.3
   openTime: 0.8
+  doorStandBack: 1
+  doorPushIn: 1
+  approachTime: 1
+  maxViewTurnSpeed: 90
   showCharacter: 1
   lookHeight: 4
   cameraFollowSpeed: 3
