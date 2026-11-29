@@ -31,13 +31,14 @@ public class CameraTransition : MonoBehaviour
 
     public void TransitionTo(Transform anchor, Action onComplete = null) => TransitionTo(anchor, defaultFov, onComplete);
 
-    public void TransitionTo(Transform anchor, float targetFov, Action onComplete = null)
+    // freeCursor: false en las vistas que solo se miran
+    public void TransitionTo(Transform anchor, float targetFov, Action onComplete = null, bool freeCursor = true)
     {
         cinemachineBrain.enabled = false;
         activeAnchor = null;
         IsReturningToPlayer = false;
 
-        SetCursorLocked(false);
+        SetCursorLocked(!freeCursor);
 
         StartBlend(anchor, targetFov, () =>
         {

@@ -44,7 +44,9 @@ public class CraftingFeedback : MonoBehaviour, ICraftingPart
 
     private void HandleBrewFailed(BrewFailure reason)
     {
-        if (reason == BrewFailure.EmptyCauldron)
+        if (reason == BrewFailure.PotionToPack)
+            Say(GameText.Pick("Primero tengo que empaquetar la poción en la mesita.", "I have to pack the last potion at the small table first."));
+        else if (reason == BrewFailure.EmptyCauldron)
             Say(GameText.Pick("El caldero está vacío.", "The cauldron is empty."));
         else if (service.SpoilsWrongMix)
             Say(GameText.Pick("No era ninguna receta... se arruinaron los ingredientes.", "That was no recipe... the ingredients are ruined."));

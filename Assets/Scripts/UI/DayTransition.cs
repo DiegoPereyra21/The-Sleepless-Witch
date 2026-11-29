@@ -39,8 +39,6 @@ public class DayTransition : MonoBehaviour
     private VisualElement inventoryItemContainer;
 
     private Coroutine transitionCoroutine;
-    private VisualElement backdrop; // fondo negro para encadenar con el cierre en círculo
-    public bool IsPlaying => transitionCoroutine != null;
     private float previousTimeScale;
     private bool hasTriggered;
 
@@ -53,16 +51,6 @@ public class DayTransition : MonoBehaviour
         uiDocument = GetComponent<UIDocument>();
 
         VisualElement root = uiDocument.rootVisualElement;
-
-        backdrop = new VisualElement { pickingMode = PickingMode.Ignore };
-        backdrop.style.position = Position.Absolute;
-        backdrop.style.left = 0;
-        backdrop.style.right = 0;
-        backdrop.style.top = 0;
-        backdrop.style.bottom = 0;
-        backdrop.style.backgroundColor = Color.black;
-        backdrop.style.display = DisplayStyle.None;
-        root.Insert(0, backdrop); // detrás de todo lo demás
 
         transitionPanel = root.Q<VisualElement>("TransitionDayPanel");
         dayTitle = root.Q<Label>("DayTransitionTitle");
@@ -231,17 +219,16 @@ public class DayTransition : MonoBehaviour
         if (questJournalDocument != null)
             questJournalDocument.rootVisualElement.style.display = DisplayStyle.None;
 
-        string language = LocalizationSettings.SelectedLocale.Identifier.Code;
-
-        if (language == "es")
+        // Al continuar una partida se puede volver de día
+        if (GameProgressManager.Instance.IsNightActive)
         {
-            dayTitle.text = "Noche " + day;
-            daySubtitle.text = "La oscuridad comienza...";
+            dayTitle.text = GameText.Pick("Noche ", "Night ") + day;
+            daySubtitle.text = GameText.Pick("La oscuridad comienza...", "Darkness falls...");
         }
         else
         {
-            dayTitle.text = "Night " + day;
-            daySubtitle.text = "Darkness falls...";
+            dayTitle.text = GameText.Pick("Día ", "Day ") + day;
+            daySubtitle.text = GameText.Pick("El sol ya está alto...", "The sun is already up...");
         }
 
         transitionPanel.style.display = DisplayStyle.Flex;
@@ -266,70 +253,6 @@ public class DayTransition : MonoBehaviour
         if (questJournalDocument != null)
             questJournalDocument.rootVisualElement.style.display = DisplayStyle.Flex;
 
-        ResumeGame();
-        transitionCoroutine = null;
-    }
-
-    // overBlack: la pantalla ya está en negro y tiene que seguir así detrás del panel
-    public void PlayEndOfNight(int itemsCollected, Action onComplete = null, bool overBlack = false)
-    {
-        if (transitionCoroutine != null) return;
-        transitionCoroutine = StartCoroutine(PlayEndOfNightRoutine(itemsCollected, onComplete, overBlack));
-    }
-
-    private IEnumerator PlayEndOfNightRoutine(int itemsCollected, Action onComplete, bool overBlack)
-    {
-        PauseGame();
-        backdrop.style.display = overBlack ? DisplayStyle.Flex : DisplayStyle.None;
-
-        if (hudDocument != null)
-            hudDocument.rootVisualElement.style.display = DisplayStyle.None;
-
-        if (questJournalDocument != null)
-            questJournalDocument.rootVisualElement.style.display = DisplayStyle.None;
-
-        moneyValue.text = GameProgressManager.Instance.Money.ToString();
-        inventoryItemContainer.style.display = DisplayStyle.Flex;
-        inventoryValue.text = itemsCollected.ToString();
-        if (icons.Length >= 3) icons[1].style.display = DisplayStyle.Flex;
-        sanityValue.text = GetSanityText();
-
-        string language = LocalizationSettings.SelectedLocale.Identifier.Code;
-
-        if (language == "es")
-        {
-            dayTitle.text = "Fin de la noche";
-            daySubtitle.text = "Volviste a casa...";
-        }
-        else
-        {
-            dayTitle.text = "End of the night";
-            daySubtitle.text = "You returned home...";
-        }
-
-        transitionPanel.style.display = DisplayStyle.Flex;
-        transitionPanel.style.opacity = 0f;
-
-        yield return Fade(0f, 1f);
-
-        Coroutine breathing = StartCoroutine(BreatheSubtitle());
-        yield return new WaitForSecondsRealtime(textDuration);
-        StopCoroutine(breathing);
-        daySubtitle.RemoveFromClassList("breathing");
-
-        onComplete?.Invoke();
-
-        yield return Fade(1f, 0f);
-
-        transitionPanel.style.display = DisplayStyle.None;
-
-        if (hudDocument != null)
-            hudDocument.rootVisualElement.style.display = DisplayStyle.Flex;
-
-        if (questJournalDocument != null)
-            questJournalDocument.rootVisualElement.style.display = DisplayStyle.Flex;
-
-        backdrop.style.display = DisplayStyle.None;
         ResumeGame();
         transitionCoroutine = null;
     }

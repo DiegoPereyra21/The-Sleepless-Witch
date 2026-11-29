@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Game.Collectibles;
@@ -12,7 +13,6 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private DoorExitInteraction doorExit;
     [SerializeField] private QuestManager questManager;
     [SerializeField] private CraftingRoom craftingRoom;
-    [SerializeField] private DeliveryInteraction deliveryInteraction;
     [SerializeField] private PlayerCollector playerCollector;
     [SerializeField] private DoorInteraction doorInteraction;
     [SerializeField] private PlayerInventory inventory;
@@ -44,6 +44,7 @@ public class TutorialManager : MonoBehaviour
     private readonly TutorialHighlighter highlighter = new TutorialHighlighter();
     private Mailbox mailbox;
     private BedInteraction bed;
+    private PackingTable packingTable;
     private Collectible[] collectibles;
     private float guideTimer;
     private string lastCraftingHint;
@@ -52,6 +53,8 @@ public class TutorialManager : MonoBehaviour
     {
         mailbox = FindFirstObjectByType<Mailbox>();
         bed = FindFirstObjectByType<BedInteraction>();
+        packingTable = FindFirstObjectByType<PackingTable>();
+        if (mailbox != null) mailbox.OnDelivered += HandleDelivered;
 
         DialogueUI.Instance.SetCompact();
         Show("Movete con WASD, mirá con el mouse y usá con E lo que se ilumine. Empezá bajando las escaleras.");
@@ -81,9 +84,7 @@ public class TutorialManager : MonoBehaviour
             if (inCraftingPhase && !AllQuestsDelivered())
             {
                 upstairs.EntryBlocked = true;
-                upstairs.BlockedMessage = HomeStorage.Instance.CraftedPotions.Count > 0
-                    ? "Entrega las pociones antes de acostarte."
-                    : "Crea las pociones antes de acostarte.";
+                upstairs.BlockedMessage = PendingTaskMessage();
             }
             else
             {
@@ -97,6 +98,18 @@ public class TutorialManager : MonoBehaviour
             guideTimer = guideRefreshInterval;
             RefreshGuide();
         }
+    }
+
+    // Qué falta hacer antes de poder subir a dormir
+    private string PendingTaskMessage()
+    {
+        if (HomeStorage.Instance.PotionToPack != null)
+            return "Empaquetá la poción antes de acostarte.";
+
+        if (QuestRequirements.GetUncoveredQuests(questManager).Count > 0)
+            return "Prepará las pociones antes de acostarte.";
+
+        return "Dejá los paquetes en el buzón antes de acostarte.";
     }
 
     private bool HasAllQuestMaterials() => QuestRequirements.HasAllMaterials(questManager, inventory);
@@ -122,16 +135,9 @@ public class TutorialManager : MonoBehaviour
         if (basketDisplay != null) basketDisplay.OnClosed += HandleInventoryClosed;
 
         if (craftingRoom != null)
-        {
             craftingRoom.OnEntered += HandleEnteredCrafting;
-            craftingRoom.Table.PotionCrafted += HandlePotionCrafted;
-        }
 
-        if (deliveryInteraction != null)
-            deliveryInteraction.OnInteracted += HandleDelivered;
-
-        GameProgressManager.Instance.OnDayStarted += HandleWentInside;
-        GameProgressManager.Instance.OnNightTimeExpired += HandleWentInside;
+        GameProgressManager.Instance.OnWentInside += HandleWentInside;
         GameProgressManager.Instance.OnNightStarted += HandleSlept;
     }
 
@@ -145,16 +151,11 @@ public class TutorialManager : MonoBehaviour
         if (basketDisplay != null) basketDisplay.OnClosed -= HandleInventoryClosed;
 
         if (craftingRoom != null)
-        {
             craftingRoom.OnEntered -= HandleEnteredCrafting;
-            craftingRoom.Table.PotionCrafted -= HandlePotionCrafted;
-        }
 
-        if (deliveryInteraction != null)
-            deliveryInteraction.OnInteracted -= HandleDelivered;
+        if (mailbox != null) mailbox.OnDelivered -= HandleDelivered;
 
-        GameProgressManager.Instance.OnDayStarted -= HandleWentInside;
-        GameProgressManager.Instance.OnNightTimeExpired -= HandleWentInside;
+        GameProgressManager.Instance.OnWentInside -= HandleWentInside;
         GameProgressManager.Instance.OnNightStarted -= HandleSlept;
 
         highlighter.Clear();
@@ -245,15 +246,17 @@ public class TutorialManager : MonoBehaviour
         guideTimer = 0f; // la guía del crafteo arranca en el próximo frame
     }
 
-    private void HandlePotionCrafted(PotionData potion)
+    // Con todos los pedidos preparados y empaquetados toca llevarlos al buzón.
+    // Mientras tanto la guía sigue: empaquetar, o la próxima receta
+    private void CheckAllPacked()
     {
-        if (currentStep != Step.CraftPotion) return;
-
-        // Si quedan pedidos sin poción, la guía sigue con la próxima receta
+        if (HomeStorage.Instance.PotionToPack != null) return;
+        if (packingTable != null && packingTable.IsBusy) return;
         if (QuestRequirements.GetUncoveredQuests(questManager).Count > 0) return;
 
         currentStep = Step.Deliver;
-        Show("¡Pociones listas! Salí de la mesa con E y entregalas en el mostrador.");
+        lastCraftingHint = null;
+        Show("¡Todo empaquetado! Salí de casa y dejá los paquetes en el buzón.");
     }
 
     private void HandleDelivered()
@@ -262,12 +265,21 @@ public class TutorialManager : MonoBehaviour
         if (!AllQuestsDelivered()) return;
 
         currentStep = Step.WaitingToSleep;
-        Show("Cobrás los pedidos al dormir. Juntá pronto para el ingrediente especial de tu poción del sueño pesado… o ya vas a ver. Subí y andá a la cama.");
+        GameProgressManager.Instance.BreakDawn(); // en el tutorial el amanecer llega acá
+        Show("Ya amaneció, y solo se duerme de día. Cobrás los pedidos al despertar: juntá pronto para el ingrediente especial de tu poción del sueño pesado… o ya vas a ver. Subí y andá a la cama.");
     }
 
     private void HandleSlept()
     {
         if (currentStep != Step.WaitingToSleep) return;
+        currentStep = Step.Done;
+        StartCoroutine(FinishNextFrame());
+    }
+
+    // La cama todavía está guardando: la marca de tutorial se saca cuando termina
+    private IEnumerator FinishNextFrame()
+    {
+        yield return null;
         FinishTutorial();
     }
 
@@ -314,15 +326,24 @@ public class TutorialManager : MonoBehaviour
 
             case Step.CraftPotion:
                 GuideCrafting();
+                CheckAllPacked();
                 break;
 
             case Step.Deliver:
-                highlighter.Add(deliveryInteraction);
+                if (GameProgressManager.Instance.IsOutside) highlighter.Add(mailbox);
+                else highlighter.Add(doorExit);
                 break;
 
             case Step.WaitingToSleep:
-                highlighter.Add(upstairs);
-                highlighter.Add(bed);
+                if (GameProgressManager.Instance.IsOutside)
+                {
+                    highlighter.Add(doorInteraction);
+                }
+                else
+                {
+                    highlighter.Add(upstairs);
+                    highlighter.Add(bed);
+                }
                 break;
         }
 
@@ -380,6 +401,23 @@ public class TutorialManager : MonoBehaviour
     private void GuideCrafting()
     {
         if (craftingRoom == null) return;
+
+        // De a una: antes de seguir hay que empaquetarla
+        if (packingTable != null && (packingTable.IsBusy || HomeStorage.Instance.PotionToPack != null))
+        {
+            if (packingTable.IsBusy || craftingRoom.IsBusy) return;
+
+            if (craftingRoom.IsInside)
+            {
+                highlighter.Add(craftingRoom);
+                ShowCraftingHint("¡Poción lista! Salí de la mesa con E: hay que empaquetarla.");
+                return;
+            }
+
+            highlighter.Add(packingTable);
+            ShowCraftingHint("Mirá la mesita de empaquetado y pulsá E.");
+            return;
+        }
 
         if (!craftingRoom.IsInside)
         {

@@ -12,7 +12,8 @@ public class GameProgressManager : MonoBehaviour
     public static GameProgressManager Instance { get; private set; }
 
     [SerializeField] private float nightDuration = 300f;
-    [SerializeField] private float dayDuration = 300f; // duración real en segundos de las 6 horas de crafteo (6am a 12pm)
+    [Tooltip("Segundos que tarda el reloj en avanzar durante el día. El día no termina solo: hay que dormir")]
+    [SerializeField] private float dayDuration = 300f;
 
     //para que sea mas entendible la noche y el dia con el nuevo skybox
     [SerializeField] private float dawnFraction = 0.25f;
@@ -31,23 +32,17 @@ public class GameProgressManager : MonoBehaviour
     public int Money { get; private set; }
     public float NightTimeRemaining { get; private set; }
     public bool IsNightActive { get; private set; }
-    public bool IsCraftingTimeActive { get; private set; }
     public float DayTimeRemaining { get; private set; }
-    public bool HasBeenOutsideThisCycle { get; private set; }
     public bool IsInsane { get; private set; } = true; // para el indicador de sanidad en las transiciones
     public int InventoryCount { get; private set; } = 0; // para tener un conteo de items que se quedan en la casa
     //public static bool HasSaveData => PlayerPrefs.HasKey(SaveKey);
     public static bool HasSaveData => PlayerPrefs.HasKey(DayKey);
 
     public event Action OnWentOutside;
-    public event Action OnNightTimeExpired;
+    public event Action OnWentInside;
 
-    public bool ShouldSpawnAtDoor { get; private set; }
-
-    public void MarkEnteredHouse()
-    {
-        ShouldSpawnAtDoor = true;
-    }
+    // Las escenas sin partida en curso no hacen pasar el tiempo
+    private bool inGameScene;
 
 
     public bool SleepIngredientPurchased { get; private set; }
@@ -74,7 +69,6 @@ public class GameProgressManager : MonoBehaviour
         SleepIngredientObtained = true;
     }
 
-    //para q solamente empiece el ciclo cuanod salga
     public bool IsOutside { get; private set; }
 
     public void MarkOutside()
@@ -85,9 +79,13 @@ public class GameProgressManager : MonoBehaviour
 
         OnWentOutside?.Invoke();
     }
-    public void MarkWentOutside()
+    public void MarkInside()
     {
-        HasBeenOutsideThisCycle = true;
+        IsOutside = false;
+
+        SetCompassVisible(false);
+
+        OnWentInside?.Invoke();
     }
     //arregla lo de que no haga el fade si empiezo de 0
     private bool pendingWelcomeFade;
@@ -130,7 +128,9 @@ public class GameProgressManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (IsMenuScene(scene.name))
+        inGameScene = !IsMenuScene(scene.name);
+
+        if (!inGameScene)
         {
             AkSoundEngine.StopAll(gameObject);
             SetCompassVisible(false);
@@ -143,35 +143,50 @@ public class GameProgressManager : MonoBehaviour
 
     private void Start()
     {
-        StartNight();
+        inGameScene = !IsMenuScene(SceneManager.GetActiveScene().name);
 
-        SetCompassVisible(false);
+        Resume();
     }
 
+    // La noche pasa sola, se esté adentro o afuera. En el tutorial el amanecer lo marca el propio tutorial
     private void Update()
     {
-        if (IsNightActive && IsOutside && !TutorialModeFlag.IsActive)
+        if (!inGameScene || TutorialModeFlag.IsActive) return;
+
+        if (IsNightActive)
         {
             NightTimeRemaining -= Time.deltaTime;
-            if (NightTimeRemaining <= 0f)
-            {
-                NightTimeRemaining = 0f;
-                IsNightActive = false;
-                OnNightTimeExpired?.Invoke();
-            }
+            if (NightTimeRemaining <= 0f) BreakDawn();
         }
-
-        if (IsCraftingTimeActive && !TutorialModeFlag.IsActive)
+        else
         {
-            DayTimeRemaining -= Time.deltaTime;
-            if (DayTimeRemaining <= 0f)
-            {
-                DayTimeRemaining = 0f;
-                IsCraftingTimeActive = false;
-            }
+            DayTimeRemaining = Mathf.Max(0f, DayTimeRemaining - Time.deltaTime);
         }
     }
-    
+
+    // Arranca desde el momento del día que está cargado
+    public void Resume()
+    {
+        IsOutside = false;
+        SetCompassVisible(false);
+
+        if (IsNightActive) OnNightStarted?.Invoke();
+        else OnDayStarted?.Invoke();
+    }
+
+    // De noche a día. Para volver a la noche hay que dormir
+    public void BreakDawn()
+    {
+        if (!IsNightActive) return;
+
+        IsNightActive = false;
+        NightTimeRemaining = 0f;
+        DayTimeRemaining = dayDuration;
+        Save();
+
+        OnDayStarted?.Invoke();
+    }
+
 
     public float LinearNightProgress
     {
@@ -186,7 +201,7 @@ public class GameProgressManager : MonoBehaviour
     {
         get
         {
-            if (!IsCraftingTimeActive) return 1f;
+            if (IsNightActive) return 0f;
             return 1f - Mathf.Clamp01(DayTimeRemaining / dayDuration);
         }
     }
@@ -215,59 +230,30 @@ public class GameProgressManager : MonoBehaviour
     {
         CurrentDay = 1;
         Money = 0;
-        HasBeenOutsideThisCycle = false;
-        ShouldSpawnAtDoor = false;
-        IsNightActive = false;
-        NightTimeRemaining = 0f;
         SleepIngredientPurchased = false;
         SleepIngredientObtained = false;
         SleepIngredientPurchaseDay = 0;
-        IsCraftingTimeActive = true;
-        DayTimeRemaining = dayDuration;
         RequestWelcomeFade();
-        Save();
         StartNight();
-    }
-
-    public void EnterHouse()
-    {
-        IsNightActive = false;
-        IsOutside = false;
-        IsCraftingTimeActive = true;
-        DayTimeRemaining = dayDuration;
-        OnDayStarted?.Invoke();
-
-        SetCompassVisible(false);
+        Save();
     }
 
     public void Sleep()
     {
         CurrentDay++;
-        HasBeenOutsideThisCycle = false;
-        ShouldSpawnAtDoor = false;
-        IsCraftingTimeActive = false;
 
+        // Guarda antes de avisar: el tutorial termina al empezar la noche
+        NightTimeRemaining = nightDuration;
+        IsNightActive = true;
         Save();
 
         StartNight();
     }
 
-    public float FullCycleProgress
-    {
-        get
-        {
-            if (IsOutside)
-                return LinearNightProgress * 0.5f;
-
-            if (IsCraftingTimeActive)
-                return 0.5f + DayProgress * 0.25f;
-
-            if (!IsNightActive)
-                return 0.75f; // crafteo cerrado, todavía no dormiste: se queda acá
-
-            return 0f; // recién arrancando el ciclo (justo después de dormir, antes de salir)
-        }
-    }
+    // Reloj: media vuelta de noche y un cuarto de día; ahí espera hasta que se duerma
+    public float FullCycleProgress => IsNightActive
+        ? LinearNightProgress * 0.5f
+        : 0.5f + DayProgress * 0.25f;
 
     public void AddMoney(int amount)
     {
@@ -282,7 +268,9 @@ public class GameProgressManager : MonoBehaviour
         {
             day = CurrentDay,
             money = Money,
-            shouldSpawnAtDoor = ShouldSpawnAtDoor,
+            isDay = !IsNightActive,
+            nightTimeRemaining = NightTimeRemaining,
+            dayTimeRemaining = DayTimeRemaining,
             sleepIngredientPurchased = SleepIngredientPurchased,
             sleepIngredientObtained = SleepIngredientObtained,
             sleepIngredientPurchaseDay = SleepIngredientPurchaseDay
@@ -303,6 +291,9 @@ public class GameProgressManager : MonoBehaviour
         {
             CurrentDay = 1;
             Money = 0;
+            IsNightActive = true;
+            NightTimeRemaining = nightDuration;
+            DayTimeRemaining = 0f;
             Debug.Log("[GameProgressManager] No hay datos guardados, arranca en día 1.");
             return;
         }
@@ -312,7 +303,10 @@ public class GameProgressManager : MonoBehaviour
 
         CurrentDay = data.day;
         Money = data.money;
-        ShouldSpawnAtDoor = data.shouldSpawnAtDoor;
+        IsNightActive = !data.isDay;
+        // Las partidas viejas no guardaban el tiempo: arrancan con la noche entera
+        NightTimeRemaining = data.isDay ? 0f : data.nightTimeRemaining > 0f ? data.nightTimeRemaining : nightDuration;
+        DayTimeRemaining = data.dayTimeRemaining;
         SleepIngredientPurchased = data.sleepIngredientPurchased;
         SleepIngredientObtained = data.sleepIngredientObtained;
         SleepIngredientPurchaseDay = data.sleepIngredientPurchaseDay;
@@ -343,7 +337,9 @@ public class GameProgressManager : MonoBehaviour
     {
         public int day;
         public int money;
-        public bool shouldSpawnAtDoor;
+        public bool isDay;
+        public float nightTimeRemaining;
+        public float dayTimeRemaining;
         public bool sleepIngredientPurchased;
         public bool sleepIngredientObtained;
         public int sleepIngredientPurchaseDay;

@@ -11,7 +11,8 @@ public class DoorInteraction : Interactable
 
     [SerializeField] private CharacterController playerController;
     [SerializeField] private DoorPassage passage;
-    [SerializeField] private DayTransition dayTransition;
+    [Tooltip("Lleva lo del canasto volando hasta la mesa")]
+    [SerializeField] private BasketUnload unload;
 
     public bool EntryBlocked { get; set; }
     public string BlockedMessage { get; set; } = "No puedo entrar todavía.";
@@ -28,24 +29,35 @@ public class DoorInteraction : Interactable
             return;
         }
 
+        int carried = inventory.TotalCount;
+
         playerController.GetComponent<PlayerAutoWalk>()
-            .PassDoor(passage, true, cameraTransition, FinishNight, null);
+            .PassDoor(passage, true, cameraTransition, StoreBasket, () => Arrived(carried));
     }
 
     // Pasa con la pantalla en negro, antes de aparecer adentro
-    private IEnumerator FinishNight()
+    private IEnumerator StoreBasket()
     {
-        int itemsCollected = inventory.TotalCount;
-
+        unload.Hold(inventory.Container.Contents);
         HomeStorage.Instance.Deposit(inventory);
-        GameProgressManager.Instance.MarkEnteredHouse();
-        HomeStorage.Instance.Save();
-        //GameProgressManager.Instance.Save();
-        questManager.Save();
         basketDisplay.ClearAll();
         basketDisplay.SetAvailable(false);
+        GameProgressManager.Instance.MarkInside();
+        GameSaveSystem.SaveAll(questManager);
+        yield break;
+    }
 
-        dayTransition.PlayEndOfNight(itemsCollected, () => GameProgressManager.Instance.EnterHouse(), true);
-        yield return new WaitWhile(() => dayTransition.IsPlaying);
+    private void Arrived(int carried)
+    {
+        if (carried <= 0) return;
+
+        // Entra mirando la mesa, para ver llegar las cosas
+        playerController.GetComponent<PlayerLook>().FaceDirection(unload.Focus - playerController.transform.position);
+        playerController.GetComponent<PlayerMovement>().ResetMotion();
+        unload.Send();
+
+        DialogueUI.Instance.ShowMessage("Ofelia", Localized(
+            "Cada cosa del canasto a su lugar en la mesa.",
+            "Everything in my basket, off to its place on the table."));
     }
 }

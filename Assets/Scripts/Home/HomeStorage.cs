@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Todo lo que está guardado en la casa: despensa (crudos y procesados), caldero y pociones hechas.
+// Todo lo que está guardado en la casa: despensa (crudos y procesados), caldero, pociones hechas y paquetes.
 // Las operaciones no guardan solas: quien las llama decide cuándo hacer Save() o GameSaveSystem.SaveAll().
 public class HomeStorage : MonoBehaviour
 {
@@ -11,7 +11,7 @@ public class HomeStorage : MonoBehaviour
 
     public static HomeStorage Instance { get; private set; }
 
-    public event Action OnStorageChanged; // cualquier cambio: despensa, caldero o pociones
+    public event Action OnStorageChanged; // cualquier cambio: despensa, caldero, pociones o paquetes
     public event Action OnPotionsChanged;
 
     public ItemContainer Pantry { get; } = new ItemContainer();
@@ -19,6 +19,16 @@ public class HomeStorage : MonoBehaviour
 
     private readonly List<PotionData> craftedPotions = new List<PotionData>();
     public IReadOnlyList<PotionData> CraftedPotions => craftedPotions;
+
+    private readonly List<PotionData> packages = new List<PotionData>();
+    public IReadOnlyList<PotionData> Packages => packages;
+
+    // La poción hecha que espera ir a la mesita
+    public PotionData PotionToPack => craftedPotions.Find(IsPackable);
+
+    // La del sueño pesado es para Ofelia: no se empaqueta ni se entrega
+    public static bool IsPackable(PotionData potion) =>
+        potion != null && potion != GameDatabase.Instance.SleepPotion;
 
     private void Awake()
     {
@@ -76,6 +86,25 @@ public class HomeStorage : MonoBehaviour
         return true;
     }
 
+    // ---------- Paquetes ----------
+
+    public bool Pack(PotionData potion)
+    {
+        if (!IsPackable(potion) || !craftedPotions.Remove(potion)) return false;
+
+        packages.Add(potion);
+        RaisePotionsChanged();
+        return true;
+    }
+
+    public bool RemovePackage(PotionData potion)
+    {
+        if (!packages.Remove(potion)) return false;
+
+        RaisePotionsChanged();
+        return true;
+    }
+
     // ---------- Save ----------
 
     public void Save()
@@ -90,6 +119,9 @@ public class HomeStorage : MonoBehaviour
 
         foreach (PotionData potion in craftedPotions)
             data.potionIds.Add(potion.Id);
+
+        foreach (PotionData potion in packages)
+            data.packageIds.Add(potion.Id);
 
         string json = JsonUtility.ToJson(data);
         PlayerPrefs.SetString(SaveKey, json);
@@ -114,18 +146,23 @@ public class HomeStorage : MonoBehaviour
         Pantry.LoadEntries(data.pantry, database);
         Cauldron.LoadEntries(data.cauldron, database);
 
-        craftedPotions.Clear();
-        if (database != null)
-        {
-            foreach (string potionId in data.potionIds)
-            {
-                PotionData potion = database.FindPotion(potionId);
-                if (potion != null) craftedPotions.Add(potion);
-                else Debug.LogWarning($"[HomeStorage] Poción guardada desconocida: '{potionId}'.");
-            }
-        }
+        LoadPotions(data.potionIds, craftedPotions, database);
+        LoadPotions(data.packageIds, packages, database);
 
         RaisePotionsChanged();
+    }
+
+    private static void LoadPotions(List<string> ids, List<PotionData> target, GameDatabase database)
+    {
+        target.Clear();
+        if (database == null) return;
+
+        foreach (string potionId in ids)
+        {
+            PotionData potion = database.FindPotion(potionId);
+            if (potion != null) target.Add(potion);
+            else Debug.LogWarning($"[HomeStorage] Poción guardada desconocida: '{potionId}'.");
+        }
     }
 
     public void ResetInMemory()
@@ -133,6 +170,7 @@ public class HomeStorage : MonoBehaviour
         Pantry.Clear();
         Cauldron.Clear();
         craftedPotions.Clear();
+        packages.Clear();
         RaisePotionsChanged();
     }
 
@@ -142,5 +180,6 @@ public class HomeStorage : MonoBehaviour
         public List<ItemEntry> pantry = new List<ItemEntry>();
         public List<ItemEntry> cauldron = new List<ItemEntry>();
         public List<string> potionIds = new List<string>();
+        public List<string> packageIds = new List<string>();
     }
 }

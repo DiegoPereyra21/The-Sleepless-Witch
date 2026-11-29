@@ -16,12 +16,6 @@ public class DoorExitInteraction : TriggerInteractable
 
     public override void Interact(PlayerInteractor player)
     {
-        if (!GameProgressManager.Instance.IsNightActive)
-        {
-            DialogueUI.Instance.ShowMessage("Ofelia", "No puedo salir sin dormir primero.");
-            return;
-        }
-
         playerController.GetComponent<PlayerAutoWalk>()
             .PassDoor(passage, false, cameraTransition, GoOutside, () => OnUsed?.Invoke());
     }
@@ -32,7 +26,6 @@ public class DoorExitInteraction : TriggerInteractable
         ForgetPlayer();
 
         basketDisplay.SetAvailable(true);
-        GameProgressManager.Instance.MarkWentOutside();
         GameProgressManager.Instance.MarkOutside();
         yield break;
     }

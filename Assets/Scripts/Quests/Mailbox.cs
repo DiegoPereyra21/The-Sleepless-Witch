@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Mailbox : Interactable
@@ -10,6 +11,11 @@ public class Mailbox : Interactable
     [SerializeField] private float interactRadius = 2f;
 
     private List<QuestData> pendingLetters = new List<QuestData>();
+
+    public event System.Action OnDelivered;
+
+    // Paquetes que corresponden a algún pedido activo
+    public int DeliverableCount => FindDeliverable().Count;
 
     public int RemainingCount
     {
@@ -45,11 +51,31 @@ public class Mailbox : Interactable
         if (pendingLetters.Count != before) Save();
     }
 
-    public override string Prompt => Localized("Revisar el buzón", "Check the mailbox");
+    public override string Prompt
+    {
+        get
+        {
+            int count = DeliverableCount;
+            if (count == 0) return Localized("Revisar el buzón", "Check the mailbox");
+
+            return count == 1
+                ? Localized("Dejar el paquete", "Send the parcel")
+                : Localized($"Dejar {count} paquetes", $"Send {count} parcels");
+        }
+    }
+
     public override bool IsInRange(Vector3 playerPosition) => IsWithin(playerPosition, interactRadius);
 
+    // Primero se dejan los paquetes; sin nada para dejar, se leen las cartas
     public override void Interact(PlayerInteractor player)
     {
+        List<QuestData> deliverable = FindDeliverable();
+        if (deliverable.Count > 0)
+        {
+            Deliver(deliverable);
+            return;
+        }
+
         // Cartas que ya están activas (tomadas en una sesión anterior) no tienen que seguir bloqueando la lista
         pendingLetters.RemoveAll(q => questManager.IsQuestActive(q));
 
@@ -58,7 +84,9 @@ public class Mailbox : Interactable
 
         if (letter == null)
         {
-            DialogueUI.Instance.ShowMessage("Ofelia", "No tengo más cartas por ahora.");
+            DialogueUI.Instance.ShowMessage("Ofelia", HomeStorage.Instance.Packages.Count > 0
+                ? "No hay cartas, y ningún paquete mío coincide con un pedido."
+                : "No tengo más cartas por ahora.");
             return;
         }
 
@@ -71,6 +99,38 @@ public class Mailbox : Interactable
         {
             DialogueUI.Instance.ShowMessage("Ofelia", "Ya tengo demasiados pedidos, no puedo aceptar más por ahora.");
         }
+    }
+
+    private List<QuestData> FindDeliverable()
+    {
+        List<QuestData> result = new List<QuestData>();
+        List<PotionData> parcels = new List<PotionData>(HomeStorage.Instance.Packages);
+
+        foreach (QuestData quest in questManager.ActiveQuests)
+        {
+            if (quest == null || questManager.PendingDeliveries.Contains(quest)) continue;
+            if (parcels.Remove(quest.Potion)) result.Add(quest);
+        }
+
+        return result;
+    }
+
+    // La paga llega al despertar
+    private void Deliver(List<QuestData> quests)
+    {
+        foreach (QuestData quest in quests)
+        {
+            HomeStorage.Instance.RemovePackage(quest.Potion);
+            questManager.MarkPendingDelivery(quest);
+        }
+
+        GameSaveSystem.SaveAll(questManager);
+
+        DialogueUI.Instance.ShowMessage("Ofelia", quests.Count == 1
+            ? "Dejé el paquete en el buzón. La paga llega cuando duerma."
+            : $"Dejé {quests.Count} paquetes en el buzón. La paga llega cuando duerma.");
+
+        OnDelivered?.Invoke();
     }
 
     private void Save()

@@ -4,20 +4,20 @@ using UnityEngine;
 public class BedInteraction : TriggerInteractable
 {
     [SerializeField] private QuestManager questManager;
-    [SerializeField] private PotionDisplayArea potionDisplayArea;
     private DayTransition dayTransition;
 
     private void Awake() => dayTransition = GetComponent<DayTransition>();
 
     public override string Prompt => Localized("Acostarse", "Go to bed");
 
-    //para que no pueda ir a dormir sin haber salido nunca
-
+    // Solo se duerme de día: de noche hay que esperar a que amanezca
     public override void Interact(PlayerInteractor player)
     {
-        if (!GameProgressManager.Instance.HasBeenOutsideThisCycle)
+        if (GameProgressManager.Instance.IsNightActive)
         {
-            DialogueUI.Instance.ShowMessage("Ofelia", "No puedo acostarme ahora, tengo que recolectar.");
+            DialogueUI.Instance.ShowMessage("Ofelia", Localized(
+                "Todavía es de noche. Voy a poder dormir cuando amanezca.",
+                "It's still night. I'll be able to sleep once the sun comes up."));
             return;
         }
 
@@ -42,7 +42,6 @@ public class BedInteraction : TriggerInteractable
 
         HomeStorage.Instance.ReturnCauldronToPantry(); //lo que quedó en el caldero vuelve a su mesa
         questManager.ProcessPendingDeliveries();
-        potionDisplayArea.ClearAll();
         GameProgressManager.Instance.Sleep();
         GameSaveSystem.SaveAll(questManager);
         dayTransition.PlayDayIntro(GameProgressManager.Instance.CurrentDay, moneyBeforeSleep);
@@ -50,8 +49,6 @@ public class BedInteraction : TriggerInteractable
 
     private void Start()
     {
-        if (GameProgressManager.Instance.ShouldSpawnAtDoor) return;
-
         if (GameProgressManager.Instance.ConsumeWelcomeFade())
             dayTransition.PlayDayIntro(GameProgressManager.Instance.CurrentDay, GameProgressManager.Instance.Money);
     }

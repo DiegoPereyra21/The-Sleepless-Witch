@@ -11,7 +11,8 @@ public enum ProcessCheck
 public enum BrewFailure
 {
     EmptyCauldron,
-    NoRecipe
+    NoRecipe,
+    PotionToPack
 }
 
 // Reglas del crafteo sobre lo guardado en la casa. No conoce nada de la escena ni de la interfaz.
@@ -105,7 +106,15 @@ public class CraftingService
             return false;
         }
 
-        if (SpoilsWrongMix || HasRecipe()) return true;
+        // De a una: la anterior tiene que quedar empaquetada
+        PotionData next = recipes.Match(Cauldron.Contents);
+        if (storage.PotionToPack != null && (next == null || HomeStorage.IsPackable(next)))
+        {
+            BrewFailed?.Invoke(BrewFailure.PotionToPack);
+            return false;
+        }
+
+        if (SpoilsWrongMix || next != null) return true;
 
         BrewFailed?.Invoke(BrewFailure.NoRecipe);
         return false;

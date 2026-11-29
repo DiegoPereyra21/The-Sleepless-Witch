@@ -247,6 +247,45 @@ public class PlayerAutoWalk : MonoBehaviour
         return vector;
     }
 
+    // ---------- Puesto de trabajo ----------
+
+    // Camina hasta ese punto y queda ahí, mirando como él, hasta que se llame a LetGo
+    public IEnumerator StandAt(Transform spot)
+    {
+        Begin(doorSpeed);
+        Vector3 feet = transform.position - pivotOffset;
+        Vector3 target = OnGround(spot.position);
+        Vector3 facing = Flat(spot.forward).normalized;
+
+        while (feet != target || Vector3.Angle(transform.forward, facing) > 2f)
+        {
+            Vector3 remaining = Flat(target - feet);
+            feet = Vector3.MoveTowards(feet, target, doorSpeed * Time.deltaTime);
+            bool walking = feet != target;
+
+            Place(feet);
+            Turn(walking && remaining.magnitude > 0.5f ? remaining.normalized : facing, turnSpeed * Time.deltaTime);
+            animator.SetBool("IsWalking", walking);
+            animator.SetFloat("VelZ", walking ? doorSpeed : 0f);
+            movement.SetScriptedVelocity(walking ? transform.forward * doorSpeed : Vector3.zero);
+            yield return null;
+        }
+
+        animator.SetBool("IsWalking", false);
+        animator.SetFloat("VelZ", 0f);
+        movement.SetScriptedVelocity(Vector3.zero);
+    }
+
+    public void LetGo()
+    {
+        if (!IsBusy) return;
+
+        controller.enabled = true;
+        IsBusy = false;
+        look.FaceDirection(transform.forward);
+        movement.ResetMotion();
+    }
+
     // ---------- Común ----------
 
     private void Begin(float walkSpeed)

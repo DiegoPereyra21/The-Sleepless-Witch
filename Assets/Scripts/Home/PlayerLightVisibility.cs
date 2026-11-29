@@ -6,23 +6,26 @@ public class PlayerLightVisibility : MonoBehaviour
 
     private void OnEnable()
     {
-        GameProgressManager.Instance.OnWentOutside += ShowLight;
-        GameProgressManager.Instance.OnDayStarted += HideLight;
+        GameProgressManager.Instance.OnWentOutside += Refresh;
+        GameProgressManager.Instance.OnWentInside += Refresh;
+        GameProgressManager.Instance.OnDayStarted += Refresh;
+        GameProgressManager.Instance.OnNightStarted += Refresh;
 
         Refresh();
     }
 
     private void OnDisable()
     {
-        GameProgressManager.Instance.OnWentOutside -= ShowLight;
-        GameProgressManager.Instance.OnDayStarted -= HideLight;
+        GameProgressManager.Instance.OnWentOutside -= Refresh;
+        GameProgressManager.Instance.OnWentInside -= Refresh;
+        GameProgressManager.Instance.OnDayStarted -= Refresh;
+        GameProgressManager.Instance.OnNightStarted -= Refresh;
     }
 
+    // La luz solo hace falta afuera y de noche
     private void Refresh()
     {
-        playerLight.SetActive(GameProgressManager.Instance.IsOutside);
+        GameProgressManager progress = GameProgressManager.Instance;
+        playerLight.SetActive(progress.IsOutside && progress.IsNightActive);
     }
-
-    private void ShowLight() => playerLight.SetActive(true);
-    private void HideLight() => playerLight.SetActive(false);
 }

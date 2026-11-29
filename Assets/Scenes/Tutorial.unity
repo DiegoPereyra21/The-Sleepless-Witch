@@ -572,17 +572,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efae9cbcaa8cf7646bd34a1f94016a76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StairInteraction
---- !u!114 &15915736 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4391997574762106731, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
-  m_PrefabInstance: {fileID: 15915732}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b107a5c5ee988d542997e1b15346d402, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DeliveryInteraction
 --- !u!114 &15915737 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2166817073692332614, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
@@ -2893,7 +2882,6 @@ MonoBehaviour:
   doorExit: {fileID: 15915734}
   questManager: {fileID: 1952524287}
   craftingRoom: {fileID: 15915737}
-  deliveryInteraction: {fileID: 15915736}
   playerCollector: {fileID: 1154876266}
   doorInteraction: {fileID: 174860963}
   inventory: {fileID: 1097611477}

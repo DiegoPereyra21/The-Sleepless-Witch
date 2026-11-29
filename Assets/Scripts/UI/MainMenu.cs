@@ -239,7 +239,7 @@ public class MainMenu : MonoBehaviour
 
         HomeStorage.Instance.Load();
         GameProgressManager.Instance.Load();
-        GameProgressManager.Instance.StartNight();
+        GameProgressManager.Instance.Resume();
         GameProgressManager.Instance.RequestWelcomeFade();
 
         SceneManager.LoadSceneAsync(gameSceneName);

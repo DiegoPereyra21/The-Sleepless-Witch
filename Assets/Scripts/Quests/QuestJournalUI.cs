@@ -14,9 +14,11 @@ public class QuestJournalUI : MonoBehaviour
 
     private static readonly Color CraftedColor = new Color(1f, 0.5f, 0f, 0.25f);   //naranja, poca transparencia
     private static readonly Color DeliveredColor = new Color(0f, 0.8f, 0.2f, 0.25f); //verde, poca transparencia
+    private static readonly Color PackedColor = new Color(0.62f, 0.4f, 0.9f, 0.3f); //violeta
 
 
     private VisualElement journalRoot;
+    private List<PotionData> unassignedParcels; // paquetes que todavía no se anotaron en una tarjeta
     private Label titleLabel;
     private bool isCollapsed;
     private ScrollView scrollView;
@@ -57,6 +59,7 @@ public class QuestJournalUI : MonoBehaviour
         GameProgressManager.Instance.OnDayStarted += Refresh;
         GameProgressManager.Instance.OnNightStarted += Refresh;
         GameProgressManager.Instance.OnWentOutside += Refresh;
+        GameProgressManager.Instance.OnWentInside += Refresh;
         Refresh();
     }
 
@@ -68,6 +71,7 @@ public class QuestJournalUI : MonoBehaviour
         GameProgressManager.Instance.OnDayStarted -= Refresh;
         GameProgressManager.Instance.OnNightStarted -= Refresh;
         GameProgressManager.Instance.OnWentOutside -= Refresh;
+        GameProgressManager.Instance.OnWentInside -= Refresh;
     }
 
     private void Refresh()
@@ -80,6 +84,7 @@ public class QuestJournalUI : MonoBehaviour
 
         List<QuestData> uncovered = QuestRequirements.GetUncoveredQuests(questManager);
         Dictionary<ItemData, int> remaining = new Dictionary<ItemData, int>();
+        unassignedParcels = new List<PotionData>(HomeStorage.Instance.Packages);
 
         foreach (QuestData quest in questManager.ActiveQuests)
         {
@@ -193,17 +198,17 @@ public class QuestJournalUI : MonoBehaviour
         return row;
     }
 
-    // covered = la quest ya no necesita ingredientes (poción hecha o entregada).
+    // covered = la quest ya no necesita ingredientes (poción hecha, empaquetada o entregada).
     private void ApplyQuestStatus(VisualElement card, QuestData quest, bool covered)
     {
         bool delivered = questManager.PendingDeliveries.Contains(quest);
-        bool crafted = !delivered && covered;
+        bool packed = !delivered && covered && unassignedParcels.Remove(quest.Potion);
 
-        if (!delivered && !crafted) return;
+        if (!delivered && !covered) return;
 
-        card.style.backgroundColor = delivered ? DeliveredColor : CraftedColor;
+        card.style.backgroundColor = delivered ? DeliveredColor : packed ? PackedColor : CraftedColor;
 
-        Label statusLabel = new Label(delivered ? "Entregada" : "Crafteada");
+        Label statusLabel = new Label(delivered ? "Entregada" : packed ? "Empaquetada" : "Crafteada");
         statusLabel.style.position = Position.Absolute;
         statusLabel.style.top = 4;
         statusLabel.style.right = 4;

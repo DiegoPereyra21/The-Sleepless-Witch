@@ -34,7 +34,7 @@ public class PlayerCollector : MonoBehaviour
 
         if (!GameProgressManager.Instance.IsNightActive)
         {
-            DialogueUI.Instance.ShowMessage("Ofelia", "Ya pasó demasiado tiempo, esto ya no sirve de nada.");
+            DialogueUI.Instance.ShowMessage("Ofelia", "De día esto está marchito. Hay que esperar a la noche.");
             return;
         }
 

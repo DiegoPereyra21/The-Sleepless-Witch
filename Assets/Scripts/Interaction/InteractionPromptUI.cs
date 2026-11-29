@@ -39,11 +39,13 @@ public class InteractionPromptUI : MonoBehaviour
         // Con el mouse libre (canasto abierto) no hace falta el punto
         Show(dot, playing && interactor.IsLooking && movement.IsFollowView && interactor.Captured == null
             && UnityEngine.Cursor.lockState == CursorLockMode.Locked);
-        Show(prompt, playing && target != null);
+        string text = target != null ? target.Prompt : null;
+        bool hasText = !string.IsNullOrEmpty(text); // sin texto no hay nada que ofrecer
+        Show(prompt, playing && hasText);
 
-        if (target == null) return;
+        if (!hasText) return;
 
-        promptText.text = target.Prompt;
+        promptText.text = text;
         // En la mesa de crafteo el cartel va abajo para no tapar la vista
         prompt.parent.style.top = Length.Percent(interactor.Captured != null ? 93f : 58f);
     }

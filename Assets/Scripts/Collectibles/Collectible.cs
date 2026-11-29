@@ -55,7 +55,6 @@ namespace Game.Collectibles
         protected override void OnEnable()
         {
             base.OnEnable();
-            GameProgressManager.Instance.OnNightTimeExpired += HandleDayBroke;
             GameProgressManager.Instance.OnDayStarted += HandleDayBroke;
             GameProgressManager.Instance.OnNightStarted += HandleNightStarted;
         }
@@ -63,9 +62,15 @@ namespace Game.Collectibles
         protected override void OnDisable()
         {
             base.OnDisable();
-            GameProgressManager.Instance.OnNightTimeExpired -= HandleDayBroke;
             GameProgressManager.Instance.OnDayStarted -= HandleDayBroke;
             GameProgressManager.Instance.OnNightStarted -= HandleNightStarted;
+        }
+
+        // Si aparece con el sol ya arriba, aparece marchito
+        private void Start()
+        {
+            if (!GameProgressManager.Instance.IsNightActive)
+                HandleDayBroke();
         }
 
         private void HandleDayBroke()

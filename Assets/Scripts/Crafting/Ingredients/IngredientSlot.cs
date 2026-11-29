@@ -32,6 +32,7 @@ public class IngredientSlot : MonoBehaviour, IDragSource, ICraftingPart
     private CraftingService service;
     private bool pointed;
     private float zoom;
+    private int incoming; // vienen del canasto: ya están en la despensa pero todavía no llegaron a la vista
 
     public ItemKey Key => new ItemKey(item, state);
     public bool CanDrag => Count > 0;
@@ -40,7 +41,33 @@ public class IngredientSlot : MonoBehaviour, IDragSource, ICraftingPart
     // Contornos de los modelos que se están viendo (para que el tutorial los haga titilar)
     public IReadOnlyList<InteractableOutline> Outlines => outlines;
 
-    private int Count => service != null ? service.Pantry.Count(Key) : 0;
+    private int Count => service != null ? Mathf.Max(0, service.Pantry.Count(Key) - incoming) : 0;
+
+    // Cuántas unidades se ven como disponibles
+    public int ShownCount => Count;
+
+    // Reserva unidades que están en camino: no se muestran hasta Receive
+    public void Expect(int amount)
+    {
+        incoming += amount;
+        Refresh();
+    }
+
+    public void Receive()
+    {
+        if (incoming <= 0) return;
+
+        incoming--;
+        Refresh();
+    }
+
+    // Un modelo igual a los del estante, para quien lo traiga volando
+    public Transform CreateVisual() => CraftingModels.Create(Key, transform, itemSize);
+
+    // Dónde se apoya la unidad con ese número; pasadas las visibles, en el último lugar
+    public Vector3 PlaceFor(int index) => places.Length > 0
+        ? transform.TransformPoint(places[Mathf.Clamp(index, 0, places.Length - 1)])
+        : transform.position;
 
     public void Bind(CraftingService craftingService)
     {

@@ -1768,7 +1768,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayWarningNotifier
   speakerName: Ofelia
-  message: "Se hizo de d\xEDa... tengo que volver a casa"
+  message: "Ya amaneci\xF3: lo del bosque se marchit\xF3 hasta la pr\xF3xima noche.
+    Cuando quiera puedo ir a dormir."
   displayDuration: 4
 --- !u!1001 &350959479114965559
 PrefabInstance:

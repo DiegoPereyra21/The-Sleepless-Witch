@@ -207,6 +207,57 @@
     display: none;
 }
 
+.tray--outside .tray__card--potion {
+    display: none;
+}
+
+.tray__card--parcel {
+    background-color: rgba(70, 40, 22, 0.88);
+    border-color: rgba(240, 205, 140, 0.9);
+}
+
+/* Paquete de papel atado, con la poción en la etiqueta */
+.parcel__box {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 6px;
+    bottom: 4px;
+    background-color: rgb(194, 150, 98);
+    border-width: 2px;
+    border-color: rgb(120, 84, 48);
+    border-radius: 6px;
+}
+
+.parcel__string-across {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 25px;
+    height: 4px;
+    background-color: rgb(122, 52, 150);
+}
+
+.parcel__string-down {
+    position: absolute;
+    left: 23px;
+    top: 6px;
+    bottom: 4px;
+    width: 4px;
+    background-color: rgb(122, 52, 150);
+}
+
+.parcel__tag {
+    position: absolute;
+    right: -5px;
+    bottom: -4px;
+    width: 26px;
+    height: 26px;
+    background-color: rgb(255, 238, 200);
+    border-radius: 13px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
 /* Nombre y cantidad de cada ingrediente del caldero, centrados debajo de él */
 .chip {
     position: absolute;

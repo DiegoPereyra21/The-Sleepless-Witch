@@ -5,11 +5,12 @@ using System.Linq;
 public static class QuestRequirements
 {
     // Quests activas que todavía necesitan ingredientes:
-    // no están entregadas y no hay una poción ya hecha que las cubra.
+    // no están entregadas y no hay una poción ya hecha o empaquetada que las cubra.
     public static List<QuestData> GetUncoveredQuests(QuestManager questManager)
     {
         List<QuestData> result = new List<QuestData>();
         List<PotionData> crafted = new List<PotionData>(HomeStorage.Instance.CraftedPotions);
+        crafted.AddRange(HomeStorage.Instance.Packages);
 
         foreach (QuestData quest in questManager.ActiveQuests)
         {

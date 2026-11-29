@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// La única vista de la mesa: dónde se para la cámara y cuánto tiene que abarcar
+// Vista fija sobre una mesa: dónde se para la cámara y cuánto tiene que abarcar
 public class CraftingView : MonoBehaviour
 {
     [Tooltip("Ángulo horizontal que tiene que entrar en pantalla para ver toda la mesa")]
