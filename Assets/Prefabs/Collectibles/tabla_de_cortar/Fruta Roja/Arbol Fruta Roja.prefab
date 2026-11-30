@@ -70,16 +70,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 0f74d79be33b69241b804eefb890577d, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 0f74d79be33b69241b804eefb890577d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: a06c77b5f76ddf74da1704556a7d0d63, type: 2}
+      objectReference: {fileID: 2100000, guid: d9fc21b7d6185d843a8b42347c259399, type: 2}
     - target: {fileID: -7511558181221131132, guid: 0f74d79be33b69241b804eefb890577d, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: db7e156f7fa1c5d45864be2c4dbe9936, type: 2}
+      objectReference: {fileID: 2100000, guid: 57668f9c43b11be4880c93a612499a6e, type: 2}
     - target: {fileID: -7511558181221131132, guid: 0f74d79be33b69241b804eefb890577d, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
@@ -91,7 +91,7 @@ PrefabInstance:
     - target: {fileID: -5754084199372789682, guid: 0f74d79be33b69241b804eefb890577d, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 7263293017541159379, guid: b5b9542d6e5f03b45945ed1af770b991, type: 3}
+      objectReference: {fileID: 1494409592799335120, guid: 68487a8b8b8f6ec4d9dfd3bbc23d696b, type: 3}
     - target: {fileID: 919132149155446097, guid: 0f74d79be33b69241b804eefb890577d, type: 3}
       propertyPath: m_Name
       value: Arbol Fruta Roja
@@ -122,6 +122,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0f74d79be33b69241b804eefb890577d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1312001648636297755}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0f74d79be33b69241b804eefb890577d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7279823031578066687}
   m_SourcePrefab: {fileID: 100100000, guid: 0f74d79be33b69241b804eefb890577d, type: 3}
 --- !u!1 &2108334796219246617 stripped
 GameObject:
@@ -182,6 +185,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6e7b4ad7900a3e4fb4b54985313f464, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Collectibles.Collectible
+  outline: {fileID: -3772203639595644997}
+  lookRadius: 0
+  lookOffset: {x: 0, y: 0, z: 0}
+  lookMargin: 0
   value: 1
   collectDuration: 0.3
   collectRiseHeight: 1
@@ -189,7 +196,6 @@ MonoBehaviour:
   destroyOnCollect: 0
   shakeDuration: 0.3
   shakeStrength: 0.1
-  outline: {fileID: -3772203639595644997}
   dayShrinkDuration: 1.5
   dayShrinkScaleFactor: 0.35
 --- !u!114 &-8992527412851840759
@@ -207,6 +213,10 @@ MonoBehaviour:
   possibleModels:
   - fullModel: {fileID: 103308766295183574, guid: a058a781b8bd7a544be0676e21d9f72e, type: 3}
     depletedModel: {fileID: 3228239747335483890, guid: a703509c3d5de154c9f4414cdec294ab, type: 3}
+  - fullModel: {fileID: 103308766295183574, guid: 4688538e67d024b46a5844c553732294, type: 3}
+    depletedModel: {fileID: 3228239747335483890, guid: 85865a52ad92e2749a71d6ee60504fb4, type: 3}
+  - fullModel: {fileID: 103308766295183574, guid: 99cd1de55ab0a3f46a612bfe2ebe8c30, type: 3}
+    depletedModel: {fileID: 3228239747335483890, guid: c91b11f50da66ad4cbf1798e1e6f39f6, type: 3}
   outlineRenderer: {fileID: 1312001648636297755}
   randomizeRotation: 1
 --- !u!114 &-3772203639595644997
@@ -237,3 +247,16 @@ MonoBehaviour:
   _outlineMaterial: {fileID: 11400000, guid: 412e063c445e6f344a2a89a103547f7a, type: 2}
   _outlineRenderers:
   - {fileID: 451119878054726092, guid: 47e7c7c20b27f8845bb479fbd88daa88, type: 3}
+--- !u!114 &7279823031578066687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2108334796219246617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bbdd356ace1e8646ba7f15e540f47d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Collectibles.SpawnBlocker
+  radius: 3.6

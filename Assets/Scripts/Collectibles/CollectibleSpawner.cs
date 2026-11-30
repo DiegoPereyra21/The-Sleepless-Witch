@@ -52,6 +52,7 @@ namespace Game.Collectibles
             for (int attempt = 0; attempt < maxAttemptsPerItem; attempt++)
             {
                 if (!TryGetGroundPoint(out Vector3 candidate, out Vector3 candidateNormal)) continue;
+                if (SpawnBlocker.Blocks(candidate)) continue;
 
                 bool valid = true;
                 foreach (var pos in spawnedPositions)

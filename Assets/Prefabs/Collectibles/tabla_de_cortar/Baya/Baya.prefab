@@ -46,7 +46,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 208671729453974855}
-  m_Mesh: {fileID: 4729085796499470811, guid: ad31b9bbce501134e9772cc2367347bd, type: 3}
+  m_Mesh: {fileID: -2461204300614859339, guid: 5bb10185ec721df4eb534a0e3626afa0, type: 3}
 --- !u!23 &3458572707724667850
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -72,9 +72,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0a19353d29420264688e567e96182083, type: 2}
-  - {fileID: 2100000, guid: 22ded42c086247b479f07caca011d847, type: 2}
-  - {fileID: 2100000, guid: 00faba55d72a8094e86aa2cd310a32af, type: 2}
+  - {fileID: 2100000, guid: d9fc21b7d6185d843a8b42347c259399, type: 2}
+  - {fileID: 2100000, guid: 595c1fa63050a404a81022106e56bca0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -131,6 +130,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6e7b4ad7900a3e4fb4b54985313f464, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Collectibles.Collectible
+  outline: {fileID: 8299068508091276956}
+  lookRadius: 0
+  lookOffset: {x: 0, y: 0, z: 0}
+  lookMargin: 0
   value: 1
   collectDuration: 0.3
   collectRiseHeight: 1
@@ -138,7 +141,6 @@ MonoBehaviour:
   destroyOnCollect: 0
   shakeDuration: 0.3
   shakeStrength: 0.1
-  outline: {fileID: 8299068508091276956}
   dayShrinkDuration: 1.5
   dayShrinkScaleFactor: 0.35
 --- !u!135 &-552512271856669258
@@ -177,8 +179,10 @@ MonoBehaviour:
   possibleModels:
   - fullModel: {fileID: 1531158906788390468, guid: d91005bb535fb1d409f95908dde159b3, type: 3}
     depletedModel: {fileID: 4690961609005241132, guid: 1fbc3bca6d94d4d47bc6bf981a54b312, type: 3}
-  - fullModel: {fileID: 1531158906788390468, guid: d91005bb535fb1d409f95908dde159b3, type: 3}
-    depletedModel: {fileID: 4690961609005241132, guid: 1fbc3bca6d94d4d47bc6bf981a54b312, type: 3}
+  - fullModel: {fileID: 1531158906788390468, guid: 10e4eebc541f28849b1c49af9f77e4b6, type: 3}
+    depletedModel: {fileID: 4690961609005241132, guid: edaae23518b083e48a2730b490299938, type: 3}
+  - fullModel: {fileID: 1531158906788390468, guid: 3bd3b2e28bba89d49b479c18f4dd1ac9, type: 3}
+    depletedModel: {fileID: 4690961609005241132, guid: e54891b422ede3242be042b1d05ee35c, type: 3}
   outlineRenderer: {fileID: -1572336303396590555}
   randomizeRotation: 1
 --- !u!114 &8299068508091276956
