@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Pocion de Veneno
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_veneno
-  displayName: Pocion de Veneno
+  displayName: Potio Venenata
   description: "Veneno, as\xED de simple. Muy \xFAtil para matar cosas, no tanto
     para beber."
   image: {fileID: 21300000, guid: 26dbac70536d77646a8d659d8fa78ae3, type: 3}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "Poci\xF3n de lentitud"
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_lentitud
-  displayName: "Poci\xF3n De Lentitud"
+  displayName: Potio Lentus ut Limax
   description: "Hace que todo lo que est\xE9 cerca del bebedor se mueva aproximadamente
     a la mitad de velocidad. \xBFCu\xE1l es el problema? \xA1Que el bebedor tambi\xE9n
     lo hace!"

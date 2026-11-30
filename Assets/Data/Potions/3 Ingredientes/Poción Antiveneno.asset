@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eb8d145e2e103174d9c8ee5cfe4c4746, type: 3}
-  m_Name: Pocion Antiveneno
+  m_Name: "Poci\xF3n Antiveneno"
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_antiveneno
-  displayName: Pocion Antiveneno
+  displayName: Potio Doloris Stomach
   description: "Para los que fueron lo suficientemente despistados o idiotas como
     para tomar la poci\xF3n de veneno."
   image: {fileID: 21300000, guid: 1278b928dbee1c84384b87c1e510c7ed, type: 3}
