@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "Poci\xF3n de anfibio"
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_anfibio
-  displayName: "Poci\xF3n De Anfibio"
+  displayName: Potio Amphibium Effrenatum
   description: "Quien use esta poci\xF3n gozar\xE1 de poder respirar bajo el agua
     y nadar a gran velocidad durante una hora, con el efecto secundario de tener
     piel m\xE1s escamosa, membranas entre los dedos y un antojo infernal por comer
