@@ -171,8 +171,10 @@ Packages/packages-lock.json linguist-generated
 # (heightmaps/lightmaps/etc son binarios reales aunque tengan extensión .asset;
 #  si Git les aplica eol=lf como si fueran YAML, se corrompen en cada push/pull)
 LightingData.asset       binary
-New Terrain.asset        binary
+New[[:space:]]Terrain.asset  binary
 
 # Cualquier TerrainData nuevo que creen a futuro (con otro nombre) tiene que
-# agregarse acá mismo, una línea por archivo, ej:
+# agregarse acá mismo, una línea por archivo. Si el nombre tiene espacios,
+# cada uno se escribe [[:space:]] (si no, la regla no se aplica), ej:
 # OtroTerreno.asset       binary
+# Otro[[:space:]]Terreno.asset  binary
