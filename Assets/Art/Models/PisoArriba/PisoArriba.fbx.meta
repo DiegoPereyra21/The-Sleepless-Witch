@@ -1,0 +1,276 @@
+fileFormatVersion: 2
+guid: 001f0761db1eb264fb467359876d387f
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Alfombra
+    second: {fileID: 2100000, guid: 2726b538f92d9fa4b98f6937dab2d7ee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Cera
+    second: {fileID: 2100000, guid: b40e26e21956d614dbc55220359c76c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Ceramica
+    second: {fileID: 2100000, guid: 873b79d1dcd49e748b32f0c262c06c71, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Corcho
+    second: {fileID: 2100000, guid: 8ac4a0f9e8fe2c74fb59f75408bf6c34, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Cordel
+    second: {fileID: 2100000, guid: 27d16c55fa1f3dd42990d2b59a9d34ad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_CueroAzul
+    second: {fileID: 2100000, guid: 8ae97da312387324e98da4ab7ec0100b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_CueroBordo
+    second: {fileID: 2100000, guid: f5e28f888be6c5f4291f767f9498fb73, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_CueroOcre
+    second: {fileID: 2100000, guid: 4ebcd27dcc22eb04b8163bb3992a7bad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_CueroVerde
+    second: {fileID: 2100000, guid: ad9399e6bef73aa49b0c8d587ea47de6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Fuego
+    second: {fileID: 2100000, guid: 9fa36ce7cc1713b40a83011e02842bc4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Halo
+    second: {fileID: 2100000, guid: 3e25bb9538bf0bd43aac4d46f8b31b4a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Hoja
+    second: {fileID: 2100000, guid: 8d4547549a6253f4c8df34c6b21fc10a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Laton
+    second: {fileID: 2100000, guid: 92d9252235e5e404da9dce27155d3ebe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Llama
+    second: {fileID: 2100000, guid: d155e5ef66800c940becd0caaf3268f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_MaderaCuerpo
+    second: {fileID: 2100000, guid: 618c31e69bbb4ff4baf03c8f0fb8b5a9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_MaderaMarco
+    second: {fileID: 2100000, guid: 528985e15bcd7da43bd0149a80d451b5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_MaderaMesada
+    second: {fileID: 2100000, guid: 7ea3917189fe1744b8d2cab4c6b55507, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_MaderaMiel
+    second: {fileID: 2100000, guid: 11ea6507307478c4194361e71d5d12b1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Papel
+    second: {fileID: 2100000, guid: b6e5b9b5ac883e741a8be67d436921d4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Pluma
+    second: {fileID: 2100000, guid: 9d636bea54b34e641b29617d93931f4f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_TelaAvena
+    second: {fileID: 2100000, guid: 5ccfde3b4e1aecf4492cb34206d37915, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_TelaColcha
+    second: {fileID: 2100000, guid: ae1e53feffa69764788c75920885773f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_TelaCrema
+    second: {fileID: 2100000, guid: 1ca06b37328a128488b168699000be90, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_TelaMostaza
+    second: {fileID: 2100000, guid: 96684e167f83eb840ab6e5e90a6c703c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_TelaMusgo
+    second: {fileID: 2100000, guid: 79bb8fa8e70860a468872cc8119bbf46, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_TelaRojo
+    second: {fileID: 2100000, guid: f0cefa1b1f987b14eb9895eaeebfea2b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_TelaSalvia
+    second: {fileID: 2100000, guid: b24552dde92a5f043bd62a9cd5958ccb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Tierra
+    second: {fileID: 2100000, guid: b2287d75f6c462c4a840895fb138c7b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Tinta
+    second: {fileID: 2100000, guid: a9d8e5f4ac5b0d1478ac915c2a269cf3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_VidrioAmbar
+    second: {fileID: 2100000, guid: 53a8cac30ac922c4b845cd2b817d27e7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_VidrioCeleste
+    second: {fileID: 2100000, guid: bd8106b15e3a8a8479536ebe131604e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_VidrioVerde
+    second: {fileID: 2100000, guid: 58ac83e167861b5459fe395b6967ab87, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_VidrioVioleta
+    second: {fileID: 2100000, guid: de75d38f9b3cb7947821d8f55f7aa37e, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
