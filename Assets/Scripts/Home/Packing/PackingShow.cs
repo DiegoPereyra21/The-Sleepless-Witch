@@ -39,7 +39,7 @@ public class PackingShow : MonoBehaviour
 
     [Header("Tiempos")]
     [Tooltip("Multiplica la duración de todo el armado")]
-    [SerializeField, Min(0.1f)] private float pace = 0.85f;
+    [SerializeField, Min(0.1f)] private float pace = 0.65f;
     [SerializeField, Min(0.1f)] private float flightDuration = 1f;
 
     private readonly List<Prop> props = new List<Prop>();
@@ -169,6 +169,8 @@ public class PackingShow : MonoBehaviour
         foreach (Transform loop in package.Strings)
             yield return Tie(loop, 0.45f);
 
+        // Mientras se termina, las cosas de la mesa ya van volviendo a su lugar
+        Coroutine landing = StartCoroutine(Animate(0.9f, progress => orbitFade = 1f - progress));
         yield return Grow(package.Bow, bow.Scale, Vector3.zero, 0.3f);
 
         // 9. El lacre
@@ -176,17 +178,11 @@ public class PackingShow : MonoBehaviour
         sparks.Burst(box.position + box.up * (size * 0.65f), size, sparkleCount, sparkleColor);
         yield return Squash(box, 0.25f);
 
-        // Las cosas de la mesa vuelven a su lugar
-        for (float time = 0f; time < 0.9f * pace; time += Time.deltaTime)
-        {
-            orbitFade = 1f - time / (0.9f * pace);
-            yield return null;
-        }
-
+        yield return landing;
         StopCoroutine(orbit);
         PutPropsBack();
         yield return Hop(box, 0.5f);
-        yield return Wait(0.35f);
+        yield return Wait(0.15f);
         StartCoroutine(Dim(lightIntensity, 0f, flightDuration));
         yield return FlyToTray(box);
 
