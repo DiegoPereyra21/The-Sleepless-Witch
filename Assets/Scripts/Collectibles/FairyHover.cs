@@ -36,6 +36,34 @@ public class FairyHover : MonoBehaviour
     [Tooltip("Hasta dónde se puede alejar de donde apareció")]
     [SerializeField] private float maxFleeDistance = 40f;
 
+    [Header("Cansancio")]
+    [Tooltip("Segundos de huida que aguanta antes de cansarse (mínimo y máximo, se sortea cada vez)")]
+    [SerializeField] private Vector2 staminaDuration = new Vector2(2f, 3f);
+    [Tooltip("Segundos que se queda recuperando el aliento (mínimo y máximo). Al final gira para avisar que se va")]
+    [SerializeField] private Vector2 restDuration = new Vector2(3.5f, 4.5f);
+    [Tooltip("Segundos de calma para recuperar todo el aguante, si no llegó a cansarse")]
+    [SerializeField, Min(0.1f)] private float recoveryTime = 10f;
+    [Tooltip("Velocidad con la que llega al límite, respecto de la de huida")]
+    [SerializeField, Range(0.3f, 1f)] private float tiredSpeed = 0.75f;
+    [Tooltip("Parte del aguante que queda cuando empieza a aflojar y a soltar chispas")]
+    [SerializeField, Range(0.05f, 1f)] private float tiringFrom = 0.4f;
+    [Tooltip("Cómo frena al agotarse: más bajo, planea más")]
+    [SerializeField, Min(1f)] private float tiredDeceleration = 40f;
+    [Tooltip("Altura sobre el piso a la que baja a descansar")]
+    [SerializeField, Min(0f)] private float restHeight = 2.6f;
+    [Tooltip("Cuánto agacha la cabeza mientras descansa (grados)")]
+    [SerializeField, Range(0f, 60f)] private float restDroop = 30f;
+    [Tooltip("Cuánto sube y baja al jadear")]
+    [SerializeField, Min(0f)] private float pantHeight = 0.25f;
+    [Tooltip("Jadeos por segundo")]
+    [SerializeField, Min(0f)] private float pantRate = 1.3f;
+    [Tooltip("Chispas que va soltando cuando está cansada")]
+    [SerializeField] private Color tiredColor = new Color(0.7f, 0.9f, 1f, 0.9f);
+    [Tooltip("Tamaño de esas chispas")]
+    [SerializeField, Min(0f)] private float tiredSparkSize = 2.6f;
+    [Tooltip("Segundos entre una chispa y otra")]
+    [SerializeField, Min(0.02f)] private float tiredSparkInterval = 0.1f;
+
     [Header("Rotación")]
     [SerializeField] private float turnSmoothness = 6f;
     [SerializeField] private float maxPitch = 20f;
@@ -68,11 +96,22 @@ public class FairyHover : MonoBehaviour
     private float twirlSide;
     private float preferredSide;
     private float seed;
+    private float stamina;
+    private float fullStamina;
+    private float restTimer;
+    private float restBlend; // 0 despierta, 1 agotada
+    private float sparkTimer;
     private bool fleeing;
     private bool caught;
 
     private PlayerMovement player;
     private Collectible collectible;
+    private MagicSparks sparks;
+
+    // Está recuperando el aliento: no escapa
+    public bool IsResting => restTimer > 0f;
+    // En el último tramo del descanso gira y vuelve a su altura
+    private bool IsExhausted => restTimer > twirlDuration;
 
     private void Start()
     {
@@ -88,6 +127,7 @@ public class FairyHover : MonoBehaviour
         collectible = GetComponent<Collectible>();
         hoverHeight = TryGetGroundHeight(anchor, out float ground) ? anchor.y - ground : 0f;
 
+        RefillStamina();
         PickIdleTarget();
     }
 
@@ -102,8 +142,10 @@ public class FairyHover : MonoBehaviour
         Vector3 previousVelocity = velocity;
 
         UpdateFleeState();
+        UpdateStamina(deltaTime);
 
-        if (fleeing) UpdateFlee(deltaTime);
+        if (IsResting) UpdateRest(deltaTime);
+        else if (fleeing) UpdateFlee(deltaTime);
         else UpdateIdle(deltaTime);
 
         Move(deltaTime);
@@ -111,6 +153,7 @@ public class FairyHover : MonoBehaviour
 
         transform.position = anchor + Flutter();
         UpdateRotation(previousVelocity, deltaTime);
+        UpdateTiredSparks(deltaTime);
     }
 
     public void Catch()
@@ -122,7 +165,7 @@ public class FairyHover : MonoBehaviour
     {
         bool wasFleeing = fleeing;
 
-        if (player != null && GameProgressManager.Instance.IsNightActive)
+        if (player != null && !IsResting && GameProgressManager.Instance.IsNightActive)
         {
             float distance = FlatOffsetFromPlayer().magnitude;
 
@@ -134,12 +177,85 @@ public class FairyHover : MonoBehaviour
             fleeing = false;
         }
 
-        if (wasFleeing && !fleeing)
+        if (wasFleeing && !fleeing) SettleHere();
+    }
+
+    private void SettleHere()
+    {
+        idleCenter = anchor;
+        pauseTimer = 0f;
+        PickIdleTarget();
+    }
+
+    // Escapar la cansa; al agotarse se queda un rato sin poder huir
+    private void UpdateStamina(float deltaTime)
+    {
+        // de día no hay nada que descansar
+        if (!GameProgressManager.Instance.IsNightActive)
         {
-            idleCenter = anchor;
-            pauseTimer = 0f;
-            PickIdleTarget();
+            restTimer = 0f;
+            stamina = fullStamina;
         }
+        else if (IsResting)
+        {
+            bool wasExhausted = IsExhausted;
+            restTimer -= deltaTime;
+
+            if (wasExhausted && !IsExhausted)
+            {
+                twirlTime = 0f;
+                twirlSide = preferredSide;
+            }
+
+            if (!IsResting)
+            {
+                RefillStamina();
+                SettleHere();
+            }
+        }
+        else if (fleeing)
+        {
+            stamina -= deltaTime;
+
+            if (stamina <= 0f)
+            {
+                fleeing = false;
+                restTimer = Random.Range(restDuration.x, restDuration.y);
+            }
+        }
+        else
+        {
+            stamina = Mathf.Min(fullStamina, stamina + fullStamina / recoveryTime * deltaTime);
+        }
+
+        restBlend = Mathf.MoveTowards(restBlend, IsExhausted ? 1f : 0f, deltaTime / 0.4f);
+    }
+
+    private void RefillStamina()
+    {
+        fullStamina = Mathf.Max(0.1f, Random.Range(staminaDuration.x, staminaDuration.y));
+        stamina = fullStamina;
+    }
+
+    // 0 con aire de sobra, 1 sin nada
+    private float Tiredness() => 1f - Mathf.Clamp01(stamina / (fullStamina * tiringFrom));
+
+    private void UpdateRest(float deltaTime)
+    {
+        velocity = Vector3.MoveTowards(velocity, Vector3.zero, tiredDeceleration * deltaTime);
+    }
+
+    private void UpdateTiredSparks(float deltaTime)
+    {
+        bool tired = IsExhausted || (fleeing && Tiredness() > 0f);
+        if (!tired) return;
+
+        sparkTimer -= deltaTime;
+        if (sparkTimer > 0f) return;
+
+        if (sparks == null) sparks = gameObject.AddComponent<MagicSparks>();
+        sparks.Trail(transform.position, tiredSparkSize, tiredColor);
+        sparkTimer = tiredSparkInterval;
     }
 
     private void UpdateFlee(float deltaTime)
@@ -151,7 +267,10 @@ public class FairyHover : MonoBehaviour
 
         Vector3 targetVelocity = Vector3.zero;
         if (TryGetEscapeDirection(away, out Vector3 direction))
-            targetVelocity = direction * Mathf.Lerp(player.WalkSpeed, player.RunSpeed, fleeSpeedBlend);
+        {
+            float speed = Mathf.Lerp(player.WalkSpeed, player.RunSpeed, fleeSpeedBlend);
+            targetVelocity = direction * (speed * Mathf.Lerp(1f, tiredSpeed, Tiredness()));
+        }
 
         velocity = Vector3.MoveTowards(velocity, targetVelocity, fleeAcceleration * deltaTime);
     }
@@ -273,10 +392,12 @@ public class FairyHover : MonoBehaviour
         if (!TryGetGroundHeight(anchor, out float ground)) return;
 
         float height = hoverHeight;
-        if (!fleeing)
+        if (IsExhausted)
+            height = Mathf.Min(hoverHeight, restHeight);
+        else if (!fleeing && !IsResting)
             height = Mathf.Max(hoverHeight + idleHeight, Mathf.Min(hoverHeight, 0.5f));
 
-        float smoothTime = fleeing ? 0.15f : 0.6f;
+        float smoothTime = fleeing ? 0.15f : IsResting ? 0.3f : 0.6f;
         anchor.y = Mathf.SmoothDamp(anchor.y, ground + height, ref verticalVelocity, smoothTime, Mathf.Infinity, deltaTime);
     }
 
@@ -290,10 +411,14 @@ public class FairyHover : MonoBehaviour
         float y = Mathf.Sin(time * bobSpeed + seed) * bobHeight
                 + Mathf.Sin(time * bobSpeed * 3.7f + seed) * bobHeight * 0.25f;
 
+        // agotada deja de revolotear y solo jadea
+        y = Mathf.Lerp(y, Mathf.Sin(time * pantRate * Mathf.PI * 2f + seed) * pantHeight, restBlend);
+        float sway = flutterAmount * 2f * (1f - restBlend);
+
         // al girar sobre sí misma sube un poquito
         y += Mathf.Sin(TwirlProgress() * Mathf.PI) * 0.25f;
 
-        return new Vector3(x * flutterAmount * 2f, y, z * flutterAmount * 2f);
+        return new Vector3(x * sway, y, z * sway);
     }
 
     private void UpdateRotation(Vector3 previousVelocity, float deltaTime)
@@ -313,7 +438,7 @@ public class FairyHover : MonoBehaviour
                 yaw = Mathf.Atan2(toPlayer.x, toPlayer.z) * Mathf.Rad2Deg;
         }
 
-        float pitch = Mathf.Clamp01(speed / 8f) * maxPitch;
+        float pitch = Mathf.Lerp(Mathf.Clamp01(speed / 8f) * maxPitch, restDroop, restBlend);
 
         float turn = Vector3.SignedAngle(previousVelocity, velocity, Vector3.up) / deltaTime;
         float bank = Mathf.Clamp(-turn * 0.15f, -maxBank, maxBank);

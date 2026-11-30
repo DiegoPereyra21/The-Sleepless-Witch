@@ -95,6 +95,16 @@ public class CauldronEffects : MonoBehaviour
     private Texture2D wispTexture;
     private Sprite wisp;
 
+    // Bocanada irregular de 1 unidad
+    public Sprite Wisp
+    {
+        get
+        {
+            if (wisp == null) CreateWispSprite();
+            return wisp;
+        }
+    }
+
     // Tiembla cada vez más y larga bocanadas. succeeded elige los colores de todo lo que sigue
     public IEnumerator Rumble(bool succeeded)
     {
@@ -273,12 +283,10 @@ public class CauldronEffects : MonoBehaviour
     // Bocanada irregular y girada, para que no se vea como una burbuja
     private Particle AddWisp(Vector3 position, Vector3 velocity, float startSize, float endSize, float life, Color color)
     {
-        if (wisp == null) CreateWispSprite();
-
         Add(position, velocity, 0f, startSize, endSize, life, color);
 
         Particle added = particles[particles.Count - 1];
-        added.Sprite.sprite = wisp;
+        added.Sprite.sprite = Wisp;
         added.Angle = Random.Range(0f, 360f);
         return added;
     }

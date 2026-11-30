@@ -9,7 +9,6 @@ public class MagicSparks : MonoBehaviour
 
     private readonly List<GameObject> alive = new List<GameObject>();
     private Sprite star;
-    private Texture2D texture;
 
     // size es la medida de aquello que los suelta
     public void Burst(Vector3 center, float size, int count, Color color)
@@ -45,7 +44,7 @@ public class MagicSparks : MonoBehaviour
     private void Add(Vector3 start, Vector3 travel, float scale, float life, Color color)
     {
         if (!isActiveAndEnabled) return;
-        if (star == null) CreateStar();
+        if (star == null) star = CreateStarSprite();
 
         SpriteRenderer sparkle = new GameObject("Destello").AddComponent<SpriteRenderer>();
         sparkle.sprite = star;
@@ -76,10 +75,10 @@ public class MagicSparks : MonoBehaviour
         Destroy(sparkle.gameObject);
     }
 
-    // Estrella de cuatro puntas
-    private void CreateStar()
+    // Estrella de cuatro puntas, de 1 unidad. Quien la pide destruye la imagen y su textura
+    public static Sprite CreateStarSprite()
     {
-        texture = new Texture2D(StarPixels, StarPixels, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        Texture2D texture = new Texture2D(StarPixels, StarPixels, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
         Color[] pixels = new Color[StarPixels * StarPixels];
 
         for (int y = 0; y < StarPixels; y++)
@@ -96,14 +95,16 @@ public class MagicSparks : MonoBehaviour
 
         texture.SetPixels(pixels);
         texture.Apply(false, true);
-        star = Sprite.Create(texture, new Rect(0, 0, StarPixels, StarPixels), Vector2.one * 0.5f, StarPixels);
+        return Sprite.Create(texture, new Rect(0, 0, StarPixels, StarPixels), Vector2.one * 0.5f, StarPixels);
     }
 
     private void OnDisable() => Clear();
 
     private void OnDestroy()
     {
-        if (star != null) Destroy(star);
-        if (texture != null) Destroy(texture);
+        if (star == null) return;
+
+        Destroy(star.texture);
+        Destroy(star);
     }
 }
