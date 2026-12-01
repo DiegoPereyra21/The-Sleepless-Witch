@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "Poci\xF3n Del Sue\xF1o Pesado"
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_descanso
-  displayName: "Pocion de Sue\xF1o Pesado"
+  displayName: Potio Somnus Plenus
   description: "Poci\xF3n que permite a una persona dormir sin interrupciones por
     un largo tiempo, dependiendo de la dosis; tu \xFAnica forma de dormir ahora."
   image: {fileID: 21300000, guid: e67578b7df946614b88162f5b696a02e, type: 3}
@@ -22,3 +22,12 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: 56576e2cd2da023429f14be9af9d1117, type: 2}
     state: 0
     amount: 1
+  - item: {fileID: 11400000, guid: 20e2ca4a60d7f5f4287a10424bfc7183, type: 2}
+    state: 0
+    amount: 2
+  - item: {fileID: 11400000, guid: 4fc1050208336f54781f3543f3583c2a, type: 2}
+    state: 0
+    amount: 2
+  - item: {fileID: 11400000, guid: a1b53aafc693db4418bdbd86d418e289, type: 2}
+    state: 0
+    amount: 4
