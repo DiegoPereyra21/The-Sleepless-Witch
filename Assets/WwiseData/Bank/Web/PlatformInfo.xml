@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlatformInfo>
-	<Platform Name="Web" BasePlatform="Web" Generator="2026.1.4.9341"/>
+	<Platform Name="Web" BasePlatform="Web" Generator="2025.1.12.9287"/>
 	<RootPaths>
 		<ProjectRoot>../../../../GAGD-JAM_WwiseProject</ProjectRoot>
 		<SourceFilesRoot>../../../../GAGD-JAM_WwiseProject/.cache</SourceFilesRoot>
@@ -29,5 +29,5 @@
 		<PrintObjectPath>true</PrintObjectPath>
 		<PrintObjectColor>true</PrintObjectColor>
 	</Settings>
-	<FileHash>{871EAC59-A1FD-47F8-0A1B-6FB01AD5946E}</FileHash>
+	<FileHash>{908A5DEB-2ECD-6CC5-C8FD-A5D6A80B66F1}</FileHash>
 </PlatformInfo>
