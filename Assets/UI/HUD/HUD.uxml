@@ -1,12 +1,25 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI/HUD/HUD.uss?fileID=7433441132597879392&amp;guid=518bcd79b1069024ba1524d2cb69461d&amp;type=3"/>
+    <Style src="project://database/Assets/UI/HUD/HUD.uss?fileID=7433441132597879392&amp;guid=518bcd79b1069024ba1524d2cb69461d&amp;type=3#HUD"/>
     <ui:VisualElement name="HUDRoot">
+        <ui:VisualElement name="ConversationPanel">
+            <ui:VisualElement name="ConversationPortrait"/>
+            <ui:VisualElement name="ConversationNameTab">
+                <ui:Label name="ConversationName" text="Ofelia"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="ConversationTextContainer">
+                <ui:Label name="Conversation" text="Texto de diálogo de ejemplo..."/>
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:VisualElement name="ExplorationHUD">
-            <ui:VisualElement name="PlayerPortrait"/>
+            <ui:VisualElement name="StatusContainer" style="background-color: rgba(31, 20, 47, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; border-top-left-radius: 0%; border-top-right-radius: 0%; border-bottom-right-radius: 0%; border-bottom-left-radius: 0%; width: 374px; height: 115px; top: 8px; left: 10px; background-image: none; overflow: visible; display: none;">
+                <ui:VisualElement name="Background" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Art/UI/borde_2_fondo.png?fileID=2800000&amp;guid=8f8dad344a28c45429b1f6bc86405177&amp;type=3#borde_2_fondo&quot;); top: 0; left: 0; background-color: rgba(86, 94, 140, 0); -unity-background-image-tint-color: rgba(255, 255, 255, 0.906); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0;"/>
+                <ui:Label text="Recolectar ingredientes"/>
+                <ui:VisualElement name="Frame" style="background-image: resource(&quot;borde_2&quot;); height: 115px; width: 373px; top: 0; left: 0;"/>
+            </ui:VisualElement>
             <ui:VisualElement name="CompassRoot">
                 <ui:VisualElement name="CompassViewport">
-                    <ui:VisualElement name="Background"/>
-                    <ui:VisualElement name="CompassContent">
+                    <ui:VisualElement name="Background" style="background-color: rgba(31, 20, 47, 0.627); top: -2px; left: 0; color: rgba(0, 0, 0, 0); display: flex;"/>
+                    <ui:VisualElement name="CompassContent" style="background-color: rgba(31, 20, 47, 0);">
                         <ui:Label text="N" name="Direction_N"/>
                         <ui:Label text="NE" name="Direction_NE"/>
                         <ui:Label text="E" name="Direction_E"/>
@@ -20,18 +33,18 @@
                 <ui:VisualElement name="CenterMarker"/>
                 <ui:VisualElement name="HouseDirection"/>
             </ui:VisualElement>
-            <ui:VisualElement name="QuestJournalRoot">
+            <ui:VisualElement name="QuestJournalRoot" style="top: 22px; right: 1638px;">
                 <ui:ScrollView name="QuestScrollView">
                     <ui:VisualElement name="QuestObjectives" style="overflow: hidden;">
-                        <ui:VisualElement name="Objective2" class="objective-block" style="background-image: url(&quot;project://database/Assets/Art/kenney_fantasy-ui-borders/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); border-left-color: rgba(0, 0, 0, 0); overflow: hidden; background-color: rgba(31, 20, 47, 0); border-left-width: 0;">
-                            <ui:VisualElement name="Background" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Art/kenney_fantasy-ui-borders/borde_2_fondo.png?fileID=2800000&amp;guid=8f8dad344a28c45429b1f6bc86405177&amp;type=3#borde_2_fondo&quot;); top: 0; left: 0; background-color: rgba(86, 94, 140, 0); -unity-background-image-tint-color: rgba(255, 255, 255, 0.906);"/>
+                        <ui:VisualElement name="Objective2" class="objective-block" style="background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); border-left-color: rgba(0, 0, 0, 0); overflow: hidden; background-color: rgba(31, 20, 47, 0); border-left-width: 0;">
+                            <ui:VisualElement name="Background" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Art/UI/borde_2_fondo.png?fileID=2800000&amp;guid=8f8dad344a28c45429b1f6bc86405177&amp;type=3#borde_2_fondo&quot;); top: 0; left: 0; background-color: rgba(86, 94, 140, 0); -unity-background-image-tint-color: rgba(255, 255, 255, 0.906);"/>
                             <ui:Label text="Recolectar ingredientes"/>
                             <ui:VisualElement name="Frame" style="background-image: none;"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:ScrollView>
             </ui:VisualElement>
-            <ui:VisualElement name="IngredientPickupList">
+            <ui:VisualElement name="IngredientPickupList" style="bottom: 869px; left: 1602px;">
                 <ui:Label name="IngredientListTitle" text="Ingredientes por recoger"/>
                 <ui:ScrollView name="IngredientListScroll">
                     <ui:VisualElement name="IngredientListItems">
@@ -58,37 +71,29 @@
                     <ui:Label name="StatusAmount3" text="30" class="status-amount"/>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement name="ClockRoot" style="background-image: none;">
+            <ui:VisualElement name="ClockRoot" style="background-image: none; bottom: 47px;">
                 <ui:VisualElement name="ClockFace" style="height: 234px; top: -16px; width: 243px; left: -16px;"/>
-                <ui:VisualElement name="ClockFrame" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Art/kenney_fantasy-ui-borders/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); padding-left: 5px; margin-left: -15px; margin-right: -15px; margin-top: -15px; margin-bottom: -15px; position: absolute; height: 256px; width: 257px; top: -12px; left: -8px;"/>
-                <ui:VisualElement name="HourHand" style="height: 118px; width: 28px;"/>
+                <ui:VisualElement name="ClockFrame" style="flex-grow: 1; background-image: resource(&quot;borde_clock&quot;); padding-left: 5px; margin-left: -15px; margin-right: -15px; margin-top: -15px; margin-bottom: -15px; position: absolute; height: 300px; width: 300px; top: -27px; left: -14px;"/>
+                <ui:VisualElement name="HourHand" style="height: 118px; width: 28px; background-image: resource(&quot;tic toc 1&quot;); top: 99px; left: 101px;"/>
+                <ui:Label text="Dia 1" style="position: absolute; width: 121px; font-size: 30px; top: 203px; left: 43px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Alegreya,Jim_Nightshade,Noto_Serif/Alegreya/static/Alegreya-Regular.ttf?fileID=12800000&amp;guid=949d24c53b475394db78c3a8f5b3a66b&amp;type=3#Alegreya-Regular&quot;); -unity-text-align: middle-center;"/>
             </ui:VisualElement>
             <ui:VisualElement name="ClockButtons" style="background-image: none; display: none;">
-                <ui:Button name="InventoryButton" class="clock-orbit-button" style="top: -36px; left: 185px; background-color: rgba(31, 20, 47, 0.902); background-image: url(&quot;project://database/Assets/Art/kenney_fantasy-ui-borders/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;">
+                <ui:Button name="InventoryButton" class="clock-orbit-button" style="top: -36px; left: 185px; background-color: rgba(31, 20, 47, 0.902); background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;">
                     <ui:Image name="InventoryButtonIcon" class="orbit-icon"/>
-                    <ui:Label name="InventoryButtonKey" text="TAB " class="orbit-key" style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/kenney_fantasy-ui-borders/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); height: 26px; bottom: -9px; font-size: 10px;"/>
+                    <ui:Label name="InventoryButtonKey" text="TAB " class="orbit-key" style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); height: 26px; bottom: -9px; font-size: 10px;"/>
                 </ui:Button>
-                <ui:Button name="MissionsButton" class="clock-orbit-button" style="top: -26px; left: 54px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/kenney_fantasy-ui-borders/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); background-color: rgba(31, 20, 47, 0.902);">
-                    <ui:Label name="MissionsButtonKey" text="J" class="orbit-key" style="background-image: url(&quot;project://database/Assets/Art/kenney_fantasy-ui-borders/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
+                <ui:Button name="MissionsButton" class="clock-orbit-button" style="top: -26px; left: 54px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); background-color: rgba(31, 20, 47, 0.902);">
+                    <ui:Label name="MissionsButtonKey" text="J" class="orbit-key" style="background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
                     <ui:Image name="MissionsButtonIcon" class="orbit-icon"/>
                 </ui:Button>
-                <ui:Button name="CompendiumButton" class="clock-orbit-button" style="top: 62px; left: -42px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-color: rgba(31, 20, 47, 0.902); background-image: url(&quot;project://database/Assets/Art/kenney_fantasy-ui-borders/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;);">
+                <ui:Button name="CompendiumButton" class="clock-orbit-button" style="top: 62px; left: -42px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-color: rgba(31, 20, 47, 0.902); background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;);">
                     <ui:Image name="CompendiumButtonIcon" class="orbit-icon"/>
-                    <ui:Label name="CompendiumButtonKey" text="K" class="orbit-key" style="background-color: rgba(31, 20, 47, 0.902); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/kenney_fantasy-ui-borders/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;);"/>
+                    <ui:Label name="CompendiumButtonKey" text="K" class="orbit-key" style="background-color: rgba(31, 20, 47, 0.902); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;);"/>
                 </ui:Button>
-                <ui:Button name="IngredientBookButton" class="clock-orbit-button" style="top: 213px; left: -59px; background-color: rgba(31, 20, 47, 0.902); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/kenney_fantasy-ui-borders/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;);">
+                <ui:Button name="IngredientBookButton" class="clock-orbit-button" style="top: 213px; left: -59px; background-color: rgba(31, 20, 47, 0.902); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;);">
                     <ui:Image name="IngredientButtonIcon" class="orbit-icon"/>
-                    <ui:Label name="IngredientButtonKey" text="C" class="orbit-key" style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/kenney_fantasy-ui-borders/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;);"/>
+                    <ui:Label name="IngredientButtonKey" text="C" class="orbit-key" style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;);"/>
                 </ui:Button>
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="ConversationPanel">
-            <ui:VisualElement name="ConversationPortrait"/>
-            <ui:VisualElement name="ConversationNameTab">
-                <ui:Label name="ConversationName" text="Ofelia"/>
-            </ui:VisualElement>
-            <ui:VisualElement name="ConversationTextContainer">
-                <ui:Label name="Conversation" text="Texto de diálogo de ejemplo..."/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
