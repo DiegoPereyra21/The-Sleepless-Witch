@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6186981776595791407}
   - component: {fileID: -5993437024494628956}
   - component: {fileID: -773658512469638123}
+  - component: {fileID: 1915676079974384752}
   m_Layer: 8
   m_Name: Hongo Marron
   m_TagString: Untagged
@@ -130,6 +131,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6e7b4ad7900a3e4fb4b54985313f464, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Collectibles.Collectible
+  outline: {fileID: 5543236867374724103}
+  lookRadius: 0
+  lookOffset: {x: 0, y: 0, z: 0}
+  lookMargin: 0
   value: 1
   collectDuration: 0.3
   collectRiseHeight: 1
@@ -137,7 +142,6 @@ MonoBehaviour:
   destroyOnCollect: 1
   shakeDuration: 0.3
   shakeStrength: 0.1
-  outline: {fileID: 5543236867374724103}
   dayShrinkDuration: 1.5
   dayShrinkScaleFactor: 0.35
 --- !u!114 &5543236867374724103
@@ -262,3 +266,21 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &1915676079974384752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8985010166073262076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb3e7727b7183240900ca4cc8b0d326, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Collectibles.CollectibleGlow
+  glow: {fileID: -5993437024494628956}
+  fullDistance: 12
+  fadeDistance: 30
+  range: 5
+  intensity: 1.42
+  fadeSpeed: 2.5

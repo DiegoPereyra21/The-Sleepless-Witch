@@ -17,10 +17,12 @@ public class ForestAmbience : MonoBehaviour
     [Header("Luciérnagas")]
     [SerializeField] private Material fireflyMaterial;
     [Tooltip("Cuántos árboles tienen un grupito cerca")]
-    [SerializeField, Range(0f, 1f)] private float clusterChance = 0.85f;
-    [SerializeField] private Vector2Int clusterSize = new Vector2Int(4, 11);
+    [SerializeField, Range(0f, 1f)] private float clusterChance = 0.3f;
+    [SerializeField] private Vector2Int clusterSize = new Vector2Int(2, 5);
     [Tooltip("Cuántos árboles suman una suelta en el claro de al lado")]
-    [SerializeField, Range(0f, 1f)] private float strayChance = 1f;
+    [SerializeField, Range(0f, 1f)] private float strayChance = 0.3f;
+    [Tooltip("Cuántos árboles de las laderas suman una luz a lo lejos")]
+    [SerializeField, Range(0f, 1f)] private float backdropChance = 0.1f;
     [SerializeField] private Vector2 fireflySize = new Vector2(1.1f, 2.1f);
     [Tooltip("Cuánto se apartan de su lugar")]
     [SerializeField] private Vector3 wanderRange = new Vector3(2.6f, 1.3f, 2.6f);
@@ -176,7 +178,7 @@ public class ForestAmbience : MonoBehaviour
         {
             foreach (Transform child in backdrop)
             {
-                if (Random.value > 0.35f || !TryMeasure(child, out Tree tree)) continue;
+                if (Random.value > backdropChance || !TryMeasure(child, out Tree tree)) continue;
 
                 Vector3 point = Around(tree.Base, Random.value * Mathf.PI * 2f, tree.Radius * Random.Range(0.6f, 1.3f));
                 places.Add(CreateFirefly(point, Random.Range(4f, 18f), 1.5f));

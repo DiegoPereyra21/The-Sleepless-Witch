@@ -1,0 +1,66 @@
+/* Punto central en 1ra persona y cartel "E + acción" */
+.interaction {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.is-hidden {
+    display: none;
+}
+
+.interaction__dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 3px;
+}
+
+/* Fila de ancho completo para centrar el cartel */
+.interaction__row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 58%;
+    align-items: center;
+}
+
+/* En la mesa de crafteo el cartel va abajo para no tapar la vista */
+.interaction__row--crafting {
+    top: 93%;
+}
+
+.interaction__prompt {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 16px 8px 10px;
+    background-color: rgba(20, 13, 31, 0.8);
+    border-radius: 12px;
+}
+
+.interaction__key {
+    width: 32px;
+    height: 32px;
+    margin: 0 10px 0 0;
+    padding: 0;
+    font-size: 22px;
+    color: rgb(20, 13, 31);
+    background-color: rgb(255, 214, 74);
+    border-radius: 6px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.interaction__text {
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+    color: white;
+    -unity-font-style: bold;
+}

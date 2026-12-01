@@ -30,9 +30,6 @@ public class PlayerInteractor : MonoBehaviour
         cameraRig = GetComponent<PlayerCameraRig>();
         collector = GetComponent<PlayerCollector>();
         interactAction = GetComponent<PlayerInput>().actions["Interact"];
-
-        if (GetComponent<InteractionPromptUI>() == null)
-            gameObject.AddComponent<InteractionPromptUI>();
     }
 
     private void OnEnable() => interactAction.performed += OnInteract;

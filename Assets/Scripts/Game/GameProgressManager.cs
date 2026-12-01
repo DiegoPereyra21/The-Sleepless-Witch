@@ -43,6 +43,8 @@ public class GameProgressManager : MonoBehaviour
 
     // Las escenas sin partida en curso no hacen pasar el tiempo
     private bool inGameScene;
+    // La música de la partida empieza recién al salir de la casa, una vez por escena
+    private bool musicStarted;
 
 
     public bool SleepIngredientPurchased { get; private set; }
@@ -75,6 +77,7 @@ public class GameProgressManager : MonoBehaviour
     {
         IsOutside = true;
 
+        StartMusic();
         SetCompassVisible(true);
 
         OnWentOutside?.Invoke();
@@ -129,6 +132,7 @@ public class GameProgressManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         inGameScene = !IsMenuScene(scene.name);
+        musicStarted = false;
 
         if (!inGameScene)
         {
@@ -137,6 +141,14 @@ public class GameProgressManager : MonoBehaviour
             return;
         }
 
+        AkSoundEngine.SetSwitch("TimeOfDay", IsNightActive ? "Night" : "Day", gameObject);
+    }
+
+    private void StartMusic()
+    {
+        if (musicStarted || !inGameScene) return;
+
+        musicStarted = true;
         AkSoundEngine.SetSwitch("TimeOfDay", IsNightActive ? "Night" : "Day", gameObject);
         timeOfDayMusic.Post(gameObject);
     }

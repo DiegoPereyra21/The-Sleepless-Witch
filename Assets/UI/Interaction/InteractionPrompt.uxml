@@ -1,0 +1,12 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="InteractionPrompt.uss" />
+    <ui:VisualElement name="InteractionRoot" picking-mode="Ignore" class="interaction">
+        <ui:VisualElement name="InteractionDot" picking-mode="Ignore" class="interaction__dot is-hidden" />
+        <ui:VisualElement name="InteractionRow" picking-mode="Ignore" class="interaction__row">
+            <ui:VisualElement name="InteractionPrompt" picking-mode="Ignore" class="interaction__prompt is-hidden">
+                <ui:Label text="E" name="InteractionKey" picking-mode="Ignore" class="interaction__key" />
+                <ui:Label name="InteractionText" picking-mode="Ignore" class="interaction__text" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
