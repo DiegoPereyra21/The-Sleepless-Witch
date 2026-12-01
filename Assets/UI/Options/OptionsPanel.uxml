@@ -1,0 +1,87 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="OptionsPanel.uss"/>
+    <ui:VisualElement class="opt-host">
+        <ui:VisualElement class="opt-panel">
+            <ui:Label text="Opciones" name="OptionsTitle" class="opt-title"/>
+            <ui:VisualElement class="opt-columns">
+                <ui:VisualElement class="opt-column">
+                    <ui:VisualElement name="ControlsCard" class="opt-card">
+                        <ui:Label text="Controles" name="ControlsHeader" class="opt-header"/>
+                        <ui:VisualElement class="opt-row">
+                            <ui:Label text="Sensibilidad" name="SensitivityName" class="opt-name"/>
+                            <ui:SliderInt name="SensitivitySlider" low-value="20" high-value="300" value="100" class="opt-slider"/>
+                            <ui:Label text="100%" name="SensitivityValue" class="opt-value"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="ImageCard" class="opt-card">
+                        <ui:Label text="Imagen" name="ImageHeader" class="opt-header"/>
+                        <ui:VisualElement class="opt-row">
+                            <ui:Label text="Campo de visión" name="FovName" class="opt-name"/>
+                            <ui:SliderInt name="FovSlider" low-value="50" high-value="75" value="70" class="opt-slider"/>
+                            <ui:Label text="70°" name="FovValue" class="opt-value"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="opt-row">
+                            <ui:Label text="Brillo" name="BrightnessName" class="opt-name"/>
+                            <ui:SliderInt name="BrightnessSlider" low-value="-100" high-value="100" value="0" class="opt-slider"/>
+                            <ui:Label text="0" name="BrightnessValue" class="opt-value"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="opt-row">
+                            <ui:Label text="Viñeta" name="VignetteStyleName" class="opt-name"/>
+                            <ui:Button text="&lt;" name="VignettePreviousButton" class="opt-arrow"/>
+                            <ui:Label text="Suave" name="VignetteStyleLabel" class="opt-choice"/>
+                            <ui:Button text="&gt;" name="VignetteNextButton" class="opt-arrow"/>
+                            <ui:VisualElement class="opt-value"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="opt-row">
+                            <ui:Label text="Intensidad" name="VignetteName" class="opt-name"/>
+                            <ui:SliderInt name="VignetteSlider" low-value="0" high-value="150" value="100" class="opt-slider"/>
+                            <ui:Label text="100%" name="VignetteValue" class="opt-value"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="LanguageCard" class="opt-card opt-card--last">
+                        <ui:Label text="Idioma" name="LanguageHeader" class="opt-header"/>
+                        <ui:VisualElement class="opt-row">
+                            <ui:Toggle label="" text="Español" name="SpanishToggle" class="opt-toggle"/>
+                            <ui:Toggle label="" text="English" name="EnglishToggle" class="opt-toggle opt-toggle--last"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="opt-column">
+                    <ui:VisualElement name="AudioCard" class="opt-card opt-card--last opt-card--fill">
+                        <ui:Label text="Audio" name="AudioHeader" class="opt-header"/>
+                        <ui:VisualElement class="opt-row">
+                            <ui:Label text="General" name="GeneralName" class="opt-name"/>
+                            <ui:Slider name="GeneralSlider" high-value="100" class="opt-slider"/>
+                            <ui:Label name="GeneralValue" class="opt-value"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="opt-divider"/>
+                        <ui:VisualElement class="opt-row">
+                            <ui:Label text="Música" name="MusicName" class="opt-name"/>
+                            <ui:Slider name="MusicSlider" high-value="100" class="opt-slider"/>
+                            <ui:Label name="MusicValue" class="opt-value"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="opt-row">
+                            <ui:Label text="Ambiente" name="AmbientName" class="opt-name"/>
+                            <ui:Slider name="AmbientSlider" high-value="100" class="opt-slider"/>
+                            <ui:Label name="AmbientValue" class="opt-value"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="opt-row">
+                            <ui:Label text="Efectos" name="SFXName" class="opt-name"/>
+                            <ui:Slider name="SFXSlider" high-value="100" class="opt-slider"/>
+                            <ui:Label name="SFXValue" class="opt-value"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="opt-row">
+                            <ui:Label text="Menús" name="MenuName" class="opt-name"/>
+                            <ui:Slider name="MenuSlider" high-value="100" class="opt-slider"/>
+                            <ui:Label name="MenuValue" class="opt-value"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="opt-footer">
+                <ui:Button text="Restablecer" name="OptionsResetButton" class="opt-button"/>
+                <ui:Button text="Volver" name="OptionsBackButton" class="opt-button"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

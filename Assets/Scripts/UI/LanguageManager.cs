@@ -121,16 +121,6 @@ public class LanguageManager : MonoBehaviour
         ApplyText(root, "OptionsButton", "menu.options");
         ApplyText(root, "ExitButton", "menu.exit");
 
-        ApplyText(root, "OptionsTitle", "options.title");
-        ApplyText(root, "LanguageLabel", "options.language");
-
-        ApplyText(root, "AudioLabel", "options.audio");
-        ApplyText(root, "MusicLabel", "options.music");
-        ApplyText(root, "SFXLabel", "options.sfx");
-        ApplyText(root, "AmbientLabel", "options.ambience");
-
-        ApplyText(root, "BackButton", "options.back");
-
         ApplyText(root, "ConfirmNewGame", "menu.confirm.text");
         ApplyText(root, "ConfirmNewGameButton", "menu.confirm.yes");
         ApplyText(root, "CancelNewGameButton", "menu.confirm.no");

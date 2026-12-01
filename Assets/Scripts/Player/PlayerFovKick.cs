@@ -23,7 +23,13 @@ public class PlayerFovKick : MonoBehaviour
         movement = GetComponent<PlayerMovement>();
         baseFov = followCamera.Lens.FieldOfView;
         if (firstPersonCamera != null) firstPersonBaseFov = firstPersonCamera.Lens.FieldOfView;
+
+        // Se aplica al instante, también con el juego en pausa
+        GameSettings.Changed += Apply;
+        Apply();
     }
+
+    private void OnDestroy() => GameSettings.Changed -= Apply;
 
     private void OnDisable()
     {
@@ -43,8 +49,9 @@ public class PlayerFovKick : MonoBehaviour
 
     private void Apply()
     {
-        SetFov(followCamera, baseFov + kick);
-        SetFov(firstPersonCamera, firstPersonBaseFov + kick);
+        float extra = GameSettings.FieldOfViewOffset + kick;
+        SetFov(followCamera, baseFov + extra);
+        SetFov(firstPersonCamera, firstPersonBaseFov + extra);
     }
 
     private static void SetFov(CinemachineCamera cam, float fov)

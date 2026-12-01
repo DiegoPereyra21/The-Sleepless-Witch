@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 
 public class LanguageSettingsUI : MonoBehaviour
@@ -72,6 +73,9 @@ public class LanguageSettingsUI : MonoBehaviour
     {
         PlayerPrefs.SetString(LanguageKey, language);
         PlayerPrefs.Save();
+
+        var locale = LocalizationSettings.AvailableLocales.GetLocale(language);
+        if (locale != null) LocalizationSettings.SelectedLocale = locale;
     }
 
     public static string GetLanguage()

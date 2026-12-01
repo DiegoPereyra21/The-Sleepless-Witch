@@ -4,19 +4,24 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using Unity.Cinemachine;
 
-[RequireComponent(typeof(UIDocument))]
+[RequireComponent(typeof(UIDocument), typeof(AudioSettingsUI))]
 public class PauseMenu : MonoBehaviour
 {
+    // Con las opciones abiertas se oscurece menos, para ver cómo queda el brillo y el FOV
+    private const string LightOverlayClass = "pause-overlay--light";
+
     [SerializeField] private PlayerInput playerInput;
     [SerializeField] private string mainMenuSceneName = "MainMenu";
     [SerializeField] private CinemachineBrain cinemachineBrain;
 
     private VisualElement root;
+    private VisualElement overlay;
     private VisualElement content;
-    private VisualElement optionsPanel;
+    private OptionsView options;
 
     private InputAction pauseAction;
     private bool isPaused;
+    private bool optionsOpen;
     private float previousTimeScale;
 
     private void Awake()
@@ -26,28 +31,32 @@ public class PauseMenu : MonoBehaviour
         VisualElement uiRoot = GetComponent<UIDocument>().rootVisualElement;
 
         root = uiRoot.Q<VisualElement>("PauseMenuRoot");
+        overlay = uiRoot.Q<VisualElement>("Overlay");
         content = uiRoot.Q<VisualElement>("Content");
-        optionsPanel = uiRoot.Q<VisualElement>("OptionsPanel");
+        options = new OptionsView(root, GetComponent<AudioSettingsUI>());
 
         uiRoot.Q<Button>("ResumeButton").clicked += Resume;
         uiRoot.Q<Button>("OptionsButton").clicked += OpenOptions;
-        uiRoot.Q<Button>("BackButton").clicked += CloseOptions;
+        uiRoot.Q<Button>("OptionsBackButton").clicked += CloseOptions;
         uiRoot.Q<Button>("MainMenuButton").clicked += GoToMainMenu;
-        uiRoot.Q<Button>("ExitButton").clicked += ExitGame;
-
-        root.style.display = DisplayStyle.None;
-        optionsPanel.style.display = DisplayStyle.None;
-        //para q quite el boton de salir del game en caso de q este en itchio
         Button exitButton = uiRoot.Q<Button>("ExitButton");
         exitButton.clicked += ExitGame;
 
+        root.style.display = DisplayStyle.None;
+
+        //para q quite el boton de salir del game en caso de q este en itchio
         #if UNITY_WEBGL && !UNITY_EDITOR
                 exitButton.SetEnabled(false);
         #endif
     }
 
     private void OnEnable() => pauseAction.performed += OnPausePressed;
-    private void OnDisable() => pauseAction.performed -= OnPausePressed;
+
+    private void OnDisable()
+    {
+        pauseAction.performed -= OnPausePressed;
+        options.Close();
+    }
 
     private void OnPausePressed(InputAction.CallbackContext ctx)
     {
@@ -58,7 +67,8 @@ public class PauseMenu : MonoBehaviour
             return;
         }
 
-        if (isPaused) Resume();
+        if (optionsOpen) CloseOptions();
+        else if (isPaused) Resume();
         else Pause();
     }
 
@@ -71,9 +81,9 @@ public class PauseMenu : MonoBehaviour
         UnityEngine.Cursor.lockState = CursorLockMode.None;
         UnityEngine.Cursor.visible = true;
 
+        ApplyTexts();
         root.style.display = DisplayStyle.Flex;
         content.style.display = DisplayStyle.Flex;
-        optionsPanel.style.display = DisplayStyle.None;
     }
 
     private void Resume()
@@ -91,15 +101,32 @@ public class PauseMenu : MonoBehaviour
 
     private void OpenOptions()
     {
+        optionsOpen = true;
+        overlay.AddToClassList(LightOverlayClass);
         content.style.display = DisplayStyle.None;
-        optionsPanel.style.display = DisplayStyle.Flex;
+        options.Open();
     }
 
     private void CloseOptions()
     {
-        optionsPanel.style.display = DisplayStyle.None;
+        optionsOpen = false;
+        options.Close();
+        overlay.RemoveFromClassList(LightOverlayClass);
+        ApplyTexts(); // el idioma pudo cambiar
         content.style.display = DisplayStyle.Flex;
     }
+
+    private void ApplyTexts()
+    {
+        Text("Title", "Pausa", "Paused");
+        Text("ResumeButton", "Reanudar", "Resume");
+        Text("OptionsButton", "Opciones", "Options");
+        Text("MainMenuButton", "Menú Principal", "Main Menu");
+        Text("ExitButton", "Salir", "Quit");
+    }
+
+    private void Text(string element, string spanish, string english) =>
+        root.Q<TextElement>(element).text = GameText.Pick(spanish, english);
 
     private void GoToMainMenu()
     {

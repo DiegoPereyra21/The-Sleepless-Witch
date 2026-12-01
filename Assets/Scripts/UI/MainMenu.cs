@@ -30,11 +30,10 @@ public class MainMenu : MonoBehaviour
     private Button continueButton;
     private Button optionsButton;
     private Button backButton;
-    private Button resetOptionsButton;
     private Button exitButton;
     private Button tutorialButton;
     [SerializeField] private string tutorialSceneName = "Tutorial";
-    private VisualElement optionsPanel;
+    private OptionsView options;
     private VisualElement content;
 
     private VisualElement askTutorialPanel;
@@ -66,10 +65,9 @@ public class MainMenu : MonoBehaviour
         newGameButton = root.Q<Button>("NewGameButton");
         continueButton = root.Q<Button>("ContinueButton");
         optionsButton = root.Q<Button>("OptionsButton");
-        backButton = root.Q<Button>("BackButton");
-        resetOptionsButton = root.Q<Button>("ResetOptionsButton");
+        backButton = root.Q<Button>("OptionsBackButton");
         exitButton = root.Q<Button>("ExitButton");
-        optionsPanel = root.Q<VisualElement>("OptionsPanel");
+        options = new OptionsView(root, audioSettingsUI);
         tutorialButton = root.Q<Button>("TutorialButton");
 
         confirmNewGamePanel = root.Q<VisualElement>("ConfirmNewGamePanel");
@@ -110,9 +108,6 @@ public class MainMenu : MonoBehaviour
         if (backButton != null)
             backButton.clicked += CloseOptions;
 
-        if (resetOptionsButton != null)
-            resetOptionsButton.clicked += ResetOptions;
-
 
         if (tutorialButton != null)
             tutorialButton.clicked += StartTutorial;
@@ -125,8 +120,6 @@ public class MainMenu : MonoBehaviour
             askTutorialNoButton.clicked += AskTutorialNo;
 
         askTutorialPanel.style.display = DisplayStyle.None;
-
-        optionsPanel.style.display = DisplayStyle.None;
         confirmNewGamePanel.style.display = DisplayStyle.None;
     }
 
@@ -134,6 +127,8 @@ public class MainMenu : MonoBehaviour
     {
         if (root == null)
             return;
+
+        options.Close();
 
         root.Query<Button>().ForEach(button =>
         {
@@ -157,9 +152,6 @@ public class MainMenu : MonoBehaviour
 
         if (backButton != null)
             backButton.clicked -= CloseOptions;
-
-        if (resetOptionsButton != null)
-            resetOptionsButton.clicked -= ResetOptions;
 
         if (exitButton != null)
             exitButton.clicked -= ExitGame;
@@ -223,7 +215,7 @@ public class MainMenu : MonoBehaviour
     {
         Debug.Log("Cargando Level 1 directamente");
 
-        PlayerPrefs.DeleteAll();
+        GameSettings.DeleteAllKeepingSettings();
 
         HomeStorage.Instance.Load();
         GameProgressManager.Instance.ResetForNewGame();
@@ -248,21 +240,15 @@ public class MainMenu : MonoBehaviour
     private void OpenOptions()
     {
         content.style.display = DisplayStyle.None;
-        optionsPanel.style.display = DisplayStyle.Flex;
+        options.Open();
     }
 
     private void CloseOptions()
     {
-        optionsPanel.style.display = DisplayStyle.None;
+        options.Close();
         content.style.display = DisplayStyle.Flex;
     }
 
-    private void ResetOptions()
-    {
-        //languageSettings.ResetToDefault();
-
-        audioSettingsUI.ResetToDefaults();
-    }
     private void ExitGame()
     {
         stopMusicEvent.Post(gameObject);

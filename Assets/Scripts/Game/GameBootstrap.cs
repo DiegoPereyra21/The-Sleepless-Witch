@@ -19,6 +19,8 @@ public static class GameBootstrap
 
         GameObject systems = Object.Instantiate(prefab);
         systems.name = SystemsPath;
+        systems.AddComponent<BrightnessVolume>();
+        systems.AddComponent<ScreenVignette>();
         Object.DontDestroyOnLoad(systems);
     }
 

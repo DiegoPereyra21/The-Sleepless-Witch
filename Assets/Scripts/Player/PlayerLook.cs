@@ -41,7 +41,7 @@ public class PlayerLook : MonoBehaviour
             InputControl control = lookAction.activeControl;
             bool pad = control != null && control.device is Gamepad;
             float scale = pad ? stickDegreesPerSecond * Time.deltaTime : mouseDegreesPerPixel;
-            Vector2 look = lookAction.ReadValue<Vector2>() * scale;
+            Vector2 look = lookAction.ReadValue<Vector2>() * (scale * GameSettings.Sensitivity);
 
             yaw = Mathf.Repeat(yaw + look.x, 360f);
             pitch = Mathf.Clamp(pitch - look.y, minPitch, maxPitch);
