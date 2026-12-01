@@ -74,11 +74,11 @@ MonoBehaviour:
     LocalizedStreamingMediaValues:
       localizedMediaList: []
   currentPlatformAssets:
-    WwisePlatform: Windows
+    WwisePlatform: Web
     LocalizedBankKeys:
     - SFX
     LocalizedBanksValues:
-    - m_AssetGUID: f119b4b42a9e7ef45a4471a7796a7688
+    - m_AssetGUID: 22e98f980c867b340906b938b66c7d15
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 

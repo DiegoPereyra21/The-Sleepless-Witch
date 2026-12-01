@@ -3,7 +3,7 @@
   "Platform": {
    "Name": "Web",
    "BasePlatform": "Web",
-   "Generator": "2026.1.4.9341"
+   "Generator": "2025.1.12.9287"
   },
   "RootPaths": {
    "ProjectRoot": "../../../../GAGD-JAM_WwiseProject",
@@ -33,6 +33,6 @@
    "PrintObjectPath": "true",
    "PrintObjectColor": "true"
   },
-  "FileHash": "{0D85926A-BA80-5928-31A8-9809FD87F704}"
+  "FileHash": "{A79F1CF0-CE66-E0B4-4179-D7547C513E18}"
  }
 }

@@ -3,7 +3,7 @@
   "Platform": {
    "Name": "Mac",
    "BasePlatform": "Mac",
-   "Generator": "2025.1.10.9233"
+   "Generator": "2025.1.12.9287"
   },
   "RootPaths": {
    "ProjectRoot": "../../../../GAGD-JAM_WwiseProject",
@@ -33,6 +33,6 @@
    "PrintObjectPath": "true",
    "PrintObjectColor": "true"
   },
-  "FileHash": "{93A7DB65-43BC-C2AC-D15A-C29D102F3990}"
+  "FileHash": "{D57FB2A0-45C2-2A3C-E5B0-7121E1C74773}"
  }
 }

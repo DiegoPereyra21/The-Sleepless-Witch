@@ -3,7 +3,7 @@
   "Platform": {
    "Name": "Windows",
    "BasePlatform": "Windows",
-   "Generator": "2026.1.4.9341"
+   "Generator": "2025.1.12.9287"
   },
   "RootPaths": {
    "ProjectRoot": "../../../../GAGD-JAM_WwiseProject",
@@ -33,6 +33,6 @@
    "PrintObjectPath": "true",
    "PrintObjectColor": "true"
   },
-  "FileHash": "{8A18B392-609D-CFBF-F136-D2DD9001C577}"
+  "FileHash": "{086E7947-ADF9-2B43-19B6-B5BBF03DFD27}"
  }
 }
