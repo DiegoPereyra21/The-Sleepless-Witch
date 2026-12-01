@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "Poci\xF3n de Fibra"
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_fibra
-  displayName: Pocion de Fibra
+  displayName: Potio Absoluta Potestas
   description: Para esos dias en que lamentas no comer verduras mas seguido.
   image: {fileID: 21300000, guid: 91a38642ea731b545b8c2e5553e63b99, type: 3}
   model: {fileID: 4012180652467589445, guid: 17cca41b85386f64fa8d9e04f432cecf, type: 3}

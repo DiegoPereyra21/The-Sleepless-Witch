@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eb8d145e2e103174d9c8ee5cfe4c4746, type: 3}
-  m_Name: "Poci\xF3n de fuego interno"
+  m_Name: "Poci\xF3n De Fuego iIterno"
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_fuego_interno
-  displayName: "Poci\xF3n de Fuego Interno"
+  displayName: Potio Ignis Interioris
   description: "Tras beber esto, el cuerpo se volver\xE1 extremadamente caliente
     y se podr\xE1 escupir fuego. Solo tenga cuidado cuando vaya al ba\xF1o despu\xE9s."
   image: {fileID: 21300000, guid: 7a221cb6801518844888ce8a8bca951d, type: 3}
