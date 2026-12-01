@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "Poci\xF3n de prisa"
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_prisa
-  displayName: "Poci\xF3n de Prisa"
+  displayName: Potio Summa Celeritae
   description: "Ayuda a hacer todo m\xE1s r\xE1pido, pero con el costo de sufrir
     fatiga extrema despu\xE9s. \xA1La bruja no se hace responsable por excesos de
     consumo!"
@@ -31,4 +31,4 @@ MonoBehaviour:
     amount: 1
   - item: {fileID: 11400000, guid: 6fdfb97b68293be43a68816a6544a3ee, type: 2}
     state: 1
-    amount: 1
+    amount: 2

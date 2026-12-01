@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Pocion de azar
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_azar
-  displayName: Pocion de Azar
+  displayName: Potio Chaos Felix
   description: "\xDAtil para cuando sientes que est\xE1s qued\xE1ndote sin suerte,
     aunque es una l\xE1stima que esta no estar\xE1 siempre de tu lado."
   image: {fileID: 21300000, guid: c1d0874b7dec7154db2840de00366c30, type: 3}
@@ -21,7 +21,7 @@ MonoBehaviour:
   ingredients:
   - item: {fileID: 11400000, guid: a8e0b8ff55d9e914ea7e09c204f903ac, type: 2}
     state: 1
-    amount: 2
+    amount: 3
   - item: {fileID: 11400000, guid: f80b318ae5282834ab04b0f725614fc9, type: 2}
     state: 1
     amount: 1
