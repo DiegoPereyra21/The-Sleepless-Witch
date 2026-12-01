@@ -20,6 +20,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 19bcfcc6554ba3046a7d91065ec21d59
+    m_Address: Assets/WwiseData/Bank/Mac/Media/669871988.wem
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1d40f85bcdcff9440a4ab39409baadab
     m_Address: Assets/WwiseData/Bank/Mac/Media/260049539.wem
     m_ReadOnly: 0
@@ -57,11 +62,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4578a75ea178e49459f60eb5371ac161
     m_Address: Assets/WwiseData/Bank/Mac/Event/Play_MUS_TimeOfDay.bnk
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4a56a91d8bd2550408ea4ddbd9162b00
-    m_Address: Assets/WwiseData/Bank/Mac/Media/742675129.wem
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -172,11 +172,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e1a65df04cb6f6d4dad190743fcef6a7
     m_Address: Assets/WwiseData/Bank/Mac/Event/Play_STG_Mortar.bnk
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ec30f8cbdde7ea94f8d768ce8dc35713
-    m_Address: Assets/WwiseData/Bank/Mac/Media/501813684.wem
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

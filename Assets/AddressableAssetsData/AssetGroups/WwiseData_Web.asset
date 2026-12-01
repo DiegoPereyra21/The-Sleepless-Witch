@@ -25,16 +25,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 07e33fafbaa5bf840b072cea3da8050c
-    m_Address: Assets/WwiseData/Bank/Web/Media/742675129.wem
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 13b41d96919f53c44a3ebade0032099e
-    m_Address: Assets/WwiseData/Bank/Web/Media/501813684.wem
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1dc0147b032173e46903ee1c238e14f6
     m_Address: Assets/WwiseData/Bank/Web/Media/51774552.wem
     m_ReadOnly: 0
@@ -167,6 +157,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e14dcd1d351eb0d45afb95726d450a4a
     m_Address: Assets/WwiseData/Bank/Web/Media/229322620.wem
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f0e650fa99b36454c9c835c541f42388
+    m_Address: Assets/WwiseData/Bank/Web/Media/669871988.wem
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

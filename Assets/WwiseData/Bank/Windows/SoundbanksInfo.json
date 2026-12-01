@@ -351,42 +351,21 @@
     "Type": "Event",
     "GUID": "{F02C81DF-6990-4FB5-A1AF-9DB27C5C8916}",
     "Language": "SFX",
-    "Hash": "{25B569EB-C3FE-186C-7599-84FD5FC2C725}",
+    "Hash": "{6B67A562-E190-7C23-E3AF-D734E1290CAE}",
     "ObjectPath": "Play_MUS_TimeOfDay",
     "ShortName": "Play_MUS_TimeOfDay",
     "Path": "Event/Play_MUS_TimeOfDay.bnk",
     "Media": [
      {
-      "Id": "501813684",
+      "Id": "669871988",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Loose",
-      "ShortName": "Minimal mix.wav",
-      "Path": "Media/501813684.wem",
-      "CachePath": "7B/{7B36CC42-A5BE-4F7A-9094-C57264D839B3}.wem"
-     },
-     {
-      "Id": "742675129",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Loose",
-      "ShortName": "Full Mix Low.wav",
-      "Path": "Media/742675129.wem",
-      "CachePath": "B8/{B841B54B-FEC5-8DCA-12AB-2F29A70F6E35}.wem"
+      "ShortName": "Music\\The Night Circus.wav",
+      "Path": "Media/669871988.wem",
+      "CachePath": "EF/{EF306EBC-5314-B76E-3719-8097755B18F9}.wem"
      }
     ],
-    "Plugins": {
-     "ShareSets": [
-      {
-       "Id": "1291433344",
-       "Name": "Bass",
-       "ObjectPath": "\\Effects\\Factory Effects\\Flanger\\Flanging\\Bass",
-       "GUID": "{AB3CE4D4-B0DD-4FC2-AC1D-30EB749C5911}",
-       "LibName": "Wwise Flanger",
-       "LibId": "8192003"
-      }
-     ]
-    },
     "Events": [
      {
       "Id": "1108381680",
@@ -404,7 +383,7 @@
         },
         "MediaRefs": [
          {
-          "Id": "501813684"
+          "Id": "669871988"
          }
         ]
        },
@@ -417,16 +396,9 @@
         },
         "MediaRefs": [
          {
-          "Id": "742675129"
+          "Id": "669871988"
          }
-        ],
-        "PluginRefs": {
-         "ShareSets": [
-          {
-           "Id": "1291433344"
-          }
-         ]
-        }
+        ]
        }
       ]
      }
@@ -459,7 +431,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{2C35A696-9D5F-A94E-8A54-8CADD60C94CD}",
+    "Hash": "{54D6BF03-51A9-106D-2024-07C9E0ACA189}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -760,6 +732,6 @@
     ]
    }
   ],
-  "FileHash": "{307BF0D3-EC18-D013-2392-973D1CE9A062}"
+  "FileHash": "{E4CB0737-C354-DD15-F065-9C85994EC498}"
  }
 }

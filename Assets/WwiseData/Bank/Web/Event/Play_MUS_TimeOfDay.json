@@ -10,42 +10,21 @@
     "Type": "Event",
     "GUID": "{F02C81DF-6990-4FB5-A1AF-9DB27C5C8916}",
     "Language": "SFX",
-    "Hash": "{25B569EB-C3FE-186C-7599-84FD5FC2C725}",
+    "Hash": "{6B67A562-E190-7C23-E3AF-D734E1290CAE}",
     "ObjectPath": "Play_MUS_TimeOfDay",
     "ShortName": "Play_MUS_TimeOfDay",
     "Path": "Event/Play_MUS_TimeOfDay.bnk",
     "Media": [
      {
-      "Id": "501813684",
+      "Id": "669871988",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Loose",
-      "ShortName": "Minimal mix.wav",
-      "Path": "Media/501813684.wem",
-      "CachePath": "7B/{7B36CC42-A5BE-4F7A-9094-C57264D839B3}.wem"
-     },
-     {
-      "Id": "742675129",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Loose",
-      "ShortName": "Full Mix Low.wav",
-      "Path": "Media/742675129.wem",
-      "CachePath": "B8/{B841B54B-FEC5-8DCA-12AB-2F29A70F6E35}.wem"
+      "ShortName": "Music\\The Night Circus.wav",
+      "Path": "Media/669871988.wem",
+      "CachePath": "EF/{EF306EBC-5314-B76E-3719-8097755B18F9}.wem"
      }
     ],
-    "Plugins": {
-     "ShareSets": [
-      {
-       "Id": "1291433344",
-       "Name": "Bass",
-       "ObjectPath": "\\Effects\\Factory Effects\\Flanger\\Flanging\\Bass",
-       "GUID": "{AB3CE4D4-B0DD-4FC2-AC1D-30EB749C5911}",
-       "LibName": "Wwise Flanger",
-       "LibId": "8192003"
-      }
-     ]
-    },
     "Events": [
      {
       "Id": "1108381680",
@@ -63,7 +42,7 @@
         },
         "MediaRefs": [
          {
-          "Id": "501813684"
+          "Id": "669871988"
          }
         ]
        },
@@ -76,16 +55,9 @@
         },
         "MediaRefs": [
          {
-          "Id": "742675129"
+          "Id": "669871988"
          }
-        ],
-        "PluginRefs": {
-         "ShareSets": [
-          {
-           "Id": "1291433344"
-          }
-         ]
-        }
+        ]
        }
       ]
      }
@@ -114,6 +86,6 @@
     ]
    }
   ],
-  "FileHash": "{93754560-78F0-ADC8-7D59-45EB22E7EFC4}"
+  "FileHash": "{43F7B136-33D1-37C9-60CC-B6DDF4B6A84E}"
  }
 }

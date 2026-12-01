@@ -27,18 +27,12 @@ MonoBehaviour:
     LocalizedStreamingMediaValues:
       localizedMediaList:
       - media:
-        - m_AssetGUID: 13b41d96919f53c44a3ebade0032099e
+        - m_AssetGUID: f0e650fa99b36454c9c835c541f42388
           m_SubObjectName: 
           m_SubObjectType: 
           m_SubObjectGUID: 
           m_EditorAssetChanged: 0
-          id: 501813684
-        - m_AssetGUID: 07e33fafbaa5bf840b072cea3da8050c
-          m_SubObjectName: 
-          m_SubObjectType: 
-          m_SubObjectGUID: 
-          m_EditorAssetChanged: 0
-          id: 742675129
+          id: 669871988
   - WwisePlatform: XboxSeriesX
     LocalizedBankKeys:
     - SFX
@@ -105,18 +99,12 @@ MonoBehaviour:
     LocalizedStreamingMediaValues:
       localizedMediaList:
       - media:
-        - m_AssetGUID: b8e96337f84a42140ae5f9f24260d265
+        - m_AssetGUID: 8360723ae7522b5469d45bef68ece086
           m_SubObjectName: 
           m_SubObjectType: 
           m_SubObjectGUID: 
           m_EditorAssetChanged: 0
-          id: 501813684
-        - m_AssetGUID: 6d2f7fcc855ccfe4cb5ed011bba273a2
-          m_SubObjectName: 
-          m_SubObjectType: 
-          m_SubObjectGUID: 
-          m_EditorAssetChanged: 0
-          id: 742675129
+          id: 669871988
   - WwisePlatform: Mac
     LocalizedBankKeys:
     - SFX
@@ -131,18 +119,12 @@ MonoBehaviour:
     LocalizedStreamingMediaValues:
       localizedMediaList:
       - media:
-        - m_AssetGUID: ec30f8cbdde7ea94f8d768ce8dc35713
+        - m_AssetGUID: 19bcfcc6554ba3046a7d91065ec21d59
           m_SubObjectName: 
           m_SubObjectType: 
           m_SubObjectGUID: 
           m_EditorAssetChanged: 0
-          id: 501813684
-        - m_AssetGUID: 4a56a91d8bd2550408ea4ddbd9162b00
-          m_SubObjectName: 
-          m_SubObjectType: 
-          m_SubObjectGUID: 
-          m_EditorAssetChanged: 0
-          id: 742675129
+          id: 669871988
   currentPlatformAssets:
     WwisePlatform: Web
     LocalizedBankKeys:
@@ -158,15 +140,9 @@ MonoBehaviour:
     LocalizedStreamingMediaValues:
       localizedMediaList:
       - media:
-        - m_AssetGUID: 13b41d96919f53c44a3ebade0032099e
+        - m_AssetGUID: f0e650fa99b36454c9c835c541f42388
           m_SubObjectName: 
           m_SubObjectType: 
           m_SubObjectGUID: 
           m_EditorAssetChanged: 0
-          id: 501813684
-        - m_AssetGUID: 07e33fafbaa5bf840b072cea3da8050c
-          m_SubObjectName: 
-          m_SubObjectType: 
-          m_SubObjectGUID: 
-          m_EditorAssetChanged: 0
-          id: 742675129
+          id: 669871988
