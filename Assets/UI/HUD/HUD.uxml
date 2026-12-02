@@ -37,15 +37,14 @@
                 <ui:Label name="HouseDirection" text="" picking-mode="Ignore" style="background-image: resource(&quot;Icons/icono_casa&quot;); height: 58px; width: 58px; top: -3px; left: 553px; background-color: rgba(220, 170, 120, 0); -unity-background-scale-mode: scale-to-fit;"/>
             </ui:VisualElement>
             <ui:VisualElement name="QuestJournalRoot" style="width: 323px; height: 83px;">
-                <ui:ScrollView name="QuestScrollView" style="width: 345px; height: 84px;">
-                    <ui:VisualElement name="QuestObjectives" style="overflow: hidden; height: 72px; width: 329px;">
-                        <ui:VisualElement name="Objective2" class="objective-block" style="background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); border-left-color: rgba(0, 0, 0, 0); overflow: hidden; background-color: rgba(31, 20, 47, 0); border-left-width: 0; width: 320px; height: 70px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-background-scale-mode: stretch-to-fill;">
-                            <ui:VisualElement name="Background" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Art/UI/borde_2_fondo.png?fileID=2800000&amp;guid=8f8dad344a28c45429b1f6bc86405177&amp;type=3#borde_2_fondo&quot;); top: 0; left: 0; background-color: rgba(86, 94, 140, 0); -unity-background-image-tint-color: rgba(255, 255, 255, 0.906); display: flex; width: 320px;"/>
-                            <ui:Label name="ObjectiveText" text="Recolectar ingredientes" style="justify-content: center; align-self: center; align-content: center; align-items: center; -unity-text-align: middle-left; font-size: 26px; width: 253px;"/>
-                            <ui:VisualElement name="Frame" style="background-image: none; width: 350px;"/>
-                        </ui:VisualElement>
+                <ui:VisualElement name="QuestObjectives" style="overflow: hidden; height: 72px; width: 329px;">
+                    <ui:VisualElement name="Objective2" class="objective-block" style="background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); border-left-color: rgba(0, 0, 0, 0); overflow: hidden; background-color: rgba(31, 20, 47, 0); border-left-width: 0; width: 320px; height: 70px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-background-scale-mode: stretch-to-fill;">
+                        <ui:VisualElement name="Background" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Art/UI/borde_2_fondo.png?fileID=2800000&amp;guid=8f8dad344a28c45429b1f6bc86405177&amp;type=3#borde_2_fondo&quot;); top: 0; left: 0; background-color: rgba(86, 94, 140, 0); -unity-background-image-tint-color: rgba(255, 255, 255, 0.906); display: flex; width: 320px;"/>
+                        <ui:Label name="ObjectiveText" text="Recolectar ingredientes" style="justify-content: center; align-self: center; align-content: center; align-items: center; -unity-text-align: middle-left; font-size: 26px; width: 253px;"/>
+                        <ui:VisualElement name="Frame" style="background-image: none; width: 350px;"/>
                     </ui:VisualElement>
-                </ui:ScrollView>
+                </ui:VisualElement>
+                <ui:ScrollView name="QuestScrollView" style="width: 345px; height: 84px; display: none;"/>
             </ui:VisualElement>
             <ui:VisualElement name="IngredientPickupList" style="top: 116px; left: 28px;">
                 <ui:Label name="IngredientListTitle" text="Ingredientes por recoger" style="color: rgb(220, 170, 120);"/>
@@ -55,19 +54,19 @@
                 <ui:VisualElement picking-mode="Ignore" class="panel__frame" style="top: -4px; bottom: -4px; right: -3px; left: -3px;"/>
             </ui:VisualElement>
             <ui:VisualElement name="NotificationFeed" picking-mode="Ignore"/>
-            <ui:VisualElement name="StatusIndicatorsRoot">
+            <ui:VisualElement name="StatusIndicatorsRoot" style="height: 80px; bottom: 14px; left: 15px;">
                 <ui:VisualElement name="StatusSlot1" class="status-slot">
-                    <ui:Label name="StatusName1" text="Inventario" class="status-name"/>
+                    <ui:Label name="StatusName1" text="Inventario" class="status-name" style="font-size: 18px;"/>
                     <ui:Image name="StatusIcon1" class="status-icon"/>
                     <ui:Label name="StatusAmount1" text="0/20" class="status-amount" style="color: rgb(220, 170, 120);"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="StatusSlot2" class="status-slot">
-                    <ui:Label name="StatusName2" text="Sanidad" class="status-name"/>
+                    <ui:Label name="StatusName2" text="Sanidad" class="status-name" style="font-size: 18px;"/>
                     <ui:Image name="StatusIcon2" class="status-icon"/>
                     <ui:Label name="StatusAmount2" text="75" class="status-amount" style="color: rgb(220, 170, 120);"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="StatusSlot3" class="status-slot">
-                    <ui:Label name="StatusName3" text="Oro" class="status-name"/>
+                    <ui:Label name="StatusName3" text="Oro" class="status-name" style="font-size: 18px;"/>
                     <ui:Image name="StatusIcon3" class="status-icon"/>
                     <ui:Label name="StatusAmount3" text="30" class="status-amount" style="color: rgb(220, 170, 120);"/>
                 </ui:VisualElement>
@@ -79,22 +78,22 @@
                 <ui:VisualElement name="HourHand" style="height: 118px; width: 28px; background-image: resource(&quot;tic toc 1&quot;); top: 99px; left: 101px;"/>
                 <ui:Label name="DayLabel" text="Dia 1" style="position: absolute; width: 121px; font-size: 30px; top: 204px; left: 43px; -unity-text-align: middle-center; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBoldItalic.ttf?fileID=12800000&amp;guid=3b12dbc61be69f0478a0929475286ee8&amp;type=3#CormorantGaramond-SemiBoldItalic&quot;);"/>
             </ui:VisualElement>
-            <ui:VisualElement name="ClockButtons" style="background-image: none; display: none;">
-                <ui:Button name="InventoryButton" class="clock-orbit-button" style="top: -36px; left: 185px; background-color: rgba(31, 20, 47, 0.902); background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;">
-                    <ui:Image name="InventoryButtonIcon" class="orbit-icon"/>
-                    <ui:Label name="InventoryButtonKey" text="TAB " class="orbit-key" style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); height: 26px; bottom: -9px; font-size: 10px;"/>
+            <ui:VisualElement name="ClockButtons" style="background-image: none; display: flex;">
+                <ui:Button name="CompendiumButton" class="clock-orbit-button" style="top: -403px; left: 133px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-color: rgba(255, 255, 255, 0); background-image: none; width: 150px; height: 150px;">
+                    <ui:Image name="CompendiumButtonIcon" class="orbit-icon" style="background-image: resource(&quot;Icons/icono_grimorio&quot;); width: 120px; height: 120px; margin-bottom: 6px; margin-right: 0; right: 9px;"/>
+                    <ui:Label name="CompendiumButtonKey" text="K" class="orbit-key" style="background-color: rgba(31, 20, 47, 0.902); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); left: -15px; width: 40px; height: 40px; font-size: 20px; border-top-left-radius: 20px; border-top-right-radius: 20px; border-bottom-right-radius: 20px; border-bottom-left-radius: 20px; bottom: 13px;"/>
                 </ui:Button>
-                <ui:Button name="MissionsButton" class="clock-orbit-button" style="top: -26px; left: 54px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); background-color: rgba(31, 20, 47, 0.902);">
-                    <ui:Label name="MissionsButtonKey" text="J" class="orbit-key" style="background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
-                    <ui:Image name="MissionsButtonIcon" class="orbit-icon"/>
+                <ui:Button name="MissionsButton" class="clock-orbit-button" style="top: -261px; left: 165px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: none; background-color: rgba(31, 20, 47, 0); width: 120px; height: 120px;">
+                    <ui:Image name="MissionsButtonIcon" class="orbit-icon" style="background-image: resource(&quot;Icons/icono_objtivos&quot;); width: 120px; height: 120px; margin-right: 0; right: 22px;"/>
+                    <ui:Label name="MissionsButtonKey" text="J" class="orbit-key" style="background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; left: -43px; width: 40px; height: 40px; border-top-left-radius: 20px; border-top-right-radius: 20px; border-bottom-right-radius: 20px; border-bottom-left-radius: 20px; font-size: 20px;"/>
                 </ui:Button>
-                <ui:Button name="CompendiumButton" class="clock-orbit-button" style="top: 62px; left: -42px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-color: rgba(31, 20, 47, 0.902); background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;);">
-                    <ui:Image name="CompendiumButtonIcon" class="orbit-icon"/>
-                    <ui:Label name="CompendiumButtonKey" text="K" class="orbit-key" style="background-color: rgba(31, 20, 47, 0.902); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;);"/>
+                <ui:Button name="InventoryButton" class="clock-orbit-button" style="top: -130px; left: 151px; background-color: rgba(31, 20, 47, 0); background-image: none; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; display: flex; width: 120px; height: 120px; margin-left: -5px; margin-right: 0;">
+                    <ui:Image name="InventoryButtonIcon" class="orbit-icon" style="width: 120px; height: 120px; background-image: resource(&quot;Icons/icono_inventario&quot;); margin-top: -10px; margin-right: -2px; rotate: 3deg; -unity-background-scale-mode: scale-to-fit;"/>
+                    <ui:Label name="InventoryButtonKey" text="TAB " class="orbit-key" style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); height: 26px; bottom: -9px; font-size: 20px; left: -27px; padding-top: 9px; padding-right: 9px; padding-bottom: 9px; padding-left: 9px; border-top-left-radius: 30px; border-top-right-radius: 30px; border-bottom-right-radius: 30px; border-bottom-left-radius: 30px;"/>
                 </ui:Button>
-                <ui:Button name="IngredientBookButton" class="clock-orbit-button" style="top: 213px; left: -59px; background-color: rgba(31, 20, 47, 0.902); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;);">
-                    <ui:Image name="IngredientButtonIcon" class="orbit-icon"/>
-                    <ui:Label name="IngredientButtonKey" text="C" class="orbit-key" style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;);"/>
+                <ui:Button name="IngredientBookButton" text="" class="clock-orbit-button" style="top: 182px; left: -133px; background-color: rgba(31, 20, 47, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: none; display: flex; width: 120px; height: 120px;">
+                    <ui:Image name="IngredientButtonIcon" class="orbit-icon" style="background-image: resource(&quot;Icons/icono_ingredientes&quot;); width: 120px; height: 120px; margin-right: 0; margin-top: 0;"/>
+                    <ui:Label name="IngredientButtonKey" text="C" class="orbit-key" style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); left: -14px; font-size: 20px; width: 40px; height: 40px; border-top-left-radius: 20px; border-top-right-radius: 20px; border-bottom-right-radius: 20px; border-bottom-left-radius: 20px; bottom: -10px;"/>
                 </ui:Button>
             </ui:VisualElement>
         </ui:VisualElement>
