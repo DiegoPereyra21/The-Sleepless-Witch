@@ -72,7 +72,7 @@ public class ForestAmbience : MonoBehaviour
     [Tooltip("Lugares donde los árboles y la brisa sueltan menos hojas, para que no se llene la pantalla")]
     [SerializeField] private LeafZone[] sparseLeafZones =
     {
-        new LeafZone { label = "Hadas", center = new Vector2(-350f, 72f), radius = 110f, treeLeaves = 0.15f, looseLeaves = 0.2f }
+        new LeafZone { label = "Hadas", center = new Vector2(-205f, 42f), radius = 100f, treeLeaves = 0.15f, looseLeaves = 0.2f }
     };
 
     [System.Serializable]
