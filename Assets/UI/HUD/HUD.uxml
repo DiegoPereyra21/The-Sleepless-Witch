@@ -54,7 +54,7 @@
                 </ui:ScrollView>
                 <ui:VisualElement picking-mode="Ignore" class="panel__frame" style="top: -4px; bottom: -4px; right: -3px; left: -3px;"/>
             </ui:VisualElement>
-            <ui:VisualElement name="NotificationFeed" picking-mode="Ignore"/>
+            <ui:VisualElement name="NotificationFeed" picking-mode="Ignore" style="left: 40px;"/>
             <ui:VisualElement name="StatusIndicatorsRoot">
                 <ui:VisualElement name="StatusSlot1" class="status-slot">
                     <ui:Label name="StatusName1" text="Inventario" class="status-name"/>

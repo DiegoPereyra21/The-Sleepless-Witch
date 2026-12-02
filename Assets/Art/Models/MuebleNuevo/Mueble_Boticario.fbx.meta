@@ -3,7 +3,47 @@ guid: 8e5112c1b0052a946af781cb268365e7
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_MaderaCuerpo
+    second: {fileID: 2100000, guid: 618c31e69bbb4ff4baf03c8f0fb8b5a9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_MaderaMiel
+    second: {fileID: 2100000, guid: 11ea6507307478c4194361e71d5d12b1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_MaderaMarco
+    second: {fileID: 2100000, guid: 528985e15bcd7da43bd0149a80d451b5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_MaderaMesada
+    second: {fileID: 2100000, guid: 7ea3917189fe1744b8d2cab4c6b55507, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Laton
+    second: {fileID: 2100000, guid: 92d9252235e5e404da9dce27155d3ebe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Tierra
+    second: {fileID: 2100000, guid: b2287d75f6c462c4a840895fb138c7b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Tinta
+    second: {fileID: 2100000, guid: a9d8e5f4ac5b0d1478ac915c2a269cf3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PA_Llama
+    second: {fileID: 2100000, guid: d155e5ef66800c940becd0caaf3268f1, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
