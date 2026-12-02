@@ -43,11 +43,11 @@ public class ForestAmbience : MonoBehaviour
     [Header("Hojas")]
     [SerializeField] private Material leafMaterial;
     [Tooltip("Hojas en el aire por cada árbol del bosque")]
-    [SerializeField, Min(0)] private int leavesPerTree = 7;
+    [SerializeField, Min(0)] private int leavesPerTree = 4;
     [Tooltip("Hojas en el aire por cada frutal, de los que aparecen al jugar")]
-    [SerializeField, Min(0)] private int leavesPerFruitTree = 3;
+    [SerializeField, Min(0)] private int leavesPerFruitTree = 2;
     [Tooltip("Hojas sueltas repartidas parejo alrededor de la cámara, también en los claros")]
-    [SerializeField, Min(0)] private int looseLeaves = 300;
+    [SerializeField, Min(0)] private int looseLeaves = 150;
     [Tooltip("Hasta qué distancia de la cámara caen")]
     [SerializeField] private float leafDistance = 100f;
     [Tooltip("Techo de la casa: ahí abajo no caen hojas")]
