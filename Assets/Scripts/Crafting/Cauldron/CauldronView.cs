@@ -19,8 +19,21 @@ public class CauldronView : MonoBehaviour, IPointerTarget, IDropTarget, ICraftin
         new Vector3(-1.9f, 0.05f, -0.3f),
         new Vector3(1.9f, 0.05f, -0.3f),
         new Vector3(-1.36f, 2.15f, -0.1f),
-        new Vector3(1.36f, 2.15f, -0.1f)
+        new Vector3(1.36f, 2.15f, -0.1f),
+        new Vector3(0f, 3.2f, -0.1f)
     };
+
+    // Un lugar propio por cada tipo que entra (la escena puede traer una lista vieja con menos)
+    private static readonly Vector3[] DefaultPlaces =
+    {
+        new Vector3(-2.1f, 0.05f, -0.3f),
+        new Vector3(2.1f, 0.05f, -0.3f),
+        new Vector3(-1.9f, 2.2f, -0.1f),
+        new Vector3(1.9f, 2.2f, -0.1f),
+        new Vector3(0f, 3.2f, -0.1f)
+    };
+
+    private Vector3[] Places => places != null && places.Length >= CraftingService.MaxIngredientKinds ? places : DefaultPlaces;
     [SerializeField, Min(0.05f)] private float itemSize = 1.3f;
     [SerializeField, Min(0f)] private float bobHeight = 0.08f;
     [SerializeField] private float bobSpeed = 1.6f;
@@ -204,7 +217,7 @@ public class CauldronView : MonoBehaviour, IPointerTarget, IDropTarget, ICraftin
 
     // Una partida vieja puede traer más ingredientes que lugares: los de más van arriba
     private Vector3 PlaceOf(int place) =>
-        places[place % places.Length] + Vector3.up * (place / places.Length * itemSize);
+        Places[place % Places.Length] + Vector3.up * (place / Places.Length * itemSize);
 
     private SpriteRenderer CreateAura(GameObject parent)
     {
@@ -267,7 +280,7 @@ public class CauldronView : MonoBehaviour, IPointerTarget, IDropTarget, ICraftin
         Gizmos.color = Color.green;
         Gizmos.matrix = contentRoot.localToWorldMatrix;
 
-        foreach (Vector3 place in places)
+        foreach (Vector3 place in Places)
             Gizmos.DrawWireSphere(place, itemSize * 0.5f);
 
         Gizmos.matrix = Matrix4x4.identity;

@@ -2,9 +2,13 @@ using UnityEngine;
 
 public class SleepPotionBox : TriggerInteractable
 {
-    [SerializeField] private int potionCost = 100;
+    public const int DefaultCost = 100;
+
+    [SerializeField] private int potionCost = DefaultCost;
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private BasketDisplay basketDisplay;
+
+    public int Cost => potionCost;
 
     public override string Prompt => Localized("Comerciar", "Trade");
     public override bool IsAvailable => base.IsAvailable && !GameProgressManager.Instance.SleepIngredientObtained;

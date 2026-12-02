@@ -146,22 +146,22 @@ public class RecipePanelUI : MonoBehaviour, ICraftingPart
             string text = $"{key.DisplayName}  {inCauldron}/{pair.Value}";
 
             if (missing == 0)
-                AddRow("[x]", text, "row--done");
+                AddRow("[x]", text, "row--done", key);
             else if (missing < 0)
-                AddRow("!", $"{text}  {GameText.Pick("(sobra)", "(too many)")}", "row--wrong");
+                AddRow("!", $"{text}  {GameText.Pick("(sobra)", "(too many)")}", "row--wrong", key);
             else if (service.Pantry.Count(key) > 0)
-                AddRow("[ ]", text, null);
+                AddRow("[ ]", text, null, key);
             else if (key.State == ItemState.Processed && service.Pantry.Count(ItemKey.Raw(key.Item)) > 0)
-                AddRow("[ ]", $"{text}  {ProcessHint(key.Item.Table)}", null);
+                AddRow("[ ]", $"{text}  {ProcessHint(key.Item.Table)}", null, key);
             else
-                AddRow("[ ]", $"{text}  (0)", "row--missing");
+                AddRow("[ ]", $"{text}  (0)", "row--missing", key);
         }
 
         // Lo que está en el caldero y esta receta no lleva
         foreach (KeyValuePair<ItemKey, int> pair in service.Cauldron.Contents)
         {
             if (!required.ContainsKey(pair.Key))
-                AddRow("!", $"{pair.Key.DisplayName}  {GameText.Pick("no va", "doesn't belong")}", "row--wrong");
+                AddRow("!", $"{pair.Key.DisplayName}  {GameText.Pick("no va", "doesn't belong")}", "row--wrong", pair.Key);
         }
     }
 
@@ -169,13 +169,25 @@ public class RecipePanelUI : MonoBehaviour, ICraftingPart
         ? GameText.Pick("(moler)", "(grind)")
         : GameText.Pick("(cortar)", "(chop)");
 
-    private void AddRow(string mark, string text, string modifier)
+    private void AddRow(string mark, string text, string modifier, ItemKey key)
     {
         VisualElement row = rowTemplate.Instantiate().Q<VisualElement>("RecipeRow");
         if (modifier != null) row.AddToClassList(modifier);
 
         row.Q<Label>("RowMark").text = mark;
         row.Q<Label>("RowText").text = text;
+
+        Sprite icon = key.Item != null ? key.Item.GetIcon(key.State) ?? key.Item.GetIcon(ItemState.Raw) : null;
+        if (icon != null)
+        {
+            Image image = new Image { sprite = icon, scaleMode = ScaleMode.ScaleToFit };
+            image.style.width = 28;
+            image.style.height = 28;
+            image.style.flexShrink = 0;
+            image.style.marginRight = 6;
+            row.Insert(1, image);
+        }
+
         rows.Add(row);
     }
 }

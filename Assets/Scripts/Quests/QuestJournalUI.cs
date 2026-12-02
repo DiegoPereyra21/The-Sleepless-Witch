@@ -154,6 +154,7 @@ public class QuestJournalUI : MonoBehaviour
         }
 
         row.Q<Label>("IngredientLabel").text = item.DisplayName;
+        AddIcon(row, item.GetIcon(ItemState.Raw));
         row.Q<Label>("ProgressLabel").text = $"{allocated}/{needed}";
         row.Q<Label>("ProgressLabel").style.color = allocated >= needed ? Color.green : Color.red;
 
@@ -194,8 +195,28 @@ public class QuestJournalUI : MonoBehaviour
         ingredientLabel.style.whiteSpace = WhiteSpace.NoWrap;
 
         row.Q<Label>("ProgressLabel").style.display = DisplayStyle.None;
+        AddIcon(row, ingredient.Item.GetIcon(ingredient.State) ?? ingredient.Item.GetIcon(ItemState.Raw));
 
         return row;
+    }
+
+    // Ícono del ingrediente al comienzo de la fila; el texto ocupa el resto
+    private static void AddIcon(VisualElement row, Sprite icon)
+    {
+        if (icon == null) return;
+
+        VisualElement line = row.Q<VisualElement>("Fila") ?? row;
+        Label label = row.Q<Label>("IngredientLabel");
+        label.style.flexGrow = 1;
+        label.style.paddingLeft = 10;
+
+        Image image = new Image { sprite = icon, scaleMode = ScaleMode.ScaleToFit };
+        image.style.width = 34;
+        image.style.height = 34;
+        image.style.flexShrink = 0;
+        image.style.alignSelf = Align.Center;
+        image.style.marginLeft = 12;
+        line.Insert(0, image);
     }
 
     // covered = la quest ya no necesita ingredientes (poción hecha, empaquetada o entregada).
