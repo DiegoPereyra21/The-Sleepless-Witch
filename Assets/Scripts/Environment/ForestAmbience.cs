@@ -43,11 +43,11 @@ public class ForestAmbience : MonoBehaviour
     [Header("Hojas")]
     [SerializeField] private Material leafMaterial;
     [Tooltip("Hojas en el aire por cada árbol del bosque")]
-    [SerializeField, Min(0)] private int leavesPerTree = 7;
+    [SerializeField, Min(0)] private int leavesPerTree = 4;
     [Tooltip("Hojas en el aire por cada frutal, de los que aparecen al jugar")]
-    [SerializeField, Min(0)] private int leavesPerFruitTree = 3;
+    [SerializeField, Min(0)] private int leavesPerFruitTree = 2;
     [Tooltip("Hojas sueltas repartidas parejo alrededor de la cámara, también en los claros")]
-    [SerializeField, Min(0)] private int looseLeaves = 300;
+    [SerializeField, Min(0)] private int looseLeaves = 150;
     [Tooltip("Hasta qué distancia de la cámara caen")]
     [SerializeField] private float leafDistance = 100f;
     [Tooltip("Techo de la casa: ahí abajo no caen hojas")]
@@ -72,7 +72,7 @@ public class ForestAmbience : MonoBehaviour
     [Tooltip("Lugares donde los árboles y la brisa sueltan menos hojas, para que no se llene la pantalla")]
     [SerializeField] private LeafZone[] sparseLeafZones =
     {
-        new LeafZone { label = "Hadas", center = new Vector2(-350f, 72f), radius = 110f, treeLeaves = 0.15f, looseLeaves = 0.2f }
+        new LeafZone { label = "Hadas", center = new Vector2(-205f, 42f), radius = 100f, treeLeaves = 0.15f, looseLeaves = 0.2f }
     };
 
     [System.Serializable]
