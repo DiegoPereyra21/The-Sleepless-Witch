@@ -55,6 +55,7 @@ namespace Game.Collectibles
         protected override void OnEnable()
         {
             base.OnEnable();
+            CollectibleBeacons.Register(this);
             GameProgressManager.Instance.OnDayStarted += HandleDayBroke;
             GameProgressManager.Instance.OnNightStarted += HandleNightStarted;
         }
@@ -62,6 +63,7 @@ namespace Game.Collectibles
         protected override void OnDisable()
         {
             base.OnDisable();
+            CollectibleBeacons.Unregister(this);
             GameProgressManager.Instance.OnDayStarted -= HandleDayBroke;
             GameProgressManager.Instance.OnNightStarted -= HandleNightStarted;
         }

@@ -13,9 +13,7 @@
     top: 20px;
     width: 340px;
     padding: 10px 14px 12px 14px;
-    background-color: rgba(31, 0, 2, 0.86);
-    border-width: 3px;
-    border-color: rgba(255, 214, 74, 0.7);
+    background-color: rgba(28, 12, 38, 0.93);
     border-radius: 18px;
 }
 
@@ -232,11 +230,8 @@
     align-items: center;
     max-width: 196px;
     translate: -50% 0;
-    padding: 2px 12px 3px 4px;
+    padding: 0 22px 0 12px;
     background-color: rgba(36, 14, 56, 0.88);
-    border-width: 2px;
-    border-color: rgba(206, 168, 255, 0.75);
-    border-radius: 22px;
 }
 
 .chip__count {
@@ -266,8 +261,8 @@
     padding: 6px 14px;
     font-size: 26px;
     color: rgb(255, 255, 255);
-    background-color: rgba(20, 13, 31, 0.9);
+    background-color: rgba(28, 12, 38, 0.93);
     border-width: 2px;
-    border-color: rgba(255, 214, 74, 0.7);
-    border-radius: 10px;
+    border-color: rgb(196, 120, 60);
+    border-radius: 14px;
 }

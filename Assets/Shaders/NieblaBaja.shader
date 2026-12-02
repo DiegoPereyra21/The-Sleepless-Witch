@@ -6,6 +6,7 @@ Shader "Faunita/Niebla baja"
     {
         _MainTex ("Imagen", 2D) = "white" {}
         _Light ("Cuánto aclara", Range(0, 3)) = 1
+        _GroundFade ("Altura sobre el suelo en que se disuelve", Range(0, 12)) = 4
     }
 
     SubShader
@@ -29,8 +30,15 @@ Shader "Faunita/Niebla baja"
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
 
+            // Altura del terreno, la deja ZoneFog: xy = esquina, zw = 1 / tamaño
+            TEXTURE2D(_NieblaGround);
+            SAMPLER(sampler_NieblaGround);
+            float4 _NieblaGroundRect;
+            float _NieblaGroundOn;
+
             CBUFFER_START(UnityPerMaterial)
                 float _Light;
+                float _GroundFade;
             CBUFFER_END
 
             struct Attributes
@@ -67,6 +75,14 @@ Shader "Faunita/Niebla baja"
                 color.rgb *= light * _Light;
                 // al acercarse se disuelve, para no cortar la vista
                 color.a *= saturate((distance(input.positionWS, _WorldSpaceCameraPos) - 3.0) / 14.0);
+
+                // junto al terreno se disuelve, para que no se corte con una raya contra el suelo
+                if (_NieblaGroundOn > 0.5)
+                {
+                    float2 uv = (input.positionWS.xz - _NieblaGroundRect.xy) * _NieblaGroundRect.zw;
+                    float ground = SAMPLE_TEXTURE2D_LOD(_NieblaGround, sampler_NieblaGround, uv, 0).r;
+                    color.a *= smoothstep(0.0, 1.0, saturate((input.positionWS.y - ground) / max(_GroundFade, 0.01)));
+                }
                 return half4(MixFog(color.rgb, input.fog), color.a);
             }
             ENDHLSL

@@ -24,3 +24,36 @@
     -unity-slice-bottom: 0;
     -unity-slice-scale: 0.1376px;
 }
+
+/* Variante chica (etiquetas sobre los ingredientes): 40px de alto, mismas proporciones.
+   74px -> 57px: escala 0.106 */
+.pill--small {
+    height: 40px;
+    border-radius: 20px;
+}
+
+.pill--small > .pill__frame {
+    left: -14px;
+    right: -8px;
+    top: -12px;
+    bottom: -5px;
+    -unity-slice-left: 330;
+    -unity-slice-right: 330;
+    -unity-slice-scale: 0.106px;
+}
+
+/* Marco rectangular borde_2 para paneles de cualquier tamano: el elemento pone el relleno y el radio (18px),
+   este hijo (ultimo, sin clics) dibuja el marco por encima. Las esquinas no se deforman */
+.panel__frame {
+    position: absolute;
+    left: -3px;
+    right: -3px;
+    top: -3px;
+    bottom: -3px;
+    background-image: url("project://database/Assets/Resources/Frames/borde_2.png?fileID=2800000&guid=e602c1765d9246545a17953ec0f8b37f&type=3#borde_2");
+    -unity-slice-left: 130;
+    -unity-slice-right: 130;
+    -unity-slice-top: 130;
+    -unity-slice-bottom: 130;
+    -unity-slice-scale: 0.16px;
+}

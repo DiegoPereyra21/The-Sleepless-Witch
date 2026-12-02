@@ -1,10 +1,12 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Common/FramePill.uss?fileID=7433441132597879392&amp;guid=8e3b1d57a9c24f60b2d5e7a1c4f90836&amp;type=3#FramePill" />
     <Style src="Tutorial.uss" />
     <ui:VisualElement name="TutorialAnchor" picking-mode="Ignore" class="tutorial-anchor">
         <ui:VisualElement name="TutorialPanel" class="tutorial" style="display: none;">
             <ui:Label text="Tutorial" name="TutorialName" class="tutorial__title" />
             <ui:Label text="Usa ASDW para moverte y E para interactuar con los objetos del ambiente" name="TutorialText" class="tutorial__text" />
             <ui:Button text="Siguiente" name="NextButton" class="tutorial__next" />
+            <ui:VisualElement picking-mode="Ignore" class="panel__frame" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -8,6 +8,8 @@ public class CauldronLabelsUI : MonoBehaviour
 {
     [SerializeField] private CraftingRoom room;
     [SerializeField] private CauldronView cauldron;
+    [Tooltip("UI/Crafting/Chip.uxml: la etiqueta de un ingrediente")]
+    [SerializeField] private VisualTreeAsset chipTemplate;
 
     private readonly List<VisualElement> chips = new List<VisualElement>();
     private VisualElement layer;
@@ -54,17 +56,7 @@ public class CauldronLabelsUI : MonoBehaviour
 
     private VisualElement CreateChip()
     {
-        VisualElement chip = new VisualElement { pickingMode = PickingMode.Ignore };
-        chip.AddToClassList("chip");
-
-        Label count = new Label { pickingMode = PickingMode.Ignore };
-        count.AddToClassList("chip__count");
-
-        Label name = new Label { pickingMode = PickingMode.Ignore };
-        name.AddToClassList("chip__name");
-
-        chip.Add(count);
-        chip.Add(name);
+        VisualElement chip = chipTemplate.Instantiate().Q<VisualElement>("Chip");
         layer.Add(chip);
         return chip;
     }

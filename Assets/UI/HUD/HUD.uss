@@ -37,8 +37,8 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background-color: rgba(18, 22, 45, 0.75);
-    border-radius: 8px;
+    background-color: rgba(26, 14, 38, 0.92);
+    border-radius: 18px;
 }
 
 #Background {
@@ -63,17 +63,19 @@
 #Direction_W,
 #Direction_NW {
     position: absolute;
-    color: rgb(235, 211, 170);
-    font-size: 18px;
+    color: rgb(255, 226, 170);
+    font-size: 24px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
+    text-shadow: 1px 1px 3px rgb(10, 5, 15);
 }
 
 #Direction_N,
 #Direction_E,
 #Direction_S,
 #Direction_W {
-    font-size: 23px;
+    font-size: 32px;
+    color: rgb(255, 214, 74);
 }
 
 #CenterMarker {
@@ -145,8 +147,8 @@
 }
 
 .objective-block Label {
-    color: rgb(240, 225, 245);
-    font-size: 18px;
+    color: rgb(255, 238, 200);
+    font-size: 22px;
     white-space: normal;
 }
 
@@ -154,20 +156,18 @@
     position: absolute;
     left: 25px;
     top: 100px;
-    width: 300px;
+    width: 340px;
     max-height: 360px;
-    padding: 12px;
-    background-color: rgba(31, 20, 47, 0.9);
-    border-width: 2px;
-    border-color: rgb(170, 130, 205);
-    border-radius: 8px;
+    padding: 14px 18px 16px 18px;
+    background-color: rgba(28, 12, 38, 0.93);
+    border-radius: 18px;
     flex-direction: column;
 }
 
 #IngredientListTitle {
-    height: 30px;
-    color: rgb(240, 225, 245);
-    font-size: 19px;
+    height: 36px;
+    color: rgb(255, 214, 74);
+    font-size: 25px;
     -unity-font-style: bold;
     margin-bottom: 8px;
 }
@@ -187,10 +187,10 @@
 }
 
 .ingredient-entry {
-    min-height: 34px;
+    min-height: 38px;
     padding: 6px;
-    color: rgb(235, 220, 240);
-    font-size: 17px;
+    color: rgb(255, 238, 200);
+    font-size: 23px;
     white-space: normal;
 }
 
@@ -198,13 +198,11 @@
     position: absolute;
     left: 25px;
     bottom: 25px;
-    width: 300px;
-    height: 105px;
+    width: 360px;
+    height: 120px;
     flex-direction: row;
-    background-color: rgba(31, 20, 47, 0.9);
-    border-width: 2px;
-    border-color: rgb(170, 130, 205);
-    border-radius: 8px;
+    background-color: rgba(28, 12, 38, 0.93);
+    border-radius: 18px;
 }
 
 .status-slot {
@@ -219,9 +217,14 @@
     border-right-color: rgba(190, 160, 220, 0.5);
 }
 
+/* Sin raya a la derecha del ultimo: se veia como una linea de mas pegada al marco */
+#StatusSlot3 {
+    border-right-width: 0;
+}
+
 .status-name {
-    color: rgb(240, 225, 245);
-    font-size: 15px;
+    color: rgb(255, 238, 200);
+    font-size: 21px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
@@ -233,8 +236,8 @@
 }
 
 .status-amount {
-    color: rgb(255, 235, 190);
-    font-size: 18px;
+    color: rgb(255, 214, 74);
+    font-size: 30px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
@@ -344,10 +347,8 @@
     padding: 30px 44px 22px 44px;
     flex-direction: row;
     align-items: center;
-    background-color: rgb(218, 184, 226);
-    border-width: 3px;
-    border-color: rgb(75, 48, 92);
-    border-radius: 24px;
+    background-color: rgba(28, 12, 38, 0.95);
+    border-radius: 18px;
     display: none;
     overflow: visible;
 }
@@ -380,9 +381,9 @@
     padding-right: 22px;
     justify-content: center;
     align-items: center;
-    background-color: rgb(105, 76, 145);
-    border-width: 3px;
-    border-color: rgb(75, 48, 92);
+    background-color: rgb(52, 24, 70);
+    border-width: 2px;
+    border-color: rgb(196, 120, 60);
     border-radius: 22px;
 }
 
@@ -393,8 +394,8 @@
 #ConversationName {
     margin: 0;
     padding: 0;
-    color: rgb(255, 245, 255);
-    font-size: 24px;
+    color: rgb(255, 214, 74);
+    font-size: 26px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
@@ -407,7 +408,7 @@
 #Conversation {
     margin: 0;
     padding: 0;
-    color: rgb(55, 35, 65);
+    color: rgb(255, 238, 200);
     font-size: 30px;
     white-space: normal;
     -unity-font-style: bold;
@@ -467,11 +468,11 @@
     overflow: visible;
 }
 
-/* Avisos de lo que se recolecta: pegados a la izquierda, justo encima del panel de estado (abajo a la izquierda, 105px de alto) */
+/* Avisos de lo que se recolecta: pegados a la izquierda, encima del panel de estado (abajo a la izquierda, 120px de alto) con un buen espacio de por medio */
 #NotificationFeed {
     position: absolute;
     left: 25px;
-    bottom: 140px;
+    bottom: 195px;
     align-items: flex-start;
 }
 

@@ -135,6 +135,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CauldronLabelsUI
   room: {fileID: 2166817073692332614}
   cauldron: {fileID: 5060023321991341719}
+  chipTemplate: {fileID: 9197481963319205126, guid: 9b6e0a42d7c14f85a3e1b8c5d02f7e19, type: 3}
 --- !u!1 &39247506146750091
 GameObject:
   m_ObjectHideFlags: 0

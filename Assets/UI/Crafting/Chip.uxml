@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="Chip" picking-mode="Ignore" class="pill pill--small chip">
+        <ui:Label name="ChipCount" picking-mode="Ignore" class="chip__count" />
+        <ui:Label name="ChipName" picking-mode="Ignore" class="chip__name" />
+        <ui:VisualElement name="ChipFrame" picking-mode="Ignore" class="pill__frame" />
+    </ui:VisualElement>
+</ui:UXML>

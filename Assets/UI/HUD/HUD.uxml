@@ -3,6 +3,7 @@
     <Style src="project://database/Assets/UI/Common/FramePill.uss?fileID=7433441132597879392&amp;guid=8e3b1d57a9c24f60b2d5e7a1c4f90836&amp;type=3#FramePill" />
     <ui:VisualElement name="HUDRoot">
         <ui:VisualElement name="ConversationPanel">
+            <ui:VisualElement picking-mode="Ignore" class="panel__frame" />
             <ui:VisualElement name="ConversationPortrait"/>
             <ui:VisualElement name="ConversationNameTab">
                 <ui:Label name="ConversationName" text="Ofelia"/>
@@ -32,6 +33,7 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="CenterMarker"/>
+                <ui:VisualElement name="CompassFrame" picking-mode="Ignore" class="panel__frame" />
                 <ui:Label name="HouseDirection" text="Casa" picking-mode="Ignore"/>
             </ui:VisualElement>
             <ui:VisualElement name="QuestJournalRoot">
@@ -51,6 +53,7 @@
                     <ui:VisualElement name="IngredientListItems">
                     </ui:VisualElement>
                 </ui:ScrollView>
+                <ui:VisualElement picking-mode="Ignore" class="panel__frame" />
             </ui:VisualElement>
             <ui:VisualElement name="NotificationFeed" picking-mode="Ignore" />
             <ui:VisualElement name="StatusIndicatorsRoot">
@@ -69,6 +72,7 @@
                     <ui:Image name="StatusIcon3" class="status-icon"/>
                     <ui:Label name="StatusAmount3" text="30" class="status-amount"/>
                 </ui:VisualElement>
+                <ui:VisualElement picking-mode="Ignore" class="panel__frame" />
             </ui:VisualElement>
             <ui:VisualElement name="ClockRoot" style="background-image: none; bottom: 47px;">
                 <ui:VisualElement name="ClockFace" style="height: 234px; top: -16px; width: 243px; left: -16px;"/>
