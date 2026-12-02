@@ -280,6 +280,6 @@ MonoBehaviour:
   glow: {fileID: 7946810411076647677}
   fullDistance: 12
   fadeDistance: 30
-  range: 5
-  intensity: 1.42
+  range: 4
+  intensity: 0.55
   fadeSpeed: 2.5

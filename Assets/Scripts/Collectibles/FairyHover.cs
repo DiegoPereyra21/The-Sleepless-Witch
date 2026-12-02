@@ -22,6 +22,12 @@ public class FairyHover : MonoBehaviour
     [SerializeField] private float bobSpeed = 2f;
     [SerializeField] private float flutterAmount = 0.12f;
 
+    [Header("Animación")]
+    [Tooltip("Velocidad de la animación quieta (x) y a toda carrera (y)")]
+    [SerializeField] private Vector2 animationSpeed = new Vector2(1f, 1.8f);
+    [Tooltip("Velocidad de la animación cuando está agotada, respecto de la normal")]
+    [SerializeField, Range(0.2f, 1f)] private float tiredAnimationSpeed = 0.6f;
+
     [Header("Huida")]
     [SerializeField] private float detectionRadius = 9f;
     [Tooltip("Distancia a la que se calma y deja de escapar")]
@@ -107,6 +113,7 @@ public class FairyHover : MonoBehaviour
     private PlayerMovement player;
     private Collectible collectible;
     private MagicSparks sparks;
+    private Animator animator;
 
     // Está recuperando el aliento: no escapa
     public bool IsResting => restTimer > 0f;
@@ -125,6 +132,11 @@ public class FairyHover : MonoBehaviour
 
         player = FindAnyObjectByType<PlayerMovement>();
         collectible = GetComponent<Collectible>();
+
+        // cada hada empieza su aleteo en un punto distinto para que no vayan todas a la par
+        animator = GetComponentInChildren<Animator>();
+        if (animator != null) animator.Play(0, 0, Random.value);
+
         hoverHeight = TryGetGroundHeight(anchor, out float ground) ? anchor.y - ground : 0f;
 
         RefillStamina();
@@ -154,6 +166,17 @@ public class FairyHover : MonoBehaviour
         transform.position = anchor + Flutter();
         UpdateRotation(previousVelocity, deltaTime);
         UpdateTiredSparks(deltaTime);
+        UpdateAnimation(deltaTime);
+    }
+
+    // Aletea más rápido cuanto más rápido se mueve y más lento cuando está agotada
+    private void UpdateAnimation(float deltaTime)
+    {
+        if (animator == null) return;
+
+        float pace = Mathf.Lerp(animationSpeed.x, animationSpeed.y, Mathf.Clamp01(velocity.magnitude / 8f));
+        pace *= Mathf.Lerp(1f, tiredAnimationSpeed, restBlend);
+        animator.speed = Mathf.MoveTowards(animator.speed, pace, 4f * deltaTime);
     }
 
     public void Catch()

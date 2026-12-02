@@ -13,6 +13,16 @@ namespace Game.Collectibles
 
         [SerializeField] private ItemData item;
         public ItemData Item => item;
+
+        [Tooltip("Color del resplandor. Con transparencia total sale del ícono del ítem")]
+        [SerializeField] private Color beaconTint = new Color(0f, 0f, 0f, 0f);
+
+        public bool TryGetBeaconTint(out Color tint)
+        {
+            tint = beaconTint;
+            tint.a = 1f;
+            return beaconTint.a > 0f;
+        }
         //para q cambie de modelo luego de recolectado, es el caso de los arboles y arbustos
         public event Action OnCollected;
 

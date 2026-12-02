@@ -14,8 +14,12 @@ namespace Game.Collectibles
         [Tooltip("Desde esta distancia está apagada; entre las dos se va encendiendo de a poco")]
         [SerializeField, Min(0f)] private float fadeDistance = 30f;
         [Tooltip("Hasta dónde llega la luz una vez encendida")]
-        [SerializeField, Min(0f)] private float range = 5f;
-        [SerializeField, Min(0f)] private float intensity = 1.4f;
+        [SerializeField, Min(0f)] private float range = 4f;
+        [SerializeField, Min(0f)] private float intensity = 0.55f;
+        [Tooltip("Desde esta distancia la luz se atenúa para no encandilar al estar encima del recolectable")]
+        [SerializeField, Min(0f)] private float closeDistance = 7f;
+        [Tooltip("Cuánta luz queda pegado al recolectable, respecto de la de lejos")]
+        [SerializeField, Range(0f, 1f)] private float closeStrength = 0.35f;
         [Tooltip("Qué tan rápido se enciende y se apaga")]
         [SerializeField, Min(0f)] private float fadeSpeed = 2.5f;
 
@@ -56,7 +60,9 @@ namespace Game.Collectibles
 
             float distance = (transform.position - viewerPosition).magnitude;
             float near = 1f - Mathf.InverseLerp(fullDistance, fadeDistance, distance);
-            return Mathf.SmoothStep(0f, 1f, near) * night;
+            // De cerca ya se ve bien el recolectable: la luz baja para no taparlo
+            float close = Mathf.Lerp(closeStrength, 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(closeDistance * 0.3f, closeDistance, distance)));
+            return Mathf.SmoothStep(0f, 1f, near) * night * close;
         }
 
         private static bool UpdateViewer()

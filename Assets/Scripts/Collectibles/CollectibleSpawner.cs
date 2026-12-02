@@ -10,6 +10,8 @@ namespace Game.Collectibles
         public GameObject prefab;
         [Min(0)] public int amount = 5;
         public float groundOffset = 0f;
+        [Tooltip("Es un árbol: no nace donde un bloqueo es solo para árboles (el claro de las hadas)")]
+        public bool isTree = false;
     }
 
     public class CollectibleSpawner : MonoBehaviour
@@ -31,7 +33,7 @@ namespace Game.Collectibles
 
                 for (int i = 0; i < entry.amount; i++)
                 {
-                    if (TryGetValidPosition(out Vector3 pos, out Vector3 normal))
+                    if (TryGetValidPosition(entry.isTree, out Vector3 pos, out Vector3 normal))
                     {
                         spawnedPositions.Add(pos);
 
@@ -47,12 +49,12 @@ namespace Game.Collectibles
             }
         }
 
-        private bool TryGetValidPosition(out Vector3 result, out Vector3 normal)
+        private bool TryGetValidPosition(bool isTree, out Vector3 result, out Vector3 normal)
         {
             for (int attempt = 0; attempt < maxAttemptsPerItem; attempt++)
             {
                 if (!TryGetGroundPoint(out Vector3 candidate, out Vector3 candidateNormal)) continue;
-                if (SpawnBlocker.Blocks(candidate)) continue;
+                if (SpawnBlocker.Blocks(candidate, isTree)) continue;
 
                 bool valid = true;
                 foreach (var pos in spawnedPositions)

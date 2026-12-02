@@ -68,6 +68,26 @@ public class ForestAmbience : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float leafNightLight = 0.55f;
     [SerializeField, Range(0f, 1f)] private float leafDayLight = 0.8f;
 
+    [Header("Zonas con pocas hojas")]
+    [Tooltip("Lugares donde los árboles y la brisa sueltan menos hojas, para que no se llene la pantalla")]
+    [SerializeField] private LeafZone[] sparseLeafZones =
+    {
+        new LeafZone { label = "Hadas", center = new Vector2(-350f, 72f), radius = 110f, treeLeaves = 0.15f, looseLeaves = 0.2f }
+    };
+
+    [System.Serializable]
+    private class LeafZone
+    {
+        public string label;
+        [Tooltip("Centro en el mapa (x, z)")]
+        public Vector2 center;
+        public float radius = 100f;
+        [Tooltip("Qué parte de las hojas de cada árbol de la zona se conserva")]
+        [Range(0f, 1f)] public float treeLeaves = 0.2f;
+        [Tooltip("Qué parte de las hojas sueltas se ve dentro de la zona")]
+        [Range(0f, 1f)] public float looseLeaves = 0.25f;
+    }
+
     [System.Serializable]
     private class ZoneMotes
     {
@@ -314,8 +334,28 @@ public class ForestAmbience : MonoBehaviour
         leafParticles = new ParticleSystem.Particle[capacity];
     }
 
-    private void AddSource(Tree tree, int count) =>
+    private void AddSource(Tree tree, int count)
+    {
+        count = Mathf.RoundToInt(count * SparseFactor(tree.Base, false));
+        if (count <= 0) return;
+
         sources.Add(new Source { Tree = tree, Leaves = new Leaf[count] });
+    }
+
+    // 1 fuera de las zonas con pocas hojas; dentro, la parte que se conserva
+    private float SparseFactor(Vector3 position, bool loose)
+    {
+        if (sparseLeafZones == null) return 1f;
+
+        float factor = 1f;
+        foreach (LeafZone zone in sparseLeafZones)
+        {
+            if (Flat(position, new Vector3(zone.center.x, 0f, zone.center.y)) > zone.radius) continue;
+            factor = Mathf.Min(factor, loose ? zone.looseLeaves : zone.treeLeaves);
+        }
+
+        return factor;
+    }
 
     private void MoveLeaves(Vector3 eye, float light)
     {
@@ -353,6 +393,9 @@ public class ForestAmbience : MonoBehaviour
 
             Fall(ref leaf, delta, wind);
             KeepAround(ref leaf, eye);
+
+            // Cada hoja suelta tiene un número fijo: dentro de una zona con pocas hojas solo se ve una parte
+            if (leaf.Phase * 0.618f % 1f > SparseFactor(leaf.Position, true)) continue;
             Draw(leaf, eye, light, ref count);
         }
 

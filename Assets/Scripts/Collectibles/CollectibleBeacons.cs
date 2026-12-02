@@ -22,26 +22,26 @@ namespace Game.Collectibles
         [Header("Resplandor")]
         [Tooltip("Color de los ítems que no tienen ícono")]
         [SerializeField] private Color haloColor = new Color(1f, 0.88f, 0.5f, 1f);
-        [SerializeField, Range(0f, 1f)] private float haloAlpha = 0.3f;
+        [SerializeField, Range(0f, 1f)] private float haloAlpha = 0.13f;
         [Tooltip("Cuánto se aclara el color del ítem hacia el blanco, para que se lea como luz")]
         [SerializeField, Range(0f, 1f)] private float whiten = 0.12f;
         [Tooltip("Saturación mínima del color: evita que los ítems opacos queden grises")]
         [SerializeField, Range(0f, 1f)] private float minSaturation = 0.5f;
         [Tooltip("Diámetro del resplandor respecto del tamaño del ingrediente")]
-        [SerializeField, Min(0f)] private float haloScale = 2.6f;
+        [SerializeField, Min(0f)] private float haloScale = 2f;
         [SerializeField, Min(0f)] private float pulseSpeed = 2.6f;
         [Tooltip("Cuánto se aviva al tenerlo al alcance")]
-        [SerializeField, Min(0f)] private float reachBoost = 0.4f;
+        [SerializeField, Min(0f)] private float reachBoost = 0.25f;
         [Tooltip("Cuánto crece por cada metro de distancia, para que de lejos no sea un punto")]
-        [SerializeField, Min(0f)] private float distanceGrowth = 0.04f;
+        [SerializeField, Min(0f)] private float distanceGrowth = 0.02f;
         [Tooltip("Tamaño mínimo y máximo que se toma del ingrediente")]
-        [SerializeField] private Vector2 radiusRange = new Vector2(0.3f, 1f);
+        [SerializeField] private Vector2 radiusRange = new Vector2(0.3f, 0.7f);
 
         [Header("Motas")]
         [Tooltip("Cuánto se aclaran las motas respecto del color del ítem")]
         [SerializeField, Range(0f, 1f)] private float moteWhiten = 0.35f;
         [Tooltip("Cuántas nacen por segundo con todo el brillo")]
-        [SerializeField, Min(0f)] private float moteRate = 3f;
+        [SerializeField, Min(0f)] private float moteRate = 2f;
         [SerializeField, Min(0f)] private float moteSize = 0.09f;
         [SerializeField] private Vector2 moteLife = new Vector2(1.2f, 2f);
         [SerializeField, Min(0f)] private float moteRise = 0.45f;
@@ -285,7 +285,7 @@ namespace Game.Collectibles
             halo.gameObject.SetActive(true);
             halo.enabled = false;
 
-            Beacon beacon = new Beacon { Halo = halo, Tint = TintOf(collectible.Item), Phase = Random.value * Mathf.PI * 2f };
+            Beacon beacon = new Beacon { Halo = halo, Tint = collectible.TryGetBeaconTint(out Color own) ? own : TintOf(collectible.Item), Phase = Random.value * Mathf.PI * 2f };
             beacons[collectible] = beacon;
             return beacon;
         }
