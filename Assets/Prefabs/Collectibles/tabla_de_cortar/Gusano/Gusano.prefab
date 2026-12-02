@@ -34,7 +34,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.0035415178, w: 0.99999374}
   m_LocalPosition: {x: -10.214516, y: 0.10818654, z: -6.4642787}
-  m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
+  m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -46,7 +46,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5661915360568265830}
-  m_Mesh: {fileID: -648345845933921114, guid: 380a3943d8c064c478cb47af9684ab36, type: 3}
+  m_Mesh: {fileID: -793274596828563325, guid: 1a5ab7b616dfca549a89ea8a6ea85df8, type: 3}
 --- !u!23 &5792519087936177284
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -72,7 +72,9 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0269000b3f084e4469849db4eb48b3da, type: 2}
+  - {fileID: 2100000, guid: d9fc21b7d6185d843a8b42347c259399, type: 2}
+  - {fileID: 2100000, guid: 57668f9c43b11be4880c93a612499a6e, type: 2}
+  - {fileID: 2100000, guid: 554216af1e23e6448b7b8406af6913c0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -108,6 +110,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6e7b4ad7900a3e4fb4b54985313f464, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Collectibles.Collectible
+  outline: {fileID: 7997570237477784196}
+  lookRadius: 0
+  lookOffset: {x: 0, y: 0, z: 0}
+  lookMargin: 0
   value: 1
   collectDuration: 0.3
   collectRiseHeight: 1
@@ -115,7 +121,6 @@ MonoBehaviour:
   destroyOnCollect: 0
   shakeDuration: 0.3
   shakeStrength: 0.1
-  outline: {fileID: 7997570237477784196}
   dayShrinkDuration: 1.5
   dayShrinkScaleFactor: 0.35
 --- !u!65 &-7739105053591781077
@@ -137,8 +142,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.8609228, y: 0.4931775, z: 0.39901495}
-  m_Center: {x: 0.07799864, y: 0.13840245, z: 0.015560389}
+  m_Size: {x: 3.7050002, y: 0.8, z: 1}
+  m_Center: {x: 0, y: 0.4, z: 0}
 --- !u!65 &2124035737246278094
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -158,8 +163,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.3, y: 0.8911251, z: 1.08}
-  m_Center: {x: 0.06993759, y: 0.33737624, z: 0.070444345}
+  m_Size: {x: 5.1000004, y: 1.9, z: 2}
+  m_Center: {x: 0, y: 0.8, z: 0}
 --- !u!114 &6044742232176685535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -174,11 +179,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RandomVisualVariant
   possibleModels:
   - fullModel: {fileID: 6745057141309437941, guid: e002d80933b803a4aa4b26abb4c1a20f, type: 3}
-    depletedModel: {fileID: 0}
+    depletedModel: {fileID: 6745057141309437941, guid: 0c53203b36e8ebc4fb4a07537be59d36, type: 3}
   - fullModel: {fileID: 5661915360568265830, guid: 3ced08870a9e20648831f6aeb04d943e, type: 3}
-    depletedModel: {fileID: 0}
+    depletedModel: {fileID: 5661915360568265830, guid: 567d3d82757774e46ad97d90847d05b4, type: 3}
   - fullModel: {fileID: 7562084387941143965, guid: 015b906780a6c0b4cb3dd6e40782e21e, type: 3}
-    depletedModel: {fileID: 0}
+    depletedModel: {fileID: 7562084387941143965, guid: 9acdfee207da24a4db5ce441ba836112, type: 3}
   outlineRenderer: {fileID: -1422941985712768162}
   randomizeRotation: 1
 --- !u!114 &-1422941985712768162

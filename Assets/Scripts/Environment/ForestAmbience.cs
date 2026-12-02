@@ -36,6 +36,10 @@ public class ForestAmbience : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float dayStrength = 0.7f;
     [SerializeField] private float fireflyDistance = 220f;
 
+    [Header("Zonas")]
+    [Tooltip("Cada lugar con su propio color de luciérnagas, y motas que solo tiene él")]
+    [SerializeField] private ZoneMotes[] zoneMotes;
+
     [Header("Hojas")]
     [SerializeField] private Material leafMaterial;
     [Tooltip("Hojas en el aire por cada árbol del bosque")]
@@ -63,6 +67,26 @@ public class ForestAmbience : MonoBehaviour
     [Tooltip("Cuánta luz tienen de noche y de día")]
     [SerializeField, Range(0f, 1f)] private float leafNightLight = 0.55f;
     [SerializeField, Range(0f, 1f)] private float leafDayLight = 0.8f;
+
+    [System.Serializable]
+    private class ZoneMotes
+    {
+        public string label;
+        [Tooltip("Centro en el mapa (x, z)")]
+        public Vector2 center;
+        public float radius = 40f;
+        [Tooltip("Cuántas motas propias tiene la zona, además de las del bosque")]
+        [Min(0)] public int count = 30;
+        [Tooltip("Alto sobre el suelo o sobre el agua")]
+        public Vector2 height = new Vector2(0.6f, 4f);
+        [Tooltip("Altura del agua: las motas no bajan de ahí. Muy baja si no hay agua")]
+        public float waterLevel = -1000f;
+        [Tooltip("Qué parte de las luciérnagas del bosque que caen dentro toman estos colores")]
+        [Range(0f, 1f)] public float recolor = 1f;
+        [Tooltip("Tamaño respecto de las del bosque")]
+        [Min(0.1f)] public float size = 1.15f;
+        public Color[] colors;
+    }
 
     private struct Tree
     {
@@ -185,7 +209,45 @@ public class ForestAmbience : MonoBehaviour
             }
         }
 
+        AddZones(places);
         fireflies = places.ToArray();
+    }
+
+    // Cada lugar tiene su color: las luciérnagas que caen dentro lo toman y suma motas propias
+    private void AddZones(List<Firefly> places)
+    {
+        if (zoneMotes == null) return;
+
+        foreach (ZoneMotes zone in zoneMotes)
+        {
+            if (zone.colors == null || zone.colors.Length == 0) continue;
+            float limit = zone.radius * zone.radius;
+
+            for (int i = 0; i < places.Count; i++)
+            {
+                Firefly firefly = places[i];
+                Vector2 flat = new Vector2(firefly.Home.x - zone.center.x, firefly.Home.z - zone.center.y);
+                if (flat.sqrMagnitude > limit || Random.value > zone.recolor) continue;
+
+                firefly.Color = zone.colors[Random.Range(0, zone.colors.Length)];
+                places[i] = firefly;
+            }
+
+            for (int i = 0; i < zone.count; i++)
+            {
+                Vector2 spot = zone.center + Random.insideUnitCircle * zone.radius;
+                Vector3 point = new Vector3(spot.x, 0f, spot.y);
+                point.y = Mathf.Max(GroundAt(point), zone.waterLevel) + Random.Range(zone.height.x, zone.height.y);
+
+                places.Add(new Firefly
+                {
+                    Home = point,
+                    Size = Random.Range(fireflySize.x, fireflySize.y) * zone.size,
+                    Seed = Random.value * 100f,
+                    Color = zone.colors[Random.Range(0, zone.colors.Length)]
+                });
+            }
+        }
     }
 
     private Firefly CreateFirefly(Vector3 point, float height, float scale)
