@@ -70,7 +70,7 @@ public class CompassUI : MonoBehaviour
 
         compassViewport = root.Q<VisualElement>("CompassViewport");
         houseMarker = root.Q<Label>("HouseDirection");
-        if (houseMarker != null) houseMarker.text = GameText.Pick("Casa", "Home");
+        //if (houseMarker != null) houseMarker.text = GameText.Pick("Casa", "Home");
         // Si el diseño tiene un contenedor, se esconde entero (marcador incluido)
         compassRoot = root.Q<VisualElement>("CompassRoot") ?? compassViewport;
 

@@ -1,32 +1,32 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI/Common/FramePill.uss?fileID=7433441132597879392&amp;guid=8e3b1d57a9c24f60b2d5e7a1c4f90836&amp;type=3#FramePill" />
-    <Style src="CraftingHud.uss" />
+    <Style src="project://database/Assets/UI/Common/FramePill.uss?fileID=7433441132597879392&amp;guid=8e3b1d57a9c24f60b2d5e7a1c4f90836&amp;type=3#FramePill"/>
+    <Style src="project://database/Assets/UI/Crafting/CraftingHud.uss?fileID=7433441132597879392&amp;guid=8a27d75b4f22f2d4ab4892b14a14533a&amp;type=3#CraftingHud"/>
     <ui:VisualElement name="CraftingRoot" picking-mode="Ignore" class="screen">
         <ui:VisualElement name="RecipePanel" class="recipe" style="display: none;">
             <ui:VisualElement class="recipe__bar">
-                <ui:Button name="RecipePrevious" text="&lt;" focusable="false" class="recipe__arrow" />
-                <ui:Label name="RecipeHeader" class="recipe__header" />
-                <ui:Button name="RecipeNext" text="&gt;" focusable="false" class="recipe__arrow" />
+                <ui:Button name="RecipePrevious" text="&lt;" focusable="false" class="recipe__arrow"/>
+                <ui:Label name="RecipeHeader" class="recipe__header" style="font-size: 26px;"/>
+                <ui:Button name="RecipeNext" text="&gt;" focusable="false" class="recipe__arrow"/>
             </ui:VisualElement>
-            <ui:Label name="RecipeTitle" class="recipe__title" />
-            <ui:VisualElement name="RecipeRows" />
-            <ui:VisualElement picking-mode="Ignore" class="panel__frame" />
+            <ui:Label name="RecipeTitle" class="recipe__title" style="color: rgb(220, 170, 120);"/>
+            <ui:VisualElement name="RecipeRows"/>
+            <ui:VisualElement picking-mode="Ignore" class="panel__frame"/>
         </ui:VisualElement>
-        <ui:VisualElement name="CauldronLabels" picking-mode="Ignore" class="screen" style="display: none;" />
-        <ui:VisualElement name="PotionTray" picking-mode="Ignore" class="tray" />
+        <ui:VisualElement name="CauldronLabels" picking-mode="Ignore" class="screen" style="display: none;"/>
+        <ui:VisualElement name="PotionTray" picking-mode="Ignore" class="tray"/>
         <ui:VisualElement name="PotionReveal" picking-mode="Ignore" class="screen reveal" style="display: none;">
-            <ui:VisualElement name="RevealVeil" picking-mode="Ignore" class="screen" />
-            <ui:VisualElement name="RevealSparkles" picking-mode="Ignore" class="screen" />
+            <ui:VisualElement name="RevealVeil" picking-mode="Ignore" class="screen"/>
+            <ui:VisualElement name="RevealSparkles" picking-mode="Ignore" class="screen"/>
             <ui:VisualElement name="RevealBanner" picking-mode="Ignore" class="reveal__banner">
-                <ui:VisualElement name="RevealHalo" picking-mode="Ignore" class="reveal__halo" />
+                <ui:VisualElement name="RevealHalo" picking-mode="Ignore" class="reveal__halo"/>
                 <ui:VisualElement picking-mode="Ignore" class="reveal__bar">
-                    <ui:VisualElement name="RevealStarLeft" picking-mode="Ignore" class="reveal__star" />
-                    <ui:Label name="RevealCaption" picking-mode="Ignore" class="reveal__caption" />
-                    <ui:VisualElement name="RevealStarRight" picking-mode="Ignore" class="reveal__star" />
+                    <ui:VisualElement name="RevealStarLeft" picking-mode="Ignore" class="reveal__star"/>
+                    <ui:Label name="RevealCaption" picking-mode="Ignore" class="reveal__caption"/>
+                    <ui:VisualElement name="RevealStarRight" picking-mode="Ignore" class="reveal__star"/>
                 </ui:VisualElement>
-                <ui:Label name="RevealName" picking-mode="Ignore" class="reveal__name" />
+                <ui:Label name="RevealName" picking-mode="Ignore" class="reveal__name"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Label name="PointerTooltip" picking-mode="Ignore" class="tooltip" style="display: none;" />
+        <ui:Label name="PointerTooltip" picking-mode="Ignore" class="tooltip" style="display: none;"/>
     </ui:VisualElement>
 </ui:UXML>
