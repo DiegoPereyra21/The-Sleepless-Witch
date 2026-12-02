@@ -1,12 +1,12 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/Interaction/InteractionPrompt.uss?fileID=7433441132597879392&amp;guid=e3a8d27f516c4b09b4f2c7a10d95e681&amp;type=3#InteractionPrompt"/>
-    <ui:VisualElement name="InteractionRoot" picking-mode="Ignore" class="interaction" style="top: 0; bottom: 4px; right: 0; left: 0;">
-        <ui:VisualElement name="InteractionDot" picking-mode="Ignore" class="interaction__dot is-hidden" style="display: flex;"/>
-        <ui:VisualElement name="InteractionRow" picking-mode="Ignore" class="interaction__row" style="flex-direction: row-reverse; align-self: center; justify-content: flex-start; right: 783px; left: 750px; top: 678px;">
-            <ui:VisualElement name="InteractionPrompt" picking-mode="Ignore" class="interaction__prompt is-hidden" style="display: flex; background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); height: 60px; width: 312px; background-color: rgba(20, 13, 31, 0.867);">
-                <ui:Label name="InteractionText" picking-mode="Ignore" text="Recolectar a tu vieja" class="interaction__text" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Alegreya,Jim_Nightshade,Noto_Serif/Alegreya/static/Alegreya-Regular.ttf?fileID=12800000&amp;guid=949d24c53b475394db78c3a8f5b3a66b&amp;type=3#Alegreya-Regular&quot;); left: 25px;"/>
+    <ui:VisualElement name="InteractionRoot" picking-mode="Ignore" class="interaction">
+        <ui:VisualElement name="InteractionDot" picking-mode="Ignore" class="interaction__dot is-hidden" />
+        <ui:VisualElement name="InteractionRow" picking-mode="Ignore" class="interaction__row">
+            <ui:VisualElement name="InteractionPrompt" picking-mode="Ignore" class="interaction__prompt is-hidden">
+                <ui:Label text="E" name="InteractionKey" picking-mode="Ignore" class="interaction__key" />
+                <ui:Label name="InteractionText" picking-mode="Ignore" text="Recoger Fruta Roja" class="interaction__text" />
             </ui:VisualElement>
-            <ui:Label text="E" name="InteractionKey" picking-mode="Ignore" class="interaction__key" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Alegreya,Jim_Nightshade,Noto_Serif/Alegreya/static/Alegreya-Regular.ttf?fileID=12800000&amp;guid=949d24c53b475394db78c3a8f5b3a66b&amp;type=3#Alegreya-Regular&quot;); background-color: rgb(20, 13, 31); background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=21300000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); color: rgb(255, 222, 177); right: -40px; border-top-left-radius: 35px; border-top-right-radius: 35px; border-bottom-right-radius: 35px; border-bottom-left-radius: 35px; width: 70px; height: 70px; top: -1px;"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

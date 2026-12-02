@@ -2,6 +2,8 @@
     width: 100%;
     height: 100%;
     position: relative;
+    /* Una sola fuente para todo el HUD: los hijos la heredan */
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Alegreya,Jim_Nightshade,Noto_Serif/Alegreya/static/Alegreya-Regular.ttf?fileID=12800000&guid=949d24c53b475394db78c3a8f5b3a66b&type=3#Alegreya-Regular");
 }
 
 #ExplorationHUD {
@@ -84,21 +86,24 @@
     background-color: rgb(235, 211, 170);
 }
 
+/* Cartelito sobre la barra: CompassUI lo corre segun hacia donde queda la casa */
 #HouseDirection {
     position: absolute;
-    top: -12px;
+    top: -24px;
     left: 50%;
-    margin-left: -8px;
-    width: 16px;
-    height: 16px;
+    padding: 1px 12px 3px 12px;
     background-color: rgb(220, 170, 120);
-    border-radius: 50%;
+    border-radius: 12px;
+    color: rgb(52, 30, 20);
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
 }
 
 #QuestJournalRoot {
     position: absolute;
     top: 24px;
-    right: 25px;
+    left: 25px;
     width: 270px;
     height: auto;
     background-color: rgba(0, 0, 0, 0);
@@ -148,9 +153,9 @@
 #IngredientPickupList {
     position: absolute;
     left: 25px;
-    bottom: 145px;
+    top: 100px;
     width: 300px;
-    height: 190px;
+    max-height: 360px;
     padding: 12px;
     background-color: rgba(31, 20, 47, 0.9);
     border-width: 2px;
@@ -175,6 +180,10 @@
 #IngredientListItems {
     flex-direction: column;
     width: 100%;
+}
+
+.ingredient-entry--done {
+    opacity: 0.5;
 }
 
 .ingredient-entry {
@@ -324,17 +333,15 @@
     left: -45px;
 }
 
+/* Cartel de dialogo: se ajusta al texto y queda centrado abajo. Con retrato (clase has-portrait) deja lugar a la izquierda */
 #ConversationPanel {
     position: absolute;
-    bottom: 28px;
+    top: 120px; /* debajo de la brujula, lejos de lo que va abajo (bandeja, avisos, reloj) */
     left: 50%;
-    margin-left: -39%;
-    width: 78%;
-    min-height: 175px;
-    padding-left: 270px;
-    padding-right: 38px;
-    padding-top: 35px;
-    padding-bottom: 25px;
+    translate: -50% 0;
+    min-width: 420px;
+    max-width: 1100px;
+    padding: 30px 44px 22px 44px;
     flex-direction: row;
     align-items: center;
     background-color: rgb(218, 184, 226);
@@ -345,24 +352,32 @@
     overflow: visible;
 }
 
+#ConversationPanel.has-portrait {
+    padding-left: 220px;
+}
+
 #ConversationPortrait {
+    display: none;
     position: absolute;
-    left: -45px;
+    left: -35px;
     bottom: -15px;
-    width: 290px;
-    height: 310px;
-    background-color: rgba(70, 45, 90, 0);
+    width: 240px;
+    height: 260px;
     -unity-background-scale-mode: scale-to-fit;
+}
+
+#ConversationPanel.has-portrait #ConversationPortrait {
+    display: flex;
 }
 
 #ConversationNameTab {
     position: absolute;
-    top: -25px;
-    left: 225px;
-    min-width: 150px;
-    height: 48px;
-    padding-left: 24px;
-    padding-right: 24px;
+    top: -22px;
+    left: 32px;
+    min-width: 130px;
+    height: 44px;
+    padding-left: 22px;
+    padding-right: 22px;
     justify-content: center;
     align-items: center;
     background-color: rgb(105, 76, 145);
@@ -371,24 +386,32 @@
     border-radius: 22px;
 }
 
+#ConversationPanel.has-portrait #ConversationNameTab {
+    left: 200px;
+}
+
 #ConversationName {
+    margin: 0;
+    padding: 0;
     color: rgb(255, 245, 255);
-    font-size: 22px;
+    font-size: 24px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
 
 #ConversationTextContainer {
-    flex-grow: 1;
+    flex-shrink: 1;
     justify-content: center;
 }
 
 #Conversation {
+    margin: 0;
+    padding: 0;
     color: rgb(55, 35, 65);
-    font-size: 23px;
+    font-size: 30px;
     white-space: normal;
     -unity-font-style: bold;
-    -unity-text-align: middle-left;
+    -unity-text-align: middle-center;
 }
 
 .objective-block {
@@ -442,4 +465,46 @@
     -unity-background-scale-mode: stretch-to-fill;
 
     overflow: visible;
+}
+
+/* Avisos de lo que se recolecta: pegados a la izquierda, justo encima del panel de estado (abajo a la izquierda, 105px de alto) */
+#NotificationFeed {
+    position: absolute;
+    left: 25px;
+    bottom: 140px;
+    align-items: flex-start;
+}
+
+.notice {
+    margin-top: 22px;
+    transition-property: opacity, translate;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-out;
+}
+
+.notice--hidden {
+    opacity: 0;
+    translate: 0 12px;
+}
+
+.notice__icon {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.notice__name {
+    margin: 0;
+    padding: 0;
+    font-size: 30px;
+    color: rgb(255, 238, 200);
+}
+
+.notice__amount {
+    margin: 0 0 0 12px;
+    padding: 0;
+    font-size: 32px;
+    color: rgb(255, 214, 74);
+    -unity-font-style: bold;
 }

@@ -3,7 +3,6 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 // Receta del pedido pendiente: va tildando lo que ya está en el caldero.
-// Mientras se craftea reemplaza al diario de objetivos, que taparía un lado de la mesa.
 [RequireComponent(typeof(UIDocument))]
 public class RecipePanelUI : MonoBehaviour, ICraftingPart
 {
@@ -11,9 +10,10 @@ public class RecipePanelUI : MonoBehaviour, ICraftingPart
     [SerializeField] private CraftingPointer pointer;
     [Tooltip("Si se deja vacío se busca en la escena")]
     [SerializeField] private QuestManager questManager;
+    [Tooltip("UI/Crafting/RecipeRow.uxml: una fila de ingrediente")]
+    [SerializeField] private VisualTreeAsset rowTemplate;
 
     private CraftingService service;
-    private QuestJournalUI journal;
     private VisualElement panel;
     private Label header;
     private Label title;
@@ -76,12 +76,6 @@ public class RecipePanelUI : MonoBehaviour, ICraftingPart
         if (questManager == null)
             questManager = FindFirstObjectByType<QuestManager>();
 
-        if (journal == null)
-            journal = FindFirstObjectByType<QuestJournalUI>();
-
-        if (journal != null)
-            journal.SetVisible(false);
-
         index = 0;
         panel.style.display = DisplayStyle.Flex;
         Refresh();
@@ -91,9 +85,6 @@ public class RecipePanelUI : MonoBehaviour, ICraftingPart
     {
         panel.style.display = DisplayStyle.None;
         pointer.IsOverUI = false;
-
-        if (journal != null)
-            journal.SetVisible(true);
     }
 
     private void HandlePointerEnter(PointerEnterEvent evt) => pointer.IsOverUI = true;
@@ -180,18 +171,11 @@ public class RecipePanelUI : MonoBehaviour, ICraftingPart
 
     private void AddRow(string mark, string text, string modifier)
     {
-        VisualElement row = new VisualElement();
-        row.AddToClassList("row");
+        VisualElement row = rowTemplate.Instantiate().Q<VisualElement>("RecipeRow");
         if (modifier != null) row.AddToClassList(modifier);
 
-        Label markLabel = new Label(mark);
-        markLabel.AddToClassList("row__mark");
-
-        Label textLabel = new Label(text);
-        textLabel.AddToClassList("row__text");
-
-        row.Add(markLabel);
-        row.Add(textLabel);
+        row.Q<Label>("RowMark").text = mark;
+        row.Q<Label>("RowText").text = text;
         rows.Add(row);
     }
 }

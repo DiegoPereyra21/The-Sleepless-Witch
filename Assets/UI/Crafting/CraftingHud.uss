@@ -149,9 +149,9 @@
 /* Pociones hechas: de a tres desde la esquina y después hacia la izquierda, sin tapar la mesa */
 .tray {
     position: absolute;
-    right: 20px;
+    right: 290px; /* a la izquierda del reloj del HUD */
     bottom: 20px;
-    height: 206px;
+    height: 222px;
     width: 1100px;
     flex-direction: column-reverse;
     flex-wrap: wrap-reverse;
@@ -160,15 +160,9 @@
     -unity-font-definition: url("project://database/Assets/Art/Fonts/JimNightshade-Regular.ttf?fileID=12800000&guid=18f4c9b27a364ec4582c28b0363973e9&type=3#JimNightshade-Regular");
 }
 
+/* Capsula con marco (.pill, en FramePill.uss): el marco sobresale, de ahi los margenes */
 .tray__card {
-    flex-direction: row;
-    align-items: center;
-    margin: 6px 0 0 10px;
-    padding: 3px 20px 3px 8px;
-    background-color: rgba(36, 14, 56, 0.82);
-    border-width: 2px;
-    border-color: rgba(206, 168, 255, 0.75);
-    border-radius: 30px;
+    margin: 18px 0 0 26px;
     transition-property: opacity, scale;
     transition-duration: 0.35s;
     transition-timing-function: ease-out;
@@ -181,9 +175,9 @@
 }
 
 .tray__icon {
-    width: 50px;
-    height: 50px;
-    margin-right: 6px;
+    width: 44px;
+    height: 44px;
+    margin-right: 8px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
@@ -196,7 +190,7 @@
 }
 
 .tray--compact .tray__card {
-    padding: 3px 8px;
+    padding: 0 24px 0 20px;
 }
 
 .tray--compact .tray__icon {
@@ -213,7 +207,6 @@
 
 .tray__card--parcel {
     background-color: rgba(70, 40, 22, 0.88);
-    border-color: rgba(240, 205, 140, 0.9);
 }
 
 /* La caja de la mesa de empaquetado, con la poción en la etiqueta */

@@ -9,6 +9,10 @@ public class DialogueUI : MonoBehaviour
 
     [SerializeField] private float defaultDuration = 3f;
     [SerializeField] private float fadeDuration = 0.3f;
+    [Tooltip("Opcional: si se asigna, el cartel muestra este retrato a la izquierda")]
+    [SerializeField] private Sprite portrait;
+
+    private const string PortraitClass = "has-portrait";
 
     private VisualElement root;
     private Label nameLabel;
@@ -24,18 +28,24 @@ public class DialogueUI : MonoBehaviour
         nameLabel = root.Q<Label>("ConversationName");
         textLabel = root.Q<Label>("Conversation");
 
+        if (portrait != null)
+        {
+            root.Q<VisualElement>("ConversationPortrait").style.backgroundImage = new StyleBackground(portrait);
+            root.AddToClassList(PortraitClass);
+        }
+
         root.style.display = DisplayStyle.None;
         root.style.opacity = 0f;
     }
 
-    // Durante el tutorial convive con su cartel: se achica para no ocupar media pantalla
+    // Durante el tutorial convive con su cartel: más angosto y sin retrato
     public void SetCompact()
     {
+        root.RemoveFromClassList(PortraitClass);
+
         root.style.width = 780;
-        root.style.left = 570;
-        root.style.top = 24;
-        root.style.minHeight = 0;
-        root.style.paddingTop = 8;
+        root.style.minWidth = 0;
+        root.style.paddingTop = 14;
         root.style.paddingBottom = 12;
         root.style.paddingLeft = 24;
         root.style.paddingRight = 24;
@@ -43,13 +53,9 @@ public class DialogueUI : MonoBehaviour
         root.style.borderTopRightRadius = 18;
         root.style.borderBottomLeftRadius = 18;
         root.style.borderBottomRightRadius = 18;
-        root.style.wordSpacing = 0;
-        root.style.letterSpacing = 0;
 
-        nameLabel.style.fontSize = 24;
-        textLabel.style.fontSize = 28;
-        textLabel.style.marginTop = 2;
-        textLabel.style.letterSpacing = 0;
+        nameLabel.style.fontSize = 22;
+        textLabel.style.fontSize = 26;
     }
 
     public void ShowMessage(string speakerName, string message, float? duration = null)

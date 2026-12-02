@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="Notice" picking-mode="Ignore" class="pill notice notice--hidden">
+        <ui:VisualElement name="NoticeIcon" picking-mode="Ignore" class="notice__icon" />
+        <ui:Label name="NoticeName" picking-mode="Ignore" class="notice__name" />
+        <ui:Label name="NoticeAmount" picking-mode="Ignore" class="notice__amount" />
+        <ui:VisualElement name="NoticeFrame" picking-mode="Ignore" class="pill__frame" />
+    </ui:VisualElement>
+</ui:UXML>

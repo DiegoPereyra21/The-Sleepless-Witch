@@ -205,10 +205,6 @@ PrefabInstance:
       propertyPath: hudDocument
       value: 
       objectReference: {fileID: 346578218}
-    - target: {fileID: 78192352627318645, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
-      propertyPath: questJournalDocument
-      value: 
-      objectReference: {fileID: 346578217}
     - target: {fileID: 106574366582828673, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
@@ -737,17 +733,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8059835789184919776, guid: f36837b4ef1095243805130530d59012, type: 3}
   m_PrefabInstance: {fileID: 284892887}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &346578217 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3405811050060569820, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
-  m_PrefabInstance: {fileID: 1097611473}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
 --- !u!114 &346578218 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3822260219237961790, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
@@ -1867,10 +1852,6 @@ PrefabInstance:
       propertyPath: startYaw
       value: 225
       objectReference: {fileID: 0}
-    - target: {fileID: 2284559751954648029, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
-      propertyPath: questManager
-      value: 
-      objectReference: {fileID: 1952524287}
     - target: {fileID: 5548705520305781567, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
       propertyPath: m_Name
       value: Player

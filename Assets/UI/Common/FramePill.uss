@@ -1,0 +1,26 @@
+/* Capsula con el marco borde_3.
+   El relleno es el propio elemento (52px de alto); el marco es un hijo que sobresale por los lados
+   y se estira solo en el medio (los extremos con las ramas no se deforman). Las medidas salen de
+   escalar la imagen (2003x538) a 74px de alto: 0.1376 */
+.pill {
+    flex-direction: row;
+    align-items: center;
+    height: 52px;
+    padding: 0 34px 0 26px;
+    background-color: rgba(36, 14, 56, 0.88);
+    border-radius: 26px;
+}
+
+.pill__frame {
+    position: absolute;
+    left: -18px;
+    right: -11px;
+    top: -16px;
+    bottom: -6px;
+    background-image: url("project://database/Assets/Resources/Frames/borde_3.png?fileID=2800000&guid=2995652f26ac2954cbbac7ef25f6d792&type=3#borde_3");
+    -unity-slice-left: 330;
+    -unity-slice-right: 330;
+    -unity-slice-top: 0;
+    -unity-slice-bottom: 0;
+    -unity-slice-scale: 0.1376px;
+}

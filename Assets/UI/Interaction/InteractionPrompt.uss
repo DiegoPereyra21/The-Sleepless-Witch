@@ -1,12 +1,14 @@
-/* Punto central en 1ra persona y cartel "E + acción" */
+/* Punto central en 1ra persona y cartel "E + accion": marco de borde, circulo con la tecla a la izquierda */
 .interaction {
     position: absolute;
     left: 0;
     right: 0;
     top: 0;
     bottom: 0;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Alegreya,Jim_Nightshade,Noto_Serif/Alegreya/static/Alegreya-Regular.ttf?fileID=12800000&guid=949d24c53b475394db78c3a8f5b3a66b&type=3#Alegreya-Regular");
 }
 
+/* Sin estilos en linea en el UXML: un display inline pisaria esta clase */
 .is-hidden {
     display: none;
 }
@@ -33,26 +35,36 @@
 
 /* En la mesa de crafteo el cartel va abajo para no tapar la vista */
 .interaction__row--crafting {
-    top: 93%;
+    top: 90%;
 }
 
+/* El cartel se ajusta al texto; el padding izquierdo deja lugar al circulo de la tecla */
 .interaction__prompt {
     flex-direction: row;
     align-items: center;
-    padding: 8px 16px 8px 10px;
-    background-color: rgba(20, 13, 31, 0.8);
-    border-radius: 12px;
+    height: 60px;
+    min-width: 260px;
+    padding: 0 32px 0 54px;
+    background-color: rgba(20, 13, 31, 0.867);
+    background-image: url("project://database/Assets/Art/UI/borde_2.png?fileID=21300000&guid=ebf8a66e20d44364abe5ccb040cbeb46&type=3#borde_2");
+    -unity-background-scale-mode: stretch-to-fill;
 }
 
+/* Circulo que sobresale por la izquierda y por arriba y abajo del marco */
 .interaction__key {
-    width: 32px;
-    height: 32px;
-    margin: 0 10px 0 0;
+    position: absolute;
+    left: -35px;
+    top: -5px;
+    width: 70px;
+    height: 70px;
+    margin: 0;
     padding: 0;
-    font-size: 22px;
-    color: rgb(20, 13, 31);
-    background-color: rgb(255, 214, 74);
-    border-radius: 6px;
+    font-size: 30px;
+    color: rgb(255, 222, 177);
+    background-color: rgb(20, 13, 31);
+    background-image: url("project://database/Assets/Art/UI/circulo_1.png?fileID=21300000&guid=40fbced272c1fe048beec3513367a73c&type=3#circulo_1");
+    -unity-background-scale-mode: stretch-to-fill;
+    border-radius: 35px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
@@ -60,7 +72,8 @@
 .interaction__text {
     margin: 0;
     padding: 0;
-    font-size: 22px;
+    font-size: 24px;
     color: white;
     -unity-font-style: bold;
+    -unity-text-align: middle-center;
 }

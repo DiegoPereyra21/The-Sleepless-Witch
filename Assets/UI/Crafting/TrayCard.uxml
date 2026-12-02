@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="TrayCard" picking-mode="Ignore" class="pill tray__card tray__card--potion">
+        <ui:VisualElement name="TrayIcon" picking-mode="Ignore" class="tray__icon" />
+        <ui:Label name="TrayName" picking-mode="Ignore" class="tray__name" />
+        <ui:VisualElement name="TrayFrame" picking-mode="Ignore" class="pill__frame" />
+    </ui:VisualElement>
+</ui:UXML>

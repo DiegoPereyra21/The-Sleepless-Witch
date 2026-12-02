@@ -14,7 +14,11 @@ public class CompassUI : MonoBehaviour
     private const float NORTH_ROTATION_Y = -42.68f;
 
     private UIDocument uiDocument;
+    private VisualElement compassRoot;
     private VisualElement compassViewport;
+    private Label houseMarker;
+    private Transform house;
+    private float nextHouseSearch;
     private DirectionElement[] directions;
     private bool initialized;
 
@@ -65,6 +69,10 @@ public class CompassUI : MonoBehaviour
         }
 
         compassViewport = root.Q<VisualElement>("CompassViewport");
+        houseMarker = root.Q<Label>("HouseDirection");
+        if (houseMarker != null) houseMarker.text = GameText.Pick("Casa", "Home");
+        // Si el diseño tiene un contenedor, se esconde entero (marcador incluido)
+        compassRoot = root.Q<VisualElement>("CompassRoot") ?? compassViewport;
 
         if (compassViewport == null)
         {
@@ -103,11 +111,11 @@ public class CompassUI : MonoBehaviour
         if (GameProgressManager.Instance != null &&
             !GameProgressManager.Instance.IsOutside)
         {
-            compassViewport.style.display = DisplayStyle.None;
+            compassRoot.style.display = DisplayStyle.None;
             return;
         }
 
-        compassViewport.style.display = DisplayStyle.Flex;
+        compassRoot.style.display = DisplayStyle.Flex;
 
         float width = compassViewport.resolvedStyle.width;
         float height = compassViewport.resolvedStyle.height;
@@ -135,6 +143,8 @@ public class CompassUI : MonoBehaviour
 
         cameraAngle = Mathf.Repeat(cameraAngle, 360f);
 
+        UpdateHouseMarker(northDirection, cameraAngle, width);
+
         foreach (DirectionElement direction in directions)
         {
             if (direction.element == null)
@@ -159,5 +169,37 @@ public class CompassUI : MonoBehaviour
 
             direction.element.style.top = height * 0.5f;
         }
+    }
+
+    // La casa es la puerta de entrada. Si queda fuera del arco visible, el cartel se pega al borde
+    private void UpdateHouseMarker(Vector3 northDirection, float cameraAngle, float width)
+    {
+        if (houseMarker == null)
+            return;
+
+        if (house == null && Time.time >= nextHouseSearch)
+        {
+            nextHouseSearch = Time.time + 1f;
+            DoorInteraction door = FindFirstObjectByType<DoorInteraction>();
+            house = door != null ? door.transform : null;
+        }
+
+        houseMarker.style.display = house != null ? DisplayStyle.Flex : DisplayStyle.None;
+
+        if (house == null)
+            return;
+
+        Vector3 toHouse = house.position - targetCamera.transform.position;
+        toHouse.y = 0f;
+
+        if (toHouse.sqrMagnitude < 0.001f)
+            return;
+
+        float houseAngle = Mathf.Repeat(Vector3.SignedAngle(northDirection, toHouse, Vector3.up), 360f);
+        float normalized = Mathf.Clamp(Mathf.DeltaAngle(cameraAngle, houseAngle) / degreesVisibleEachSide, -1f, 1f);
+
+        float margin = 40f;
+        houseMarker.style.left = Mathf.Clamp(width * 0.5f + normalized * width * 0.5f, margin, width - margin);
+        houseMarker.style.translate = new Translate(new Length(-50, LengthUnit.Percent), 0f);
     }
 }

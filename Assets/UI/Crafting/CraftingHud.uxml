@@ -1,4 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Common/FramePill.uss?fileID=7433441132597879392&amp;guid=8e3b1d57a9c24f60b2d5e7a1c4f90836&amp;type=3#FramePill" />
     <Style src="CraftingHud.uss" />
     <ui:VisualElement name="CraftingRoot" picking-mode="Ignore" class="screen">
         <ui:VisualElement name="RecipePanel" class="recipe" style="display: none;">

@@ -1675,10 +1675,6 @@ PrefabInstance:
       propertyPath: hudDocument
       value: 
       objectReference: {fileID: 1097611482}
-    - target: {fileID: 78192352627318645, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
-      propertyPath: questJournalDocument
-      value: 
-      objectReference: {fileID: 1097611481}
     - target: {fileID: 106574366582828673, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
@@ -94517,21 +94513,13 @@ PrefabInstance:
       propertyPath: startYaw
       value: 310
       objectReference: {fileID: 0}
-    - target: {fileID: 2284559751954648029, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
-      propertyPath: questManager
-      value: 
-      objectReference: {fileID: 1952524287}
     - target: {fileID: 5548705520305781567, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 5862352744722988224, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
       propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6301665109190469075, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
-      propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6865081123137110508, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -94569,10 +94557,6 @@ PrefabInstance:
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 1860014185}
-    - target: {fileID: 8656513500972170494, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -94626,17 +94610,6 @@ CharacterController:
   m_CorrespondingSourceObject: {fileID: 802142821682206277, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
   m_PrefabInstance: {fileID: 1097611473}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1097611481 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3405811050060569820, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
-  m_PrefabInstance: {fileID: 1097611473}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
 --- !u!114 &1097611482 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3822260219237961790, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}

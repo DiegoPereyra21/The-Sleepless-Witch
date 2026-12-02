@@ -25,11 +25,11 @@ public class DayTransition : MonoBehaviour
 
     // manejo de menus
     [SerializeField] private UIDocument hudDocument;
-    [SerializeField] private UIDocument questJournalDocument;
     [SerializeField] private bool useAutomaticTrigger = true;
     private Image[] icons;
 
     private UIDocument uiDocument;
+    private HUDController mainHud;
     private VisualElement transitionPanel;
     private Label dayTitle;
     private Label daySubtitle;
@@ -112,11 +112,7 @@ public class DayTransition : MonoBehaviour
 
         SetValues();
 
-        if (hudDocument != null)
-            hudDocument.rootVisualElement.style.display = DisplayStyle.None;
-
-        if (questJournalDocument != null)
-            questJournalDocument.rootVisualElement.style.display = DisplayStyle.None;
+        SetHudVisible(false);
 
         string language = LocalizationSettings.SelectedLocale.Identifier.Code;
 
@@ -167,11 +163,7 @@ public class DayTransition : MonoBehaviour
 
         transitionPanel.style.display = DisplayStyle.None;
 
-        if (hudDocument != null)
-            hudDocument.rootVisualElement.style.display = DisplayStyle.Flex;
-
-        if (questJournalDocument != null)
-            questJournalDocument.rootVisualElement.style.display = DisplayStyle.Flex;
+        SetHudVisible(true);
 
         ResumeGame();
 
@@ -213,11 +205,7 @@ public class DayTransition : MonoBehaviour
         sanityValue.text = GetSanityText();
         inventoryItemContainer.style.display = DisplayStyle.None;
 
-        if (hudDocument != null)
-            hudDocument.rootVisualElement.style.display = DisplayStyle.None;
-
-        if (questJournalDocument != null)
-            questJournalDocument.rootVisualElement.style.display = DisplayStyle.None;
+        SetHudVisible(false);
 
         // Al continuar una partida se puede volver de día
         if (GameProgressManager.Instance.IsNightActive)
@@ -247,22 +235,39 @@ public class DayTransition : MonoBehaviour
 
         transitionPanel.style.display = DisplayStyle.None;
 
-        if (hudDocument != null)
-            hudDocument.rootVisualElement.style.display = DisplayStyle.Flex;
-
-        if (questJournalDocument != null)
-            questJournalDocument.rootVisualElement.style.display = DisplayStyle.Flex;
+        SetHudVisible(true);
 
         ResumeGame();
         transitionCoroutine = null;
     }
 
-    private string GetSanityText()
+    // Durante las transiciones se esconde todo el HUD: el principal y los atajos
+    private void SetHudVisible(bool visible)
     {
-        GameProgressManager progress = GameProgressManager.Instance;
-        int sanity = !progress.IsInsane ? 100 : Mathf.Max(0, 100 - ((progress.CurrentDay - 1) * sanityLossPerDay));
-        return sanity + "%";
+        DisplayStyle display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+
+        // Un documento apagado (por ejemplo los atajos de teclas) no tiene raíz
+        if (hudDocument != null && hudDocument.rootVisualElement != null)
+            hudDocument.rootVisualElement.style.display = display;
+
+        if (mainHud == null)
+            mainHud = FindFirstObjectByType<HUDController>();
+
+        if (mainHud != null)
+            mainHud.GetComponent<UIDocument>().rootVisualElement.style.display = display;
     }
+
+    // Porcentaje de sanidad del día actual; también lo muestra el HUD
+    public int SanityPercent
+    {
+        get
+        {
+            GameProgressManager progress = GameProgressManager.Instance;
+            return !progress.IsInsane ? 100 : Mathf.Max(0, 100 - ((progress.CurrentDay - 1) * sanityLossPerDay));
+        }
+    }
+
+    private string GetSanityText() => SanityPercent + "%";
 
 
 
@@ -314,11 +319,7 @@ public class DayTransition : MonoBehaviour
     {
         PauseGame();
 
-        if (hudDocument != null)
-            hudDocument.rootVisualElement.style.display = DisplayStyle.None;
-
-        if (questJournalDocument != null)
-            questJournalDocument.rootVisualElement.style.display = DisplayStyle.None;
+        SetHudVisible(false);
 
         winScreen.style.display = DisplayStyle.Flex;
         winScreen.style.opacity = 0f;
@@ -367,11 +368,7 @@ public class DayTransition : MonoBehaviour
     {
         PauseGame();
 
-        if (hudDocument != null)
-            hudDocument.rootVisualElement.style.display = DisplayStyle.None;
-
-        if (questJournalDocument != null)
-            questJournalDocument.rootVisualElement.style.display = DisplayStyle.None;
+        SetHudVisible(false);
 
         winScreen.style.display = DisplayStyle.Flex;
         winScreen.style.opacity = 0f;

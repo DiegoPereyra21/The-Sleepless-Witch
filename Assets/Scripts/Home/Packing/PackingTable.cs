@@ -71,11 +71,9 @@ public class PackingTable : Interactable
         PlayerMovement movement = player.GetComponent<PlayerMovement>();
         Animator animator = player.GetComponentInChildren<Animator>();
         CameraTransition cameraTransition = Camera.main.GetComponent<CameraTransition>();
-        QuestJournalUI journal = FindFirstObjectByType<QuestJournalUI>();
 
         player.Capture(this); // la tecla no hace nada hasta terminar
         movement.SetFrozen(true);
-        if (journal != null) journal.SetVisible(false);
 
         cameraTransition.TransitionTo(view.Anchor, view.FieldOfViewFor(Camera.main.aspect), null, false);
         yield return walker.StandAt(standPoint);
@@ -98,7 +96,6 @@ public class PackingTable : Interactable
         cameraTransition.TransitionToPlayer();
         movement.SetFrozen(false);
         player.Release(this);
-        if (journal != null) journal.SetVisible(true);
         IsBusy = false;
 
         Say("Paquete listo. Ya puedo dejarlo en el buzón.", "The parcel is ready. I can drop it in the mailbox.");

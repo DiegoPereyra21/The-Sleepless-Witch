@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/HUD/HUD.uss?fileID=7433441132597879392&amp;guid=518bcd79b1069024ba1524d2cb69461d&amp;type=3#HUD"/>
+    <Style src="project://database/Assets/UI/Common/FramePill.uss?fileID=7433441132597879392&amp;guid=8e3b1d57a9c24f60b2d5e7a1c4f90836&amp;type=3#FramePill" />
     <ui:VisualElement name="HUDRoot">
         <ui:VisualElement name="ConversationPanel">
             <ui:VisualElement name="ConversationPortrait"/>
@@ -14,7 +15,7 @@
             <ui:VisualElement name="StatusContainer" style="background-color: rgba(31, 20, 47, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; border-top-left-radius: 0%; border-top-right-radius: 0%; border-bottom-right-radius: 0%; border-bottom-left-radius: 0%; width: 374px; height: 115px; top: 8px; left: 10px; background-image: none; overflow: visible; display: none;">
                 <ui:VisualElement name="Background" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Art/UI/borde_2_fondo.png?fileID=2800000&amp;guid=8f8dad344a28c45429b1f6bc86405177&amp;type=3#borde_2_fondo&quot;); top: 0; left: 0; background-color: rgba(86, 94, 140, 0); -unity-background-image-tint-color: rgba(255, 255, 255, 0.906); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0;"/>
                 <ui:Label text="Recolectar ingredientes"/>
-                <ui:VisualElement name="Frame" style="background-image: resource(&quot;borde_2&quot;); height: 115px; width: 373px; top: 0; left: 0;"/>
+                <ui:VisualElement name="Frame" style="background-image: resource(&quot;Frames/borde_2&quot;); height: 115px; width: 373px; top: 0; left: 0;"/>
             </ui:VisualElement>
             <ui:VisualElement name="CompassRoot">
                 <ui:VisualElement name="CompassViewport">
@@ -31,51 +32,49 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="CenterMarker"/>
-                <ui:VisualElement name="HouseDirection"/>
+                <ui:Label name="HouseDirection" text="Casa" picking-mode="Ignore"/>
             </ui:VisualElement>
-            <ui:VisualElement name="QuestJournalRoot" style="top: 22px; right: 1638px;">
+            <ui:VisualElement name="QuestJournalRoot">
                 <ui:ScrollView name="QuestScrollView">
                     <ui:VisualElement name="QuestObjectives" style="overflow: hidden;">
                         <ui:VisualElement name="Objective2" class="objective-block" style="background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); border-left-color: rgba(0, 0, 0, 0); overflow: hidden; background-color: rgba(31, 20, 47, 0); border-left-width: 0;">
                             <ui:VisualElement name="Background" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Art/UI/borde_2_fondo.png?fileID=2800000&amp;guid=8f8dad344a28c45429b1f6bc86405177&amp;type=3#borde_2_fondo&quot;); top: 0; left: 0; background-color: rgba(86, 94, 140, 0); -unity-background-image-tint-color: rgba(255, 255, 255, 0.906);"/>
-                            <ui:Label text="Recolectar ingredientes"/>
+                            <ui:Label name="ObjectiveText" text="Recolectar ingredientes"/>
                             <ui:VisualElement name="Frame" style="background-image: none;"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:ScrollView>
             </ui:VisualElement>
-            <ui:VisualElement name="IngredientPickupList" style="bottom: 869px; left: 1602px;">
+            <ui:VisualElement name="IngredientPickupList">
                 <ui:Label name="IngredientListTitle" text="Ingredientes por recoger"/>
                 <ui:ScrollView name="IngredientListScroll">
                     <ui:VisualElement name="IngredientListItems">
-                        <ui:Label text="Setas luminosas" class="ingredient-entry"/>
-                        <ui:Label text="Raíz antigua" class="ingredient-entry"/>
-                        <ui:Label text="Flor nocturna" class="ingredient-entry"/>
                     </ui:VisualElement>
                 </ui:ScrollView>
             </ui:VisualElement>
+            <ui:VisualElement name="NotificationFeed" picking-mode="Ignore" />
             <ui:VisualElement name="StatusIndicatorsRoot">
                 <ui:VisualElement name="StatusSlot1" class="status-slot">
-                    <ui:Label name="StatusName1" text="Salud" class="status-name"/>
+                    <ui:Label name="StatusName1" text="Inventario" class="status-name"/>
                     <ui:Image name="StatusIcon1" class="status-icon"/>
-                    <ui:Label name="StatusAmount1" text="100" class="status-amount"/>
+                    <ui:Label name="StatusAmount1" text="0/20" class="status-amount"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="StatusSlot2" class="status-slot">
-                    <ui:Label name="StatusName2" text="Energía" class="status-name"/>
+                    <ui:Label name="StatusName2" text="Sanidad" class="status-name"/>
                     <ui:Image name="StatusIcon2" class="status-icon"/>
                     <ui:Label name="StatusAmount2" text="75" class="status-amount"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="StatusSlot3" class="status-slot">
-                    <ui:Label name="StatusName3" text="Magia" class="status-name"/>
+                    <ui:Label name="StatusName3" text="Oro" class="status-name"/>
                     <ui:Image name="StatusIcon3" class="status-icon"/>
                     <ui:Label name="StatusAmount3" text="30" class="status-amount"/>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="ClockRoot" style="background-image: none; bottom: 47px;">
                 <ui:VisualElement name="ClockFace" style="height: 234px; top: -16px; width: 243px; left: -16px;"/>
-                <ui:VisualElement name="ClockFrame" style="flex-grow: 1; background-image: resource(&quot;borde_clock&quot;); padding-left: 5px; margin-left: -15px; margin-right: -15px; margin-top: -15px; margin-bottom: -15px; position: absolute; height: 300px; width: 300px; top: -27px; left: -14px;"/>
+                <ui:VisualElement name="ClockFrame" style="flex-grow: 1; background-image: resource(&quot;Frames/borde_clock&quot;); padding-left: 5px; margin-left: -15px; margin-right: -15px; margin-top: -15px; margin-bottom: -15px; position: absolute; height: 300px; width: 300px; top: -27px; left: -14px;"/>
                 <ui:VisualElement name="HourHand" style="height: 118px; width: 28px; background-image: resource(&quot;tic toc 1&quot;); top: 99px; left: 101px;"/>
-                <ui:Label text="Dia 1" style="position: absolute; width: 121px; font-size: 30px; top: 203px; left: 43px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Alegreya,Jim_Nightshade,Noto_Serif/Alegreya/static/Alegreya-Regular.ttf?fileID=12800000&amp;guid=949d24c53b475394db78c3a8f5b3a66b&amp;type=3#Alegreya-Regular&quot;); -unity-text-align: middle-center;"/>
+                <ui:Label name="DayLabel" text="Dia 1" style="position: absolute; width: 121px; font-size: 30px; top: 203px; left: 43px; -unity-text-align: middle-center;"/>
             </ui:VisualElement>
             <ui:VisualElement name="ClockButtons" style="background-image: none; display: none;">
                 <ui:Button name="InventoryButton" class="clock-orbit-button" style="top: -36px; left: 185px; background-color: rgba(31, 20, 47, 0.902); background-image: url(&quot;project://database/Assets/Art/UI/circulo_1.png?fileID=2800000&amp;guid=40fbced272c1fe048beec3513367a73c&amp;type=3#circulo_1&quot;); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;">

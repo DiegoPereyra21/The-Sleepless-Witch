@@ -75,6 +75,7 @@ MonoBehaviour:
   room: {fileID: 2166817073692332614}
   pointer: {fileID: 6658337337038077871}
   questManager: {fileID: 0}
+  rowTemplate: {fileID: 9197481963319205126, guid: 5d2f8a1c93b64e07a1c6f0d4e8b73a59, type: 3}
 --- !u!114 &3222825686491784406
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119,6 +120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PotionTrayUI
   maxNamed: 6
+  cardTemplate: {fileID: 9197481963319205126, guid: c41a7e92d5b84f13a6e0b9d27f3c58a1, type: 3}
 --- !u!114 &5120736648813905219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25119,7 +25121,6 @@ MonoBehaviour:
   triggerOnlyOnce: 1
   sanityLossPerDay: 15
   hudDocument: {fileID: 0}
-  questJournalDocument: {fileID: 0}
   useAutomaticTrigger: 0
 --- !u!114 &7261848673756056791
 MonoBehaviour:

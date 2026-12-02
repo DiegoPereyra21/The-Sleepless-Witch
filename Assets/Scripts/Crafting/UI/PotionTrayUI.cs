@@ -13,6 +13,8 @@ public class PotionTrayUI : MonoBehaviour
 
     [Tooltip("Con más tarjetas que estas se muestran solo los dibujos, para no tapar la pantalla")]
     [SerializeField, Min(1)] private int maxNamed = 6;
+    [Tooltip("UI/Crafting/TrayCard.uxml: una tarjeta de la bandeja")]
+    [SerializeField] private VisualTreeAsset cardTemplate;
 
     private VisualElement tray;
     private VisualElement heldCard;
@@ -117,7 +119,7 @@ public class PotionTrayUI : MonoBehaviour
     }
 
     // El dibujo es la caja de la mesa, atada y lacrada, con la poción de etiqueta
-    private static VisualElement CreateParcelCard(PotionData potion)
+    private VisualElement CreateParcelCard(PotionData potion)
     {
         VisualElement card = CreateCard(potion);
         card.RemoveFromClassList(PotionClass);
@@ -137,22 +139,16 @@ public class PotionTrayUI : MonoBehaviour
         return card;
     }
 
-    private static VisualElement CreateCard(PotionData potion)
+    private VisualElement CreateCard(PotionData potion)
     {
-        VisualElement card = new VisualElement { pickingMode = PickingMode.Ignore };
-        card.AddToClassList("tray__card");
-        card.AddToClassList(PotionClass);
+        VisualElement card = cardTemplate.Instantiate().Q<VisualElement>("TrayCard");
 
-        VisualElement icon = new VisualElement { pickingMode = PickingMode.Ignore };
-        icon.AddToClassList("tray__icon");
+        // El dibujo tiene que ser el primer hijo: de ahí sale el lugar al que vuela
+        VisualElement icon = card.Q<VisualElement>("TrayIcon");
         if (potion.Image != null)
             icon.style.backgroundImage = new StyleBackground(potion.Image);
 
-        Label label = new Label(potion.DisplayName) { pickingMode = PickingMode.Ignore };
-        label.AddToClassList("tray__name");
-
-        card.Add(icon);
-        card.Add(label);
+        card.Q<Label>("TrayName").text = potion.DisplayName;
         return card;
     }
 }

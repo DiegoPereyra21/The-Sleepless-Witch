@@ -18,6 +18,9 @@ public class PlayerCollector : MonoBehaviour
 
     [SerializeField] private float pickupDelay = 0.2f; //tiempo para que la animación de agacharse se asiente antes de que el item salga volando al canasto
 
+    // Lo que entró al canasto: el HUD lo muestra como aviso
+    public static event System.Action<ItemData, int> ItemCollected;
+
     public bool CollectionBlocked { get; set; }
     public void Collect(Collectible target)
     {
@@ -68,6 +71,8 @@ public class PlayerCollector : MonoBehaviour
             pickupEvent.Post(gameObject);
 
             if (!inventory.TryAdd(item, value)) return;
+
+            ItemCollected?.Invoke(item, value);
 
             // lo que se "chupa" sale desde donde terminó; los árboles y arbustos sueltan desde su follaje
             Vector3 origin = target.ConsumedOnCollect ? target.transform.position : from;

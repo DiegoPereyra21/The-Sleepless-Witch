@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UIElements;
 
 
 public class GameProgressManager : MonoBehaviour
@@ -23,9 +22,6 @@ public class GameProgressManager : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] private AK.Wwise.Event timeOfDayMusic;
-
-    [Header("Compass")]
-    [SerializeField] private UIDocument compassUIDocument;
 
 
     public int CurrentDay { get; private set; } = 1;
@@ -78,15 +74,12 @@ public class GameProgressManager : MonoBehaviour
         IsOutside = true;
 
         StartMusic();
-        SetCompassVisible(true);
 
         OnWentOutside?.Invoke();
     }
     public void MarkInside()
     {
         IsOutside = false;
-
-        SetCompassVisible(false);
 
         OnWentInside?.Invoke();
     }
@@ -137,7 +130,6 @@ public class GameProgressManager : MonoBehaviour
         if (!inGameScene)
         {
             AkSoundEngine.StopAll(gameObject);
-            SetCompassVisible(false);
             return;
         }
 
@@ -180,7 +172,6 @@ public class GameProgressManager : MonoBehaviour
     public void Resume()
     {
         IsOutside = false;
-        SetCompassVisible(false);
 
         if (IsNightActive) OnNightStarted?.Invoke();
         else OnDayStarted?.Invoke();
@@ -224,8 +215,6 @@ public class GameProgressManager : MonoBehaviour
         IsNightActive = true;
         IsOutside = false;
         OnNightStarted?.Invoke();
-
-        SetCompassVisible(false);
     }
     
     public float NightProgress
@@ -361,29 +350,5 @@ public class GameProgressManager : MonoBehaviour
     {
         if (NightTimeRemaining > 0f)
             IsNightActive = true;
-    }
-
-    // manejo de compas
-    private void SetCompassVisible(bool visible)
-    {
-        if (compassUIDocument == null)
-        {
-            Debug.LogError("Compass UIDocument no está asignado.");
-            return;
-        }
-
-        VisualElement root = compassUIDocument.rootVisualElement;
-
-        if (root == null)
-        {
-            Debug.LogError("Compass rootVisualElement es null.");
-            return;
-        }
-
-        root.style.display = visible
-            ? DisplayStyle.Flex
-            : DisplayStyle.None;
-
-        Debug.Log($"🧭 Compass visible: {visible}");
     }
 }

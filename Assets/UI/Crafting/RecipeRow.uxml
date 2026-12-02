@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="RecipeRow" class="row">
+        <ui:Label name="RowMark" class="row__mark" />
+        <ui:Label name="RowText" class="row__text" />
+    </ui:VisualElement>
+</ui:UXML>

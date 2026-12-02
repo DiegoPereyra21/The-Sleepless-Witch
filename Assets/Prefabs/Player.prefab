@@ -837,8 +837,7 @@ Transform:
   - {fileID: 9131231730730196054}
   - {fileID: 4381110922671071677}
   - {fileID: 8902375579132959059}
-  - {fileID: 3858200543312253741}
-  - {fileID: 8146299052855279313}
+  - {fileID: 7305118264902255310}
   - {fileID: 8309981938750077508}
   - {fileID: 7135986824281290889}
   - {fileID: 7305118264902255202}
@@ -1120,78 +1119,6 @@ MonoBehaviour:
   showCharacter: 1
   lookHeight: 4
   cameraFollowSpeed: 3
---- !u!1 &6301665109190469075
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3858200543312253741}
-  - component: {fileID: 3405811050060569820}
-  - component: {fileID: 2284559751954648029}
-  m_Layer: 0
-  m_Name: QuestPanel
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3858200543312253741
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6301665109190469075}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.075427905, z: -0, w: 0.9971513}
-  m_LocalPosition: {x: -18.169483, y: -66.72, z: -26.311012}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 152918761134319503}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3405811050060569820
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6301665109190469075}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
-  m_PanelSettings: {fileID: 11400000, guid: 91b0f55e260a6f74a8f1ee601db25922, type: 2}
-  m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: 1e4d2547b333c7c4d8124724287a90d5, type: 3}
-  m_SortingOrder: 0
-  m_Position: 0
-  m_WorldSpaceSizeMode: 1
-  m_WorldSpaceWidth: 1920
-  m_WorldSpaceHeight: 1080
-  m_PivotReferenceSize: 0
-  m_Pivot: 0
-  m_WorldSpaceCollider: {fileID: 0}
---- !u!114 &2284559751954648029
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6301665109190469075}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a65c8b712a87bb46bfd7578c58e00bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QuestJournalUI
-  questManager: {fileID: 0}
-  inventory: {fileID: 3258103731965618708}
-  questCardTemplate: {fileID: 9197481963319205126, guid: b77133b3a6eb9f04d961892c82e844fb, type: 3}
-  questRowTemplate: {fileID: 9197481963319205126, guid: 226ee017ba9f0624585098888f7588ee, type: 3}
 --- !u!1 &6679211356269798996
 GameObject:
   m_ObjectHideFlags: 0
@@ -1689,93 +1616,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!1 &8656513500972170494
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8146299052855279313}
-  - component: {fileID: 3974887671480241936}
-  - component: {fileID: 1909969590347319822}
-  - component: {fileID: 7978936378403349204}
-  m_Layer: 6
-  m_Name: DialogueUI
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8146299052855279313
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8656513500972170494}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 152918761134319503}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3974887671480241936
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8656513500972170494}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
-  m_PanelSettings: {fileID: 11400000, guid: 91b0f55e260a6f74a8f1ee601db25922, type: 2}
-  m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: ced4e7f343d054c43a50e65cb3b0a979, type: 3}
-  m_SortingOrder: 0
-  m_Position: 0
-  m_WorldSpaceSizeMode: 1
-  m_WorldSpaceWidth: 1920
-  m_WorldSpaceHeight: 1080
-  m_PivotReferenceSize: 0
-  m_Pivot: 0
-  m_WorldSpaceCollider: {fileID: 0}
---- !u!114 &1909969590347319822
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8656513500972170494}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf9463f12e0660243ad8480c0564c3da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueUI
-  defaultDuration: 3
-  fadeDuration: 0.3
---- !u!114 &7978936378403349204
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8656513500972170494}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a61e203fbd8c4da4d9938a99918984cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DayWarningNotifier
-  speakerName: Ofelia
-  message: "Ya amaneci\xF3: lo del bosque se marchit\xF3 hasta la pr\xF3xima noche.
-    Cuando quiera puedo ir a dormir."
-  displayDuration: 4
 --- !u!1001 &350959479114965559
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1788,6 +1628,10 @@ PrefabInstance:
       propertyPath: inventory
       value: 
       objectReference: {fileID: 3258103731965618708}
+    - target: {fileID: 6162499939966115575, guid: 3b8e67fcceb68fa44a9b89191285b503, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3501665771516579099, guid: 3b8e67fcceb68fa44a9b89191285b503, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -2539,3 +2383,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5561249e31cd4e7f824e0b18b3ce41c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionPromptUI
+--- !u!1001 &7305118264902255311
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 152918761134319503}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 33f8833a6f1ccce4cbc2a6f4084f8d29, type: 3}
+--- !u!4 &7305118264902255310 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5375115603626103667, guid: 33f8833a6f1ccce4cbc2a6f4084f8d29, type: 3}
+  m_PrefabInstance: {fileID: 7305118264902255311}
+  m_PrefabAsset: {fileID: 0}
