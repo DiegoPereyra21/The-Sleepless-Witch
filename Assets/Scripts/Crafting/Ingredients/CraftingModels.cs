@@ -26,6 +26,10 @@ public static class CraftingModels
 
         DisableBehaviour(instance.gameObject);
 
+        // La viga y los estantes les echan sombra y el toon las vuelve casi negras
+        foreach (Renderer renderer in instance.GetComponentsInChildren<Renderer>(true))
+            renderer.receiveShadows = false;
+
         if (TryGetBounds(instance, out Bounds bounds))
         {
             float largest = Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z);

@@ -20,7 +20,7 @@ public enum BrewFailure
 public class CraftingService
 {
     // Ingredientes distintos que entran a la vez en el caldero (ninguna receta lleva más)
-    public const int MaxIngredientKinds = 4;
+    public const int MaxIngredientKinds = 5;
 
     private readonly HomeStorage storage;
     private readonly RecipeBook recipes;
