@@ -67,6 +67,9 @@ public class PauseMenu : MonoBehaviour
             return;
         }
 
+        // Lo mismo con las cartas del buzón y la lista de pedidos
+        if (OrderScreenUI.CloseIfOpen() || ActiveOrdersUI.CloseIfOpen()) return;
+
         if (optionsOpen) CloseOptions();
         else if (isPaused) Resume();
         else Pause();

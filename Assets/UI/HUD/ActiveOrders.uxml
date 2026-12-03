@@ -1,42 +1,46 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/HUD/ActiveOrders.uss?fileID=7433441132597879392&amp;guid=03f74481574f4974691e8cdcc9f2336d&amp;type=3#ActiveOrders"/>
+    <Style src="project://database/Assets/UI/Common/FramePill.uss?fileID=7433441132597879392&amp;guid=8e3b1d57a9c24f60b2d5e7a1c4f90836&amp;type=3#FramePill"/>
     <ui:VisualElement name="OrdersScreen" class="orders-screen">
-        <ui:VisualElement name="MainContainer" class="main-container" style="background-image: none; background-size: 100% 100%; -unity-background-scale-mode: scale-to-fit; background-position-y: center; background-position-x: left 0; border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-width: 3px; border-left-color: rgb(192, 146, 77); border-right-color: rgb(192, 146, 77); border-top-color: rgb(192, 146, 77); border-bottom-color: rgb(192, 146, 77); border-top-left-radius: 35px; border-top-right-radius: 35px; border-bottom-right-radius: 35px; border-bottom-left-radius: 35px;">
+        <ui:VisualElement name="MainContainer" class="main-container">
             <ui:VisualElement name="Header" class="header">
-                <ui:Label name="ScreenTitle" text="Pedidos" class="screen-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-MediumItalic.ttf?fileID=12800000&amp;guid=3f35b17e7f115ab4fa1f0849ec62752f&amp;type=3#CormorantGaramond-MediumItalic&quot;); font-size: 90px; top: 4px;"/>
-                <ui:VisualElement name="InitialNote" class="initial-note" style="top: -15px; right: -14px; background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); border-top-left-radius: 41px; border-top-right-radius: 41px; border-bottom-right-radius: 41px; border-bottom-left-radius: 41px; -unity-background-scale-mode: stretch-to-fill; background-position-y: center; background-position-x: center; background-size: 100% 105%;">
-                    <ui:Label name="InitialNoteTitle" text="Nota" class="note-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Bold.ttf?fileID=12800000&amp;guid=fb17c05f291df1e469dcff4695df988b&amp;type=3#CormorantGaramond-Bold&quot;); top: -7px; font-size: 25px;"/>
-                    <ui:Label name="InitialNoteText" text="Recuerda que solo puedes aceptar hasta 6 pedidos como maximo!" class="note-text" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Bold.ttf?fileID=12800000&amp;guid=fb17c05f291df1e469dcff4695df988b&amp;type=3#CormorantGaramond-Bold&quot;); font-size: 25px;"/>
-                    <ui:Button name="DismissInitialNoteButton" text="×" class="note-close-button" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Bold.ttf?fileID=12800000&amp;guid=fb17c05f291df1e469dcff4695df988b&amp;type=3#CormorantGaramond-Bold&quot;); font-size: 60px; height: 31px; top: 1px; right: 15px;"/>
-                </ui:VisualElement>
+                <ui:Label name="ScreenTitle" text="Pedidos" class="screen-title"/>
+                <ui:VisualElement class="header-divider"/>
             </ui:VisualElement>
-            <ui:ScrollView name="OrdersScrollView" vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden" class="orders-scroll-view" style="top: -44px;">
+            <ui:VisualElement name="InitialNote" class="initial-note">
+                <ui:Label name="InitialNoteText" text="¡Solo puedes tener 3 pedidos activos a la vez!" class="note-text"/>
+                <ui:Button name="DismissInitialNoteButton" text="×" class="note-close-button"/>
+            </ui:VisualElement>
+            <ui:ScrollView name="OrdersScrollView" vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden" class="orders-scroll-view">
                 <ui:VisualElement name="OrderList" class="order-list">
-                    <ui:VisualElement name="OrderCard_01" class="order-card" style="background-image: none; background-size: 99% 103%;">
-                        <ui:VisualElement class="order-info" style="top: -21px; left: -18px;">
-                            <ui:Label name="OrderTitle" text="Example Order" class="order-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Regular.ttf?fileID=12800000&amp;guid=83fdf4e43437b5047af3fc8747253fbe&amp;type=3#CormorantGaramond-Regular&quot;); font-size: 30px;"/>
-                            <ui:Label name="OrderDescription" text="A short description of the order." class="order-description" style="font-size: 25px;"/>
+                    <ui:VisualElement name="OrderCard_01" class="order-card">
+                        <ui:VisualElement class="order-info">
+                            <ui:Label name="OrderTitle" text="Example Order" class="order-title"/>
+                            <ui:Label name="OrderDescription" text="A short description of the order." class="order-description"/>
                         </ui:VisualElement>
                         <ui:VisualElement class="order-actions">
-                            <ui:Button name="OpenRecipeButton" text="Receta" class="recipe-button" style="top: -31px; background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; font-size: 25px;"/>
-                            <ui:VisualElement class="reward-container" style="bottom: -26px; right: -72px; width: 76px; -unity-text-align: middle-left;">
+                            <ui:Button name="OpenRecipeButton" text="Receta" class="recipe-button"/>
+                            <ui:VisualElement class="reward-container">
                                 <ui:Image name="GoldIcon" class="gold-icon" style="background-image: resource(&quot;Icons/icono_moneda&quot;);"/>
-                                <ui:Label name="GoldAmount" text="10" class="gold-amount" style="margin-right: 2px; padding-left: 0; padding-right: 0; font-size: 25px;"/>
+                                <ui:Label name="GoldAmount" text="10" class="gold-amount"/>
                             </ui:VisualElement>
                         </ui:VisualElement>
-                        <ui:Button name="RemoveOrderButton" text="×" class="remove-order-button" style="width: 45px; right: -27px; height: 42px; font-size: 50px;"/>
+                        <ui:Button name="RemoveOrderButton" text="×" class="remove-order-button"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:ScrollView>
+            <ui:VisualElement picking-mode="Ignore" class="panel__frame"/>
         </ui:VisualElement>
-        <ui:VisualElement name="DeleteOrderPopup" class="popup-overlay hidden" style="display: none; top: -2px; bottom: 4px; right: -2px; left: 3px;">
-            <ui:VisualElement name="PopupPanel" class="popup-panel" style="background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); border-top-left-radius: 65px; border-top-right-radius: 65px; border-bottom-right-radius: 71px; border-bottom-left-radius: 73px; background-size: 100% 106%;">
-                <ui:Label name="PopupTitle" text="Eliminar pedido" class="popup-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBold.ttf?fileID=12800000&amp;guid=5030da6fe0764a3459e58821940ef7d6&amp;type=3#CormorantGaramond-SemiBold&quot;); font-size: 30px; top: -4px;"/>
-                <ui:Label name="PopupMessage" text="Estas segura de que deseas eliminar este pedido? Esta accion no es reversible" class="popup-message" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Medium.ttf?fileID=12800000&amp;guid=6b232d406d079394c924e0b219b15cd8&amp;type=3#CormorantGaramond-Medium&quot;); font-size: 22px;"/>
+        <ui:Label name="CloseHint" text="J · Cerrar" class="close-hint"/>
+        <ui:VisualElement name="DeleteOrderPopup" class="popup-overlay" style="display: none;">
+            <ui:VisualElement name="PopupPanel" class="popup-panel">
+                <ui:Label name="PopupTitle" text="Eliminar pedido" class="popup-title"/>
+                <ui:Label name="PopupMessage" text="¿Estás segura de que deseas eliminar este pedido? Esta acción no es reversible." class="popup-message"/>
                 <ui:VisualElement class="popup-actions">
-                    <ui:Button name="CancelDeleteButton" text="Cancelar" class="popup-button cancel-button" style="background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); -unity-background-scale-mode: stretch-to-fill; border-top-left-radius: 20px; border-top-right-radius: 20px; border-bottom-right-radius: 24px; border-bottom-left-radius: 24px; background-size: 100% 102%; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-BoldItalic.ttf?fileID=12800000&amp;guid=09cc822d55cbe4142a16d78b0b6d1f52&amp;type=3#CormorantGaramond-BoldItalic&quot;); font-size: 22px;"/>
-                    <ui:Button name="ConfirmDeleteButton" text="Eliminar" class="popup-button confirm-button" style="border-top-left-radius: 19px; border-top-right-radius: 20px; border-bottom-right-radius: 24px; border-bottom-left-radius: 24px; -unity-background-scale-mode: stretch-to-fill; background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); background-size: 100% 103%; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-BoldItalic.ttf?fileID=12800000&amp;guid=09cc822d55cbe4142a16d78b0b6d1f52&amp;type=3#CormorantGaramond-BoldItalic&quot;); font-size: 22px;"/>
+                    <ui:Button name="CancelDeleteButton" text="Cancelar" class="popup-button cancel-button"/>
+                    <ui:Button name="ConfirmDeleteButton" text="Eliminar" class="popup-button confirm-button"/>
                 </ui:VisualElement>
+                <ui:VisualElement picking-mode="Ignore" class="panel__frame"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

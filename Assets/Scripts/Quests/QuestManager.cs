@@ -14,10 +14,11 @@ public class QuestManager : MonoBehaviour
 
     private readonly List<QuestData> pendingDeliveries = new List<QuestData>();
     public IReadOnlyList<QuestData> PendingDeliveries => pendingDeliveries;
-    private const int MaxActiveQuests = 4;
+    public const int MaxActiveQuests = 3;
 
     public bool IsQuestActive(QuestData quest) => activeQuests.Contains(quest);
     public bool IsAtCapacity() => activeQuests.Count >= MaxActiveQuests;
+
     private void Awake()
     {
         Load();
@@ -50,6 +51,16 @@ public class QuestManager : MonoBehaviour
         }
 
         pendingDeliveries.Clear();
+    }
+
+    // El jugador desiste de un pedido activo; no vuelve a aparecer en el buzón
+    public bool AbandonQuest(QuestData quest)
+    {
+        if (!activeQuests.Contains(quest) || pendingDeliveries.Contains(quest)) return false;
+
+        activeQuests.Remove(quest);
+        OnQuestsChanged?.Invoke();
+        return true;
     }
 
     public void CompleteQuest(QuestData quest)

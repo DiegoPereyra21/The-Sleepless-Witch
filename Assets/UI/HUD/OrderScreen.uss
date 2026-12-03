@@ -5,7 +5,8 @@
     flex-grow: 1;
     justify-content: center;
     align-items: center;
-    background-color: rgba(20, 16, 28, 0.65);
+    background-color: rgba(12, 5, 20, 0.95);
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Alegreya,Jim_Nightshade,Noto_Serif/Alegreya/static/Alegreya-Regular.ttf?fileID=12800000&guid=949d24c53b475394db78c3a8f5b3a66b&type=3#Alegreya-Regular");
 }
 
 .letter-panel {
@@ -185,4 +186,34 @@
 .accept-button:active,
 .reject-button:active {
     scale: 0.98 0.98;
+}
+
+.card-counter {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    right: 0;
+    font-size: 48px;
+    color: rgb(255, 214, 74);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.close-orders-button {
+    position: absolute;
+    top: 14px;
+    right: 28px;
+    height: 56px;
+    margin: 0;
+    padding: 0 26px;
+    font-size: 30px;
+    -unity-font-style: bold;
+    color: rgb(52, 30, 20);
+    background-color: rgb(220, 170, 120);
+    border-width: 0;
+    border-radius: 14px;
+}
+
+.close-orders-button:hover {
+    background-color: rgb(240, 192, 140);
 }
