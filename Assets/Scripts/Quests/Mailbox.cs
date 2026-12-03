@@ -21,6 +21,8 @@ public class Mailbox : Interactable
     {
         get
         {
+            if (GameProgressManager.Instance.SleepIngredientObtained) return 0;
+
             int currentDay = GameProgressManager.Instance.CurrentDay;
             int count = 0;
             foreach (QuestData letter in pendingLetters)
@@ -73,6 +75,12 @@ public class Mailbox : Interactable
         if (deliverable.Count > 0)
         {
             Deliver(deliverable);
+            return;
+        }
+
+        if (GameProgressManager.Instance.SleepIngredientObtained)
+        {
+            DialogueUI.Instance.ShowMessage("Ofelia", "Ya no tengo cabeza para más pedidos. Ahora solo importa la poción de sueño profundo.");
             return;
         }
 

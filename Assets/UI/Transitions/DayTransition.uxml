@@ -1,4 +1,5 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="SleepPrompt" src="../HUD/SleepPrompt.uxml"/>
     <Style src="project://database/Assets/UI/Transitions/DayTransition.uss?fileID=7433441132597879392&amp;guid=23f04898b18fa0c419a01653055a5cbd&amp;type=3#DayTransition"/>
     <ui:VisualElement name="TransitionDayPanel" enabled="true" class="day-transition-panel" style="flex-grow: 1; display: none;">
         <ui:Label text="Dia 1" name="DayTransitionTitle" class="day-transition-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/JimNightshade-Regular.ttf?fileID=12800000&amp;guid=18f4c9b27a364ec4582c28b0363973e9&amp;type=3#JimNightshade-Regular&quot;); font-size: 160px;"/>
@@ -24,4 +25,5 @@
     <ui:VisualElement name="WinScreen" style="display: none; position: absolute; width: 100%; height: 100%; background-color: rgb(0, 0, 0); align-items: center; justify-content: center;">
         <ui:Label text="" name="WinLabel" style="font-size: 90px; color: rgb(235, 215, 170); -unity-text-align: middle-center; white-space: normal; width: 80%; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/JimNightshade-Regular.ttf?fileID=12800000&amp;guid=18f4c9b27a364ec4582c28b0363973e9&amp;type=3#JimNightshade-Regular&quot;);"/>
     </ui:VisualElement>
+    <ui:Instance template="SleepPrompt" name="SleepPromptRoot" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: none;"/>
 </ui:UXML>

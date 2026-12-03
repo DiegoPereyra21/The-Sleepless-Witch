@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Common/FramePill.uss"/>
+    <Style src="SleepPrompt.uss"/>
+    <ui:VisualElement name="SleepPrompt" class="sleep-prompt">
+        <ui:VisualElement name="SleepPromptPanel" class="sleep-prompt__panel">
+            <ui:Label name="SleepPromptText" text="¿Quieres ir a dormir?" class="sleep-prompt__text"/>
+            <ui:VisualElement class="sleep-prompt__buttons">
+                <ui:Button name="SleepYesButton" text="Sí" class="sleep-prompt__button"/>
+                <ui:Button name="SleepNoButton" text="No" class="sleep-prompt__button"/>
+            </ui:VisualElement>
+            <ui:VisualElement picking-mode="Ignore" class="panel__frame"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

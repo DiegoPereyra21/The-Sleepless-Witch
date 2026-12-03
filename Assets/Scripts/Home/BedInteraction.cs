@@ -1,32 +1,48 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(DayTransition))]
 public class BedInteraction : TriggerInteractable
 {
     [SerializeField] private QuestManager questManager;
+    [Tooltip("Final bueno: Ofelia bebe la poción antes de la pantalla final")]
+    [SerializeField] private SleepCinematic cinematic;
     private DayTransition dayTransition;
 
-    private void Awake() => dayTransition = GetComponent<DayTransition>();
+    private SleepPrompt prompt;
+
+    private void Awake()
+    {
+        dayTransition = GetComponent<DayTransition>();
+        prompt = gameObject.AddComponent<SleepPrompt>();
+    }
 
     public override string Prompt => Localized("Acostarse", "Go to bed");
 
-    // Solo se duerme de día: de noche hay que esperar a que amanezca
+    // De día se duerme directo. De noche se avisa, porque es cuando se juntan ingredientes
     public override void Interact(PlayerInteractor player)
     {
-        if (GameProgressManager.Instance.IsNightActive)
+        if (!GameProgressManager.Instance.IsNightActive)
         {
-            DialogueUI.Instance.ShowMessage("Ofelia", Localized(
-                "Todavía es de noche. Voy a poder dormir cuando amanezca.",
-                "It's still night. I'll be able to sleep once the sun comes up."));
+            Sleep(player);
             return;
         }
 
-        if (HomeStorage.Instance.RemoveCraftedPotion(GameDatabase.Instance.SleepPotion))
+        prompt.Ask(Localized(
+            "Todavía puedes aprovechar la noche para juntar ingredientes.\n¿Quieres ir a dormir igual?",
+            "You can still use the night to gather ingredients.\nDo you want to go to sleep anyway?"),
+            accepted => { if (accepted) Sleep(player); });
+    }
+
+    private void Sleep(PlayerInteractor player)
+    {
+        PotionData sleepPotion = GameDatabase.Instance.SleepPotion;
+        if (HomeStorage.Instance.RemoveCraftedPotion(sleepPotion))
         {
             questManager.ProcessPendingDeliveries();
             questManager.Save();
             HomeStorage.Instance.Save();
-            dayTransition.PlayWinEnding();
+            StartCoroutine(WinRoutine(player, sleepPotion));
             return;
         }
 
@@ -45,6 +61,17 @@ public class BedInteraction : TriggerInteractable
         GameProgressManager.Instance.Sleep();
         GameSaveSystem.SaveAll(questManager);
         dayTransition.PlayDayIntro(GameProgressManager.Instance.CurrentDay, moneyBeforeSleep);
+    }
+
+    private IEnumerator WinRoutine(PlayerInteractor player, PotionData potion)
+    {
+        if (cinematic != null && cinematic.IsReady)
+        {
+            dayTransition.HideHud();
+            yield return cinematic.Play(player, this);
+        }
+
+        dayTransition.PlayWinEnding();
     }
 
     private void Start()

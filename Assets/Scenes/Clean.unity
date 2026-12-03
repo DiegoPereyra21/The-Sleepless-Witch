@@ -2391,11 +2391,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4857893286004853075, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
   m_PrefabInstance: {fileID: 15915732}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &15915735 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3230872136369582010, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
-  m_PrefabInstance: {fileID: 15915732}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &15915736 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2166817073692332614, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
@@ -145272,6 +145267,66 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6272529872617857407, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6272529872617857407, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6272529872617857407, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6272529872617857407, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.0566
+      objectReference: {fileID: 0}
+    - target: {fileID: 6272529872617857407, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1606
+      objectReference: {fileID: 0}
+    - target: {fileID: 6272529872617857407, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.0667
+      objectReference: {fileID: 0}
+    - target: {fileID: 6272529872617857407, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9247307
+      objectReference: {fileID: 0}
+    - target: {fileID: 6272529872617857407, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.14998603
+      objectReference: {fileID: 0}
+    - target: {fileID: 6272529872617857407, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.056007724
+      objectReference: {fileID: 0}
+    - target: {fileID: 6272529872617857407, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.34531203
+      objectReference: {fileID: 0}
+    - target: {fileID: 6272529872617857407, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 13.811
+      objectReference: {fileID: 0}
+    - target: {fileID: 6272529872617857407, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -12.318
+      objectReference: {fileID: 0}
+    - target: {fileID: 6272529872617857407, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -42.451
+      objectReference: {fileID: 0}
+    - target: {fileID: 6272529872617857407, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6649371348900101061, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6865081123137110508, guid: 0910d19801bb0c54c9be9f52198483b8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.70703226
@@ -211849,8 +211904,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1136309e0e4930840926ed7007bb2f24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HouseCompassUI
-  houseTarget: {fileID: 15915735}
-  mainCamera: {fileID: 1560979847}
 --- !u!114 &1554676374
 MonoBehaviour:
   m_ObjectHideFlags: 0

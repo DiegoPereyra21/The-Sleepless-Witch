@@ -1,0 +1,63 @@
+/* Aviso de Sí / No de la cama. Mismo panel violeta con marco que el resto del HUD
+   y botones como los del menú de pausa */
+.sleep-prompt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.sleep-prompt__panel {
+    width: 1000px;
+    padding: 54px 64px 56px 64px;
+    align-items: center;
+    background-color: rgba(28, 12, 38, 0.95);
+    border-radius: 18px;
+}
+
+.sleep-prompt__text {
+    margin-bottom: 48px;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/JimNightshade-Regular.ttf?fileID=12800000&guid=18f4c9b27a364ec4582c28b0363973e9&type=3#JimNightshade-Regular");
+    font-size: 58px;
+    color: rgb(255, 238, 200);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(220, 180, 90, 0.35);
+}
+
+.sleep-prompt__buttons {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.sleep-prompt__button {
+    width: 280px;
+    height: 88px;
+    margin: 0 24px;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/JimNightshade-Regular.ttf?fileID=12800000&guid=18f4c9b27a364ec4582c28b0363973e9&type=3#JimNightshade-Regular");
+    font-size: 60px;
+    color: rgb(238, 226, 205);
+    background-color: rgba(61, 43, 82, 0.38);
+    border-width: 0.5px;
+    border-color: rgba(190, 165, 220, 0.55);
+    border-radius: 12px;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(255, 235, 210, 0.35);
+    transition-property: scale, color, background-color, border-color;
+    transition-duration: 0.18s;
+    transition-timing-function: ease-in-out;
+}
+
+.sleep-prompt__button:hover {
+    scale: 1.05 1.05;
+    color: rgb(255, 241, 190);
+    background-color: rgba(104, 70, 135, 0.52);
+    border-color: rgba(220, 190, 255, 0.9);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgba(255, 220, 160, 0.75);
+}

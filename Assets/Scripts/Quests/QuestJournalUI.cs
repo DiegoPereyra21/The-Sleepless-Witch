@@ -80,7 +80,7 @@ public class QuestJournalUI : MonoBehaviour
 
         bool isOutside = GameProgressManager.Instance.IsOutside;
         PotionData sleepPotion = GameDatabase.Instance.SleepPotion;
-        bool showSleepPotion = GameProgressManager.Instance.SleepIngredientObtained && sleepPotion != null;
+        bool showSleepPotion = sleepPotion != null && QuestRequirements.GetSleepPotionToBrew() != null;
 
         List<QuestData> uncovered = QuestRequirements.GetUncoveredQuests(questManager);
         Dictionary<ItemData, int> remaining = new Dictionary<ItemData, int>();
@@ -98,13 +98,14 @@ public class QuestJournalUI : MonoBehaviour
         }
 
         if (showSleepPotion)
-            scrollView.Add(BuildSleepPotionCard(sleepPotion));
+            scrollView.Add(BuildSleepPotionCard(sleepPotion, isOutside, remaining));
 
         int totalCount = questManager.ActiveQuests.Count + (showSleepPotion ? 1 : 0);
         titleLabel.text = totalCount > 0 ? $"Diario de objetivos ({totalCount})" : "Diario de objetivos";
     }
 
-    private VisualElement BuildSleepPotionCard(PotionData sleepPotion)
+    // Adentro muestra la receta; afuera, lo que falta juntar, igual que en los pedidos
+    private VisualElement BuildSleepPotionCard(PotionData sleepPotion, bool isOutside, Dictionary<ItemData, int> remaining)
     {
         VisualElement card = questCardTemplate.Instantiate();
 
@@ -112,6 +113,15 @@ public class QuestJournalUI : MonoBehaviour
         card.Q<Label>("MissionName").text = sleepPotion.DisplayName;
 
         VisualElement rowsContainer = card.Q<VisualElement>("RowsContainer");
+
+        if (isOutside)
+        {
+            foreach (KeyValuePair<ItemData, int> pair in QuestRequirements.GetItemTotals(sleepPotion))
+                rowsContainer.Add(BuildGatherRow(pair.Key, pair.Value, false, remaining));
+
+            return card;
+        }
+
         foreach (PotionIngredient ingredient in sleepPotion.Ingredients)
         {
             if (ingredient != null && ingredient.Item != null)

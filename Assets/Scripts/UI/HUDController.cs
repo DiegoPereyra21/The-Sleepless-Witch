@@ -177,9 +177,12 @@ public class HUDController : MonoBehaviour
         if (database != null && database.SleepPotion != null && storage.HasCraftedPotion(database.SleepPotion))
             return Objective.Rest;
 
-        bool missingMaterials = uncovered.Count > 0 && !QuestRequirements.HasAllMaterials(questManager, inventory);
+        // Con el ojo de leprechaun en la mano, la poción del sueño pesado también hay que juntarla y prepararla
+        bool brewingSleep = QuestRequirements.GetSleepPotionToBrew() != null;
+        bool anythingToBrew = uncovered.Count > 0 || brewingSleep;
+        bool missingMaterials = anythingToBrew && !QuestRequirements.HasAllMaterials(questManager, inventory);
 
-        if (isOutside && uncovered.Count > 0)
+        if (isOutside && anythingToBrew)
             return missingMaterials ? Objective.Gather : Objective.GoHome;
 
         if (mailbox != null && mailbox.DeliverableCount > 0) return Objective.Deliver;
@@ -187,7 +190,7 @@ public class HUDController : MonoBehaviour
         if (storage.PotionToPack != null) return Objective.Pack;
         if (uncovered.Count > 0) return Objective.Gather;
 
-        if (progress.SleepIngredientObtained) return Objective.BrewSleepPotion;
+        if (brewingSleep) return missingMaterials ? Objective.Gather : Objective.BrewSleepPotion;
 
         if (mailbox != null && mailbox.RemainingCount > 0 && !questManager.IsAtCapacity())
             return Objective.CheckMailbox;
@@ -300,9 +303,16 @@ public class HUDController : MonoBehaviour
             // Lo ya recolectado se reparte entre las quests en orden, como en el diario
             Dictionary<ItemData, int> remaining = new Dictionary<ItemData, int>();
 
+            List<PotionData> potions = new List<PotionData>();
             foreach (QuestData quest in uncovered)
+                potions.Add(quest.Potion);
+
+            PotionData sleepPotion = QuestRequirements.GetSleepPotionToBrew();
+            if (sleepPotion != null) potions.Add(sleepPotion);
+
+            foreach (PotionData potion in potions)
             {
-                foreach (KeyValuePair<ItemData, int> pair in QuestRequirements.GetItemTotals(quest.Potion))
+                foreach (KeyValuePair<ItemData, int> pair in QuestRequirements.GetItemTotals(potion))
                 {
                     if (!remaining.ContainsKey(pair.Key))
                         remaining[pair.Key] = QuestRequirements.GetOwned(pair.Key, inventory);

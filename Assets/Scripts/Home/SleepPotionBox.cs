@@ -46,6 +46,14 @@ public class SleepPotionBox : TriggerInteractable
             progress.MarkSleepIngredientObtained();
             progress.Save();
 
+            // Desde ahora la única receta que importa es la de la poción de sueño
+            QuestManager quests = FindFirstObjectByType<QuestManager>();
+            if (quests != null)
+            {
+                quests.DropUnfinishedQuests();
+                quests.Save();
+            }
+
             DialogueUI.Instance.ShowMessage("Ofelia", "Toma el ingrediente espacial y crea la pocion de sueño profundo con el.");
             return;
         }

@@ -123,6 +123,19 @@ public class QuestManager : MonoBehaviour
         public List<string> pendingDeliveryIds = new List<string>();
     }
 
+    // Con el ojo de leprechaun lo único que importa es la poción del sueño:
+    // los pedidos que todavía no se prepararon se descartan. Los ya hechos o empaquetados se entregan igual
+    public void DropUnfinishedQuests()
+    {
+        List<QuestData> unfinished = QuestRequirements.GetUncoveredQuests(this);
+        if (unfinished.Count == 0) return;
+
+        foreach (QuestData quest in unfinished)
+            activeQuests.Remove(quest);
+
+        OnQuestsChanged?.Invoke();
+    }
+
     public void ClearAllActiveQuests()
     {
         if (activeQuests.Count == 0) return;

@@ -24,6 +24,19 @@ public static class QuestRequirements
         return result;
     }
 
+    // La del sueño pesado no es un pedido: cuenta una vez que Ofelia tiene el ojo de leprechaun y hasta que la prepara
+    public static PotionData GetSleepPotionToBrew()
+    {
+        GameProgressManager progress = GameProgressManager.Instance;
+        GameDatabase database = GameDatabase.Instance;
+        HomeStorage storage = HomeStorage.Instance;
+
+        if (progress == null || database == null || storage == null) return null;
+        if (!progress.SleepIngredientObtained || database.SleepPotion == null) return null;
+
+        return storage.HasCraftedPotion(database.SleepPotion) ? null : database.SleepPotion;
+    }
+
     // Total por ítem que pide una poción, sumando crudo y procesado, en el orden de la receta.
     public static List<KeyValuePair<ItemData, int>> GetItemTotals(PotionData potion)
     {
@@ -69,9 +82,16 @@ public static class QuestRequirements
     {
         Dictionary<ItemData, int> remaining = new Dictionary<ItemData, int>();
 
+        List<PotionData> potions = new List<PotionData>();
         foreach (QuestData quest in GetUncoveredQuests(questManager))
+            potions.Add(quest.Potion);
+
+        PotionData sleepPotion = GetSleepPotionToBrew();
+        if (sleepPotion != null) potions.Add(sleepPotion);
+
+        foreach (PotionData potion in potions)
         {
-            foreach (KeyValuePair<ItemData, int> pair in GetItemTotals(quest.Potion))
+            foreach (KeyValuePair<ItemData, int> pair in GetItemTotals(potion))
             {
                 if (!remaining.ContainsKey(pair.Key))
                     remaining[pair.Key] = GetOwned(pair.Key, inventory);

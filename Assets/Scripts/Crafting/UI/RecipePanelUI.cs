@@ -150,18 +150,7 @@ public class RecipePanelUI : MonoBehaviour, ICraftingPart
         AddIngredients(potions[index]);
     }
 
-    // La del sueño pesado no es un pedido: aparece cuando Ofelia ya tiene el ojo de leprechaun
-    private static PotionData SleepPotionToBrew()
-    {
-        GameProgressManager progress = GameProgressManager.Instance;
-        GameDatabase database = GameDatabase.Instance;
-        HomeStorage storage = HomeStorage.Instance;
-
-        if (progress == null || database == null || storage == null) return null;
-        if (!progress.SleepIngredientObtained || database.SleepPotion == null) return null;
-
-        return storage.HasCraftedPotion(database.SleepPotion) ? null : database.SleepPotion;
-    }
+    private static PotionData SleepPotionToBrew() => QuestRequirements.GetSleepPotionToBrew();
 
     private void AddIngredients(PotionData potion)
     {

@@ -241,6 +241,8 @@ public class DayTransition : MonoBehaviour
         transitionCoroutine = null;
     }
 
+    public void HideHud() => SetHudVisible(false);
+
     // Durante las transiciones se esconde todo el HUD: el principal y los atajos
     private void SetHudVisible(bool visible)
     {
