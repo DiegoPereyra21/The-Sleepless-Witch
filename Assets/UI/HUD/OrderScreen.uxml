@@ -1,0 +1,30 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/HUD/OrderScreen.uss?fileID=7433441132597879392&amp;guid=b96ada0af3544554786bcbd1a6bccae0&amp;type=3#OrderScreen"/>
+    <ui:VisualElement name="OrderScreen" class="order-screen">
+        <ui:VisualElement name="LetterPanel" class="letter-panel">
+            <ui:VisualElement name="RibbonDecoration" class="ribbon-decoration" style="background-color: rgb(0, 0, 0);"/>
+            <ui:VisualElement name="Header" class="header" style="display: none;">
+                <ui:Label name="OrderTitle" text="Pedido" class="order-title"/>
+                <ui:VisualElement name="TitleDecoration" class="title-decoration"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="LetterContent" class="letter-content">
+                <ui:VisualElement name="MessageSection" class="message-section">
+                    <ui:Label name="Greeting" text="Querida bruja:" class="greeting" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-BoldItalic.ttf?fileID=12800000&amp;guid=09cc822d55cbe4142a16d78b0b6d1f52&amp;type=3#CormorantGaramond-BoldItalic&quot;); font-size: 60px;"/>
+                    <ui:Label name="MessageText" text="Aquí irá el mensaje del remitente..." class="message-text" style="font-size: 40px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBold.ttf?fileID=12800000&amp;guid=5030da6fe0764a3459e58821940ef7d6&amp;type=3#CormorantGaramond-SemiBold&quot;);"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="PortraitFrame" class="portrait-frame" style="height: 286px; top: 15px; right: 31px; width: 260px;">
+                    <ui:Image name="PortraitImage" class="portrait-image" style="width: 245px; background-image: resource(&quot;Icons/retrato_placeholder&quot;); -unity-background-scale-mode: scale-to-fit; height: 271px;"/>
+                    <ui:VisualElement name="PortraitTape" class="portrait-tape" style="height: 33px; top: -15px; width: 143px; left: 53px;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="HerbDecoration" class="herb-decoration" style="top: 322px; left: 20px;"/>
+            <ui:VisualElement name="Fingerprint" class="fingerprint" style="bottom: 258px; right: 140px; height: 206px; width: 224px; background-color: rgba(245, 245, 245, 0.475); border-top-left-radius: 100px; border-top-right-radius: 100px; border-bottom-right-radius: 100px; border-bottom-left-radius: 100px; background-size: 200% 200%; -unity-background-scale-mode: stretch-to-fill;">
+                <ui:Image name="FingerprintImage" class="fingerprint-image" style="height: 190px; width: 167px; background-image: resource(&quot;Icons/icono_plgar&quot;); background-color: rgba(255, 255, 255, 0); right: 6px;"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="ActionContainer" class="action-container">
+                <ui:Button name="AcceptOrderButton" text="✓  Aceptar pedido" class="action-button accept-button" style="background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); height: 85px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBold.ttf?fileID=12800000&amp;guid=5030da6fe0764a3459e58821940ef7d6&amp;type=3#CormorantGaramond-SemiBold&quot;); font-size: 30px;"/>
+                <ui:Button name="RejectOrderButton" text="✕  Rechazar pedido" class="action-button reject-button" style="background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); height: 85px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBold.ttf?fileID=12800000&amp;guid=5030da6fe0764a3459e58821940ef7d6&amp;type=3#CormorantGaramond-SemiBold&quot;); font-size: 30px;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

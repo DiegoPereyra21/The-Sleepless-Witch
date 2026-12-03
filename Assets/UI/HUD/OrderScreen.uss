@@ -1,0 +1,188 @@
+
+.order-screen {
+    width: 100%;
+    height: 100%;
+    flex-grow: 1;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(20, 16, 28, 0.65);
+}
+
+.letter-panel {
+    width: 82%;
+    height: 84%;
+    min-width: 500px;
+    min-height: 400px;
+    position: relative;
+    flex-direction: column;
+    padding: 24px 5% 3% 5%;
+    background-color: rgb(224, 190, 145);
+    border-width: 3px;
+    border-color: rgb(91, 48, 37);
+}
+
+.header {
+    width: 100%;
+    height: 16%;
+    align-items: center;
+    justify-content: center;
+}
+
+.order-title {
+    font-size: 36px;
+    color: rgb(55, 25, 31);
+    -unity-font-style: bold;
+}
+
+.title-decoration {
+    width: 28%;
+    height: 2px;
+    margin-top: 8px;
+    background-color: rgb(91, 48, 37);
+}
+
+.letter-content {
+    flex-grow: 1;
+    width: 100%;
+    position: relative;
+    padding-top: 20px;
+}
+
+.message-section {
+    width: 100%;
+    height: 100%;
+    padding-right: 30%;
+}
+
+.greeting {
+    font-size: 28px;
+    color: rgb(55, 25, 31);
+    margin-bottom: 20px;
+}
+
+.message-text {
+    font-size: 18px;
+    color: rgb(65, 42, 35);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.portrait-frame {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 25%;
+    height: 35%;
+    padding: 6px;
+    background-color: rgb(193, 156, 117);
+    border-width: 2px;
+    border-color: rgb(91, 48, 37);
+}
+
+.portrait-image {
+    width: 100%;
+    height: 100%;
+    background-color: rgb(160, 137, 116);
+}
+
+.portrait-tape {
+    position: absolute;
+    top: -8px;
+    left: 30%;
+    width: 40%;
+    height: 16px;
+    background-color: rgba(219, 197, 155, 0.9);
+}
+
+.ribbon-decoration {
+    position: absolute;
+    top: 2%;
+    left: 2%;
+    width: 45px;
+    height: 45px;
+    background-color: rgb(105, 38, 48);
+    border-radius: 50%;
+}
+
+.herb-decoration {
+    position: absolute;
+    left: 2%;
+    top: 25%;
+    width: 35px;
+    height: 30%;
+    background-color: rgba(105, 77, 91, 0.35);
+}
+
+.moon-seal {
+    position: absolute;
+    left: 5%;
+    bottom: 22%;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border-width: 2px;
+    border-color: rgba(116, 81, 66, 0.5);
+}
+
+.fingerprint {
+    position: absolute;
+    right: 10%;
+    bottom: 22%;
+    width: 65px;
+    height: 85px;
+    justify-content: center;
+    align-items: center;
+}
+
+.fingerprint-image {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(117, 35, 39, 0.18);
+}
+
+.action-container {
+    width: 100%;
+    height: 14%;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.action-button {
+    width: 44%;
+    height: 65px;
+    margin-left: 8px;
+    margin-right: 8px;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    -unity-font-style: bold;
+    border-width: 2px;
+    border-radius: 5px;
+}
+
+.accept-button {
+    background-color: rgb(76, 48, 83);
+    color: rgb(244, 216, 168);
+    border-color: rgb(129, 91, 104);
+}
+
+.reject-button {
+    background-color: rgb(100, 43, 47);
+    color: rgb(244, 216, 168);
+    border-color: rgb(145, 82, 72);
+}
+
+.accept-button:hover {
+    background-color: rgb(99, 65, 108);
+}
+
+.reject-button:hover {
+    background-color: rgb(125, 53, 56);
+}
+
+.accept-button:active,
+.reject-button:active {
+    scale: 0.98 0.98;
+}
