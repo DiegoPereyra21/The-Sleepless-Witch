@@ -18,11 +18,11 @@ MonoBehaviour:
   image: {fileID: 0}
   model: {fileID: 0}
   ingredients:
-  - item: {fileID: 11400000, guid: f80b318ae5282834ab04b0f725614fc9, type: 2}
+  - item: {fileID: 11400000, guid: a8e0b8ff55d9e914ea7e09c204f903ac, type: 2}
     state: 0
-    amount: 3
-  - item: {fileID: 11400000, guid: c9be85a1e97fb7048984aa2f5849034f, type: 2}
-    state: 1
+    amount: 2
+  - item: {fileID: 11400000, guid: 92abb7ebae28c1f4a92111fea5d0a941, type: 2}
+    state: 0
     amount: 1
   - item: {fileID: 11400000, guid: ed085998d2c65804d8e1a37831b36fae, type: 2}
     state: 1

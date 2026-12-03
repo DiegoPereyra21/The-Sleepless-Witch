@@ -27,4 +27,4 @@ MonoBehaviour:
     amount: 1
   - item: {fileID: 11400000, guid: c9be85a1e97fb7048984aa2f5849034f, type: 2}
     state: 1
-    amount: 3
+    amount: 2
