@@ -23,10 +23,10 @@ MonoBehaviour:
     state: 1
     amount: 3
   - item: {fileID: 11400000, guid: f80b318ae5282834ab04b0f725614fc9, type: 2}
-    state: 1
-    amount: 1
+    state: 0
+    amount: 2
   - item: {fileID: 11400000, guid: ed085998d2c65804d8e1a37831b36fae, type: 2}
-    state: 1
+    state: 0
     amount: 2
   - item: {fileID: 11400000, guid: 3ddc0b359b13e7c43b560c21fe3b528c, type: 2}
     state: 1

@@ -20,11 +20,11 @@ MonoBehaviour:
   model: {fileID: 0}
   ingredients:
   - item: {fileID: 11400000, guid: f6ae417d5710f0e448489672d37a404a, type: 2}
-    state: 0
+    state: 1
     amount: 2
   - item: {fileID: 11400000, guid: 92abb7ebae28c1f4a92111fea5d0a941, type: 2}
     state: 1
-    amount: 3
+    amount: 1
   - item: {fileID: 11400000, guid: 3ddc0b359b13e7c43b560c21fe3b528c, type: 2}
     state: 1
-    amount: 1
+    amount: 3
