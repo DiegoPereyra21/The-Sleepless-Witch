@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Para seguir viciando a Brotato...
   villagerName: Cruijs
   potion: {fileID: 11400000, guid: 40833a3db79b044459627a5ccd9b5313, type: 2}
-  moneyReward: 10
+  moneyReward: 20
   availableDay: 4

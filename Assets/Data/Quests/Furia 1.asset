@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Solo me quedan un par de horas...
   villagerName: Furia Firewrath
   potion: {fileID: 11400000, guid: e3cf01db7f6870346b2393e4daabacc7, type: 2}
-  moneyReward: 10
+  moneyReward: 20
   availableDay: 4

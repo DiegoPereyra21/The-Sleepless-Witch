@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: No debi tomar tanto cafe...
   villagerName: Diego Thunderhand
   potion: {fileID: 11400000, guid: 87f9f695e80fedd40b6dfdff621d5abc, type: 2}
-  moneyReward: 10
+  moneyReward: 20
   availableDay: 4

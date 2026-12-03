@@ -2245,6 +2245,30 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 7790794119668186660, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 148.61
+      objectReference: {fileID: 0}
+    - target: {fileID: 7790794119668186660, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 148.61
+      objectReference: {fileID: 0}
+    - target: {fileID: 7790794119668186660, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 148.60997
+      objectReference: {fileID: 0}
+    - target: {fileID: 7790794119668186660, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1132.139
+      objectReference: {fileID: 0}
+    - target: {fileID: 7790794119668186660, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.446
+      objectReference: {fileID: 0}
+    - target: {fileID: 7790794119668186660, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 858.074
+      objectReference: {fileID: 0}
     - target: {fileID: 7954261111289524959, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
@@ -64398,8 +64422,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PondFrogColony
   frogPrefab: {fileID: 6415107558135632760, guid: 0efb8aeb6d2e376458cd9dc641de1037, type: 3}
   frogCount: 5
-  sizeVariation: {x: 1.7, y: 2.5}
-  startInWater: 1
+  sizeVariation: {x: 3.5, y: 4.5}
+  startInWater: 0.9
   shoreWidth: 6
   minWaterDepth: 0.2
   maxBankHeight: 1.2
@@ -130679,8 +130703,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PondFrogColony
   frogPrefab: {fileID: 6415107558135632760, guid: 0efb8aeb6d2e376458cd9dc641de1037, type: 3}
   frogCount: 6
-  sizeVariation: {x: 1.7, y: 2.5}
-  startInWater: 1
+  sizeVariation: {x: 3.5, y: 4.5}
+  startInWater: 0.9
   shoreWidth: 6
   minWaterDepth: 0.2
   maxBankHeight: 1.2
@@ -151830,8 +151854,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PondFrogColony
   frogPrefab: {fileID: 6415107558135632760, guid: 0efb8aeb6d2e376458cd9dc641de1037, type: 3}
   frogCount: 5
-  sizeVariation: {x: 1.7, y: 2.5}
-  startInWater: 1
+  sizeVariation: {x: 3.5, y: 4.5}
+  startInWater: 0.9
   shoreWidth: 6
   minWaterDepth: 0.2
   maxBankHeight: 1.2
@@ -254735,6 +254759,46 @@ PrefabInstance:
     - target: {fileID: 6495485575689283, guid: 30d89a6abb7382b4fbe12fd551d1f3e2, type: 3}
       propertyPath: m_Name
       value: Carteles_Bosque
+      objectReference: {fileID: 0}
+    - target: {fileID: 3634099842446951760, guid: 30d89a6abb7382b4fbe12fd551d1f3e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.67
+      objectReference: {fileID: 0}
+    - target: {fileID: 3634099842446951760, guid: 30d89a6abb7382b4fbe12fd551d1f3e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 3634099842446951760, guid: 30d89a6abb7382b4fbe12fd551d1f3e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 3634099842446951760, guid: 30d89a6abb7382b4fbe12fd551d1f3e2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.95884687
+      objectReference: {fileID: 0}
+    - target: {fileID: 3634099842446951760, guid: 30d89a6abb7382b4fbe12fd551d1f3e2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.0015522778
+      objectReference: {fileID: 0}
+    - target: {fileID: 3634099842446951760, guid: 30d89a6abb7382b4fbe12fd551d1f3e2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.28365597
+      objectReference: {fileID: 0}
+    - target: {fileID: 3634099842446951760, guid: 30d89a6abb7382b4fbe12fd551d1f3e2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.0122309495
+      objectReference: {fileID: 0}
+    - target: {fileID: 3634099842446951760, guid: 30d89a6abb7382b4fbe12fd551d1f3e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0.227
+      objectReference: {fileID: 0}
+    - target: {fileID: 3634099842446951760, guid: 30d89a6abb7382b4fbe12fd551d1f3e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 32.957
+      objectReference: {fileID: 0}
+    - target: {fileID: 3634099842446951760, guid: 30d89a6abb7382b4fbe12fd551d1f3e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -1.394
       objectReference: {fileID: 0}
     - target: {fileID: 7156999124053168815, guid: 30d89a6abb7382b4fbe12fd551d1f3e2, type: 3}
       propertyPath: m_LocalPosition.x

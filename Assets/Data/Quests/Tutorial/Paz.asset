@@ -18,3 +18,4 @@ MonoBehaviour:
   potion: {fileID: 11400000, guid: dd571700381de75409de9e1618ae1f40, type: 2}
   moneyReward: 50
   availableDay: 1
+  tutorialOnly: 1

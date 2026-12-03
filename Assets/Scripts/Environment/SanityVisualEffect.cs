@@ -5,9 +5,8 @@ using UnityEngine.Rendering.Universal;
 public class SanityVisualEffect : MonoBehaviour
 {
     [SerializeField] private VolumeProfile profile;
-    [SerializeField] private int maxDay = 7;
 
-    [Header("Intensidad máxima de cada efecto (día 7) — mantener bajo para no molestar la visibilidad")]
+    [Header("Intensidad máxima de cada efecto (último día) — mantener bajo para no molestar la visibilidad")]
     [SerializeField] private float maxVignetteIntensity = 0.35f;
     [SerializeField] private float maxChromaticAberration = 0.3f;
     [SerializeField] private float maxFilmGrain = 0.4f;
@@ -42,7 +41,7 @@ public class SanityVisualEffect : MonoBehaviour
     private void Refresh()
     {
         int day = GameProgressManager.Instance.CurrentDay;
-        float t = Mathf.Clamp01(day / (float)maxDay);
+        float t = Mathf.Clamp01(day / (float)GameProgressManager.TotalDays);
 
         if (vignette != null)
         {

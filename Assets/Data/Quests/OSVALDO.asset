@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Lo de siempre...
   villagerName: OSVALDO
   potion: {fileID: 11400000, guid: a4bf350eee36b8e478e544628382159d, type: 2}
-  moneyReward: 25
-  availableDay: 7
+  moneyReward: 30
+  availableDay: 5

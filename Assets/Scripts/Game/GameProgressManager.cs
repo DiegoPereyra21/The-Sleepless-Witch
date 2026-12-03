@@ -24,6 +24,9 @@ public class GameProgressManager : MonoBehaviour
     [SerializeField] private AK.Wwise.Event timeOfDayMusic;
 
 
+    // Duración de la partida: al dormir el último día sin la poción de sueño profundo se pierde
+    public const int TotalDays = 5;
+
     public int CurrentDay { get; private set; } = 1;
     public int Money { get; private set; }
     public float NightTimeRemaining { get; private set; }
@@ -43,7 +46,6 @@ public class GameProgressManager : MonoBehaviour
     private bool musicStarted;
 
 
-    public bool SleepIngredientPurchased { get; private set; }
     public bool SleepIngredientObtained { get; private set; }
 
     public bool TrySpendMoney(int amount)
@@ -53,17 +55,8 @@ public class GameProgressManager : MonoBehaviour
         return true;
     }
 
-    public int SleepIngredientPurchaseDay { get; private set; }
-
-    public void MarkSleepIngredientPurchased()
-    {
-        SleepIngredientPurchased = true;
-        SleepIngredientPurchaseDay = CurrentDay;
-    }
-
     public void MarkSleepIngredientObtained()
     {
-        SleepIngredientPurchased = false;
         SleepIngredientObtained = true;
     }
 
@@ -89,6 +82,16 @@ public class GameProgressManager : MonoBehaviour
     public void RequestWelcomeFade()
     {
         pendingWelcomeFade = true;
+    }
+
+    // Solo una partida nueva abre con la pantalla negra que cuenta la historia
+    private bool pendingStoryIntro;
+
+    public bool ConsumeStoryIntro()
+    {
+        if (!pendingStoryIntro) return false;
+        pendingStoryIntro = false;
+        return true;
     }
 
     public bool ConsumeWelcomeFade()
@@ -231,9 +234,8 @@ public class GameProgressManager : MonoBehaviour
     {
         CurrentDay = 1;
         Money = 0;
-        SleepIngredientPurchased = false;
         SleepIngredientObtained = false;
-        SleepIngredientPurchaseDay = 0;
+        pendingStoryIntro = !TutorialModeFlag.IsActive;
         RequestWelcomeFade();
         StartNight();
         Save();
@@ -272,9 +274,7 @@ public class GameProgressManager : MonoBehaviour
             isDay = !IsNightActive,
             nightTimeRemaining = NightTimeRemaining,
             dayTimeRemaining = DayTimeRemaining,
-            sleepIngredientPurchased = SleepIngredientPurchased,
-            sleepIngredientObtained = SleepIngredientObtained,
-            sleepIngredientPurchaseDay = SleepIngredientPurchaseDay
+            sleepIngredientObtained = SleepIngredientObtained
         };
         string json = JsonUtility.ToJson(data);
 
@@ -288,6 +288,8 @@ public class GameProgressManager : MonoBehaviour
 
     public void Load()
     {
+        pendingStoryIntro = false;
+
         if (!PlayerPrefs.HasKey(SaveKey))
         {
             CurrentDay = 1;
@@ -308,9 +310,11 @@ public class GameProgressManager : MonoBehaviour
         // Las partidas viejas no guardaban el tiempo: arrancan con la noche entera
         NightTimeRemaining = data.isDay ? 0f : data.nightTimeRemaining > 0f ? data.nightTimeRemaining : nightDuration;
         DayTimeRemaining = data.dayTimeRemaining;
-        SleepIngredientPurchased = data.sleepIngredientPurchased;
         SleepIngredientObtained = data.sleepIngredientObtained;
-        SleepIngredientPurchaseDay = data.sleepIngredientPurchaseDay;
+
+        // Las partidas viejas pagaban el ojo y lo recibían al día siguiente: se devuelve lo pagado
+        if (data.sleepIngredientPurchased && !data.sleepIngredientObtained)
+            Money += SleepPotionBox.DefaultCost;
 
         Debug.Log($"[GameProgressManager] Cargado: {json}");
     }
@@ -341,9 +345,8 @@ public class GameProgressManager : MonoBehaviour
         public bool isDay;
         public float nightTimeRemaining;
         public float dayTimeRemaining;
-        public bool sleepIngredientPurchased;
+        public bool sleepIngredientPurchased; //solo se lee, de partidas viejas
         public bool sleepIngredientObtained;
-        public int sleepIngredientPurchaseDay;
     }
     //fix no dejaba recolectar objetos 
     public void ResumeNight()
