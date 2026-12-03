@@ -212766,19 +212766,27 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2149129866516625040, guid: 2878466422381f64ca311bce8d84e78b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1860014187}
   m_SourcePrefab: {fileID: 100100000, guid: 2878466422381f64ca311bce8d84e78b, type: 3}
 --- !u!114 &1560979842 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2958465881943343924, guid: 2878466422381f64ca311bce8d84e78b, type: 3}
   m_PrefabInstance: {fileID: 1560979841}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1560979843}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 461297416409bcd449b25695f837764c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraTransition
+--- !u!1 &1560979843 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2149129866516625040, guid: 2878466422381f64ca311bce8d84e78b, type: 3}
+  m_PrefabInstance: {fileID: 1560979841}
+  m_PrefabAsset: {fileID: 0}
 --- !u!20 &1560979847 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 4138654538697430699, guid: 2878466422381f64ca311bce8d84e78b, type: 3}
@@ -252977,12 +252985,25 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2856415725806157216, guid: 2878466422381f64ca311bce8d84e78b, type: 3}
   m_PrefabInstance: {fileID: 1560979841}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1560979843}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBrain
+--- !u!114 &1860014187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1560979843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3569a162a2b18ec4f880acf57c52a935, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScreenshotManager
+  resolutionMultiplier: 2
 --- !u!1 &1860808104
 GameObject:
   m_ObjectHideFlags: 0
