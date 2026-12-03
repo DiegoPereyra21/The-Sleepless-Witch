@@ -38,9 +38,15 @@ public class DayTransition : MonoBehaviour
 
     private VisualElement inventoryItemContainer;
 
+    private static DayTransition current;
+
     private Coroutine transitionCoroutine;
     private float previousTimeScale;
     private bool hasTriggered;
+    private bool endingPlaying;
+
+    // Mientras corre una transición o un final, el tiempo lo maneja esta clase: la pausa no debe tocarlo
+    public static bool IsBusy => current != null && (current.transitionCoroutine != null || current.endingPlaying);
 
     private Label moneyValue;
     private Label inventoryValue;
@@ -48,6 +54,7 @@ public class DayTransition : MonoBehaviour
 
     private void Awake()
     {
+        current = this;
         uiDocument = GetComponent<UIDocument>();
 
         VisualElement root = uiDocument.rootVisualElement;
@@ -267,7 +274,7 @@ public class DayTransition : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(3f);
 
-        while (!AnyInputPressed())
+        while (PauseMenu.IsPaused || !AnyInputPressed())
             yield return null;
 
         // El día 1 pausa por su cuenta: se suelta la pausa de acá para que no recuerde un tiempo detenido
@@ -327,12 +334,16 @@ public class DayTransition : MonoBehaviour
 
     private void PauseGame()
     {
-        previousTimeScale = Time.timeScale;
+        // Si el tiempo ya estaba detenido (menú de pausa) no se recuerda ese 0: se volvería a trabar al terminar
+        previousTimeScale = Time.timeScale > 0f ? Time.timeScale : 1f;
         Time.timeScale = 0f;
     }
 
     private void ResumeGame()
     {
+        // Con el menú de pausa abierto el tiempo sigue detenido; el menú lo suelta al reanudar
+        if (PauseMenu.IsPaused) return;
+
         Time.timeScale = previousTimeScale;
     }
 
@@ -371,6 +382,7 @@ public class DayTransition : MonoBehaviour
 
     private IEnumerator PlayWinEndingRoutine()
     {
+        endingPlaying = true;
         PauseGame();
 
         SetHudVisible(false);
@@ -420,6 +432,7 @@ public class DayTransition : MonoBehaviour
 
     private IEnumerator PlayLoseEndingRoutine()
     {
+        endingPlaying = true;
         PauseGame();
 
         SetHudVisible(false);

@@ -228,17 +228,17 @@
     position: absolute;
     flex-direction: row;
     align-items: center;
-    max-width: 196px;
     translate: -50% 0;
-    padding: 0 22px 0 12px;
+    padding: 0 22px 0 8px;
     background-color: rgba(36, 14, 56, 0.88);
 }
 
 .chip__count {
-    min-width: 36px;
-    margin: 0 8px 0 0;
-    padding: 0 6px;
-    font-size: 24px;
+    flex-shrink: 0;
+    min-width: 30px;
+    margin: 0 7px 0 0;
+    padding: 0 5px;
+    font-size: 20px;
     color: rgb(36, 14, 56);
     background-color: rgb(255, 214, 74);
     border-radius: 18px;
@@ -247,12 +247,12 @@
 }
 
 .chip__name {
-    flex-shrink: 1;
+    flex-shrink: 0;
     margin: 0;
     padding: 0;
-    font-size: 21px;
+    font-size: 19px;
     color: rgb(255, 238, 200);
-    white-space: normal;
+    white-space: nowrap;
     -unity-font-style: bold;
 }
 
