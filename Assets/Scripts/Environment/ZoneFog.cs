@@ -45,6 +45,7 @@ public class ZoneFog : MonoBehaviour
     private void Start()
     {
         baseColor = RenderSettings.fogColor;
+        DayNightLighting.FogDrivenElsewhere = true;
         RenderSettings.fogDensity = forestDensity * densityScale;
         BakeGround();
         started = true;
@@ -103,7 +104,10 @@ public class ZoneFog : MonoBehaviour
         if (view == null) return;
 
         Vector3 eye = view.transform.position;
-        float density = forestDensity * densityScale;
+        // De día la bruma es más clara y ligera; el color de cada zona se mezcla sobre esa base
+        float dayDensity = DayNightLighting.Active ? DayNightLighting.FogDensityScale : 1f;
+        Color fogBase = DayNightLighting.Active ? DayNightLighting.FogColor : baseColor;
+        float density = forestDensity * densityScale * dayDensity;
         Color tint = Color.white;
 
         foreach (Zone zone in zones)
@@ -112,19 +116,20 @@ public class ZoneFog : MonoBehaviour
             float weight = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(zone.radius, zone.radius + zone.blend, distance));
             if (weight <= 0f) continue;
 
-            density = Mathf.Lerp(density, zone.density * densityScale, weight);
+            density = Mathf.Lerp(density, zone.density * densityScale * dayDensity, weight);
             tint = Color.Lerp(tint, zone.tint, weight);
         }
 
         float step = 1f - Mathf.Exp(-followSpeed * Time.deltaTime);
         RenderSettings.fogDensity = Mathf.Lerp(RenderSettings.fogDensity, density, step);
-        RenderSettings.fogColor = Color.Lerp(RenderSettings.fogColor, baseColor * tint, step);
+        RenderSettings.fogColor = Color.Lerp(RenderSettings.fogColor, fogBase * tint, step);
     }
 
     private void OnDisable()
     {
         if (!started) return;
 
+        DayNightLighting.FogDrivenElsewhere = false;
         RenderSettings.fogDensity = forestDensity * densityScale;
         RenderSettings.fogColor = baseColor;
     }
