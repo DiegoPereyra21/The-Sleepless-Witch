@@ -12,30 +12,30 @@
             </ui:VisualElement>
             <ui:ScrollView name="OrdersScrollView" vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden" class="orders-scroll-view" style="top: -44px;">
                 <ui:VisualElement name="OrderList" class="order-list">
-                    <ui:VisualElement name="OrderCard_01" class="order-card">
+                    <ui:VisualElement name="OrderCard_01" class="order-card" style="background-image: none; background-size: 99% 103%;">
                         <ui:VisualElement class="order-info" style="top: -21px; left: -18px;">
-                            <ui:Label name="OrderTitle" text="Example Order" class="order-title"/>
-                            <ui:Label name="OrderDescription" text="A short description of the order." class="order-description"/>
+                            <ui:Label name="OrderTitle" text="Example Order" class="order-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Regular.ttf?fileID=12800000&amp;guid=83fdf4e43437b5047af3fc8747253fbe&amp;type=3#CormorantGaramond-Regular&quot;); font-size: 30px;"/>
+                            <ui:Label name="OrderDescription" text="A short description of the order." class="order-description" style="font-size: 25px;"/>
                         </ui:VisualElement>
                         <ui:VisualElement class="order-actions">
-                            <ui:Button name="OpenRecipeButton" text="Receta" class="recipe-button" style="top: -31px; background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px;"/>
-                            <ui:VisualElement class="reward-container" style="bottom: -26px; right: -72px; width: 76px;">
+                            <ui:Button name="OpenRecipeButton" text="Receta" class="recipe-button" style="top: -31px; background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; font-size: 25px;"/>
+                            <ui:VisualElement class="reward-container" style="bottom: -26px; right: -72px; width: 76px; -unity-text-align: middle-left;">
                                 <ui:Image name="GoldIcon" class="gold-icon" style="background-image: resource(&quot;Icons/icono_moneda&quot;);"/>
-                                <ui:Label name="GoldAmount" text="10" class="gold-amount" style="margin-right: 2px; padding-left: 0; padding-right: 0;"/>
+                                <ui:Label name="GoldAmount" text="10" class="gold-amount" style="margin-right: 2px; padding-left: 0; padding-right: 0; font-size: 25px;"/>
                             </ui:VisualElement>
                         </ui:VisualElement>
-                        <ui:Button name="RemoveOrderButton" text="×" class="remove-order-button" style="width: 45px; right: -27px; height: 42px;"/>
+                        <ui:Button name="RemoveOrderButton" text="×" class="remove-order-button" style="width: 45px; right: -27px; height: 42px; font-size: 50px;"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:ScrollView>
         </ui:VisualElement>
-        <ui:VisualElement name="DeleteOrderPopup" class="popup-overlay hidden">
-            <ui:VisualElement name="PopupPanel" class="popup-panel">
-                <ui:Label name="PopupTitle" text="Delete Order?" class="popup-title"/>
-                <ui:Label name="PopupMessage" text="Are you sure you want to delete this order?" class="popup-message"/>
+        <ui:VisualElement name="DeleteOrderPopup" class="popup-overlay hidden" style="display: none; top: -2px; bottom: 4px; right: -2px; left: 3px;">
+            <ui:VisualElement name="PopupPanel" class="popup-panel" style="background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); border-top-left-radius: 65px; border-top-right-radius: 65px; border-bottom-right-radius: 71px; border-bottom-left-radius: 73px; background-size: 100% 106%;">
+                <ui:Label name="PopupTitle" text="Eliminar pedido" class="popup-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBold.ttf?fileID=12800000&amp;guid=5030da6fe0764a3459e58821940ef7d6&amp;type=3#CormorantGaramond-SemiBold&quot;); font-size: 30px; top: -4px;"/>
+                <ui:Label name="PopupMessage" text="Estas segura de que deseas eliminar este pedido? Esta accion no es reversible" class="popup-message" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Medium.ttf?fileID=12800000&amp;guid=6b232d406d079394c924e0b219b15cd8&amp;type=3#CormorantGaramond-Medium&quot;); font-size: 22px;"/>
                 <ui:VisualElement class="popup-actions">
-                    <ui:Button name="CancelDeleteButton" text="Cancel" class="popup-button cancel-button"/>
-                    <ui:Button name="ConfirmDeleteButton" text="Delete" class="popup-button confirm-button"/>
+                    <ui:Button name="CancelDeleteButton" text="Cancelar" class="popup-button cancel-button" style="background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); -unity-background-scale-mode: stretch-to-fill; border-top-left-radius: 20px; border-top-right-radius: 20px; border-bottom-right-radius: 24px; border-bottom-left-radius: 24px; background-size: 100% 102%; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-BoldItalic.ttf?fileID=12800000&amp;guid=09cc822d55cbe4142a16d78b0b6d1f52&amp;type=3#CormorantGaramond-BoldItalic&quot;); font-size: 22px;"/>
+                    <ui:Button name="ConfirmDeleteButton" text="Eliminar" class="popup-button confirm-button" style="border-top-left-radius: 19px; border-top-right-radius: 20px; border-bottom-right-radius: 24px; border-bottom-left-radius: 24px; -unity-background-scale-mode: stretch-to-fill; background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); background-size: 100% 103%; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-BoldItalic.ttf?fileID=12800000&amp;guid=09cc822d55cbe4142a16d78b0b6d1f52&amp;type=3#CormorantGaramond-BoldItalic&quot;); font-size: 22px;"/>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

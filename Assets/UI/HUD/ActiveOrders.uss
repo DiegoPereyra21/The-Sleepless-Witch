@@ -97,8 +97,11 @@
     align-items: center;
     justify-content: space-between;
     background-color: rgb(224, 190, 145);
+    
     border-width: 2px;
-    border-color: rgb(91, 48, 37);
+    border-color: rgb(177, 137, 75);
+    border-radius: 15px;
+
     overflow: visible;
 }
 
