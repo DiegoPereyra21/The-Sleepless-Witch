@@ -21,6 +21,8 @@ namespace Game.Collectibles
         [SerializeField] private LayerMask groundLayer;
         [SerializeField] private float raycastHeight = 50f;
         [SerializeField] private bool alignToTerrainNormal = false;
+        [Tooltip("No nace nada en pendientes más empinadas que esto (barrancos y paredes)")]
+        [SerializeField, Range(0f, 90f)] private float maxSlope = 40f;
         private int maxAttemptsPerItem = 30;
         [SerializeField] private List<SpawnEntry> entries = new List<SpawnEntry>();
         private readonly List<Vector3> spawnedPositions = new List<Vector3>();
@@ -33,7 +35,7 @@ namespace Game.Collectibles
 
                 for (int i = 0; i < entry.amount; i++)
                 {
-                    if (TryGetValidPosition(entry.isTree, out Vector3 pos, out Vector3 normal))
+                    if (TryGetValidPosition(entry, out Vector3 pos, out Vector3 normal))
                     {
                         spawnedPositions.Add(pos);
 
@@ -49,12 +51,14 @@ namespace Game.Collectibles
             }
         }
 
-        private bool TryGetValidPosition(bool isTree, out Vector3 result, out Vector3 normal)
+        private bool TryGetValidPosition(SpawnEntry entry, out Vector3 result, out Vector3 normal)
         {
             for (int attempt = 0; attempt < maxAttemptsPerItem; attempt++)
             {
                 if (!TryGetGroundPoint(out Vector3 candidate, out Vector3 candidateNormal)) continue;
-                if (SpawnBlocker.Blocks(candidate, isTree)) continue;
+                if (Vector3.Angle(candidateNormal, Vector3.up) > maxSlope) continue;
+                if (SpawnBlocker.Blocks(candidate, entry.isTree)) continue;
+                if (!SpawnRules.Allows(entry.prefab, candidate)) continue;
 
                 bool valid = true;
                 foreach (var pos in spawnedPositions)

@@ -16,32 +16,32 @@ public class CauldronView : MonoBehaviour, IPointerTarget, IDropTarget, ICraftin
     [Tooltip("Un lugar por ingrediente distinto, respecto de la boca. Se ocupan en este orden")]
     [SerializeField] private Vector3[] places =
     {
-        new Vector3(-1.9f, 0.05f, -0.3f),
-        new Vector3(1.9f, 0.05f, -0.3f),
-        new Vector3(-1.36f, 2.15f, -0.1f),
-        new Vector3(1.36f, 2.15f, -0.1f),
-        new Vector3(0f, 3.2f, -0.1f)
+        new Vector3(-1.1f, 0.45f, -0.1f),
+        new Vector3(1.1f, 0.45f, -0.1f),
+        new Vector3(-0.8f, 1.85f, -0.1f),
+        new Vector3(0.8f, 1.85f, -0.1f),
+        new Vector3(0f, 2.95f, -0.1f)
     };
 
     // Un lugar propio por cada tipo que entra (la escena puede traer una lista vieja con menos)
     private static readonly Vector3[] DefaultPlaces =
     {
-        new Vector3(-2.1f, 0.05f, -0.3f),
-        new Vector3(2.1f, 0.05f, -0.3f),
-        new Vector3(-1.9f, 2.2f, -0.1f),
-        new Vector3(1.9f, 2.2f, -0.1f),
-        new Vector3(0f, 3.2f, -0.1f)
+        new Vector3(-1.1f, 0.45f, -0.1f),
+        new Vector3(1.1f, 0.45f, -0.1f),
+        new Vector3(-0.8f, 1.85f, -0.1f),
+        new Vector3(0.8f, 1.85f, -0.1f),
+        new Vector3(0f, 2.95f, -0.1f)
     };
 
     private Vector3[] Places => places != null && places.Length >= CraftingService.MaxIngredientKinds ? places : DefaultPlaces;
-    [SerializeField, Min(0.05f)] private float itemSize = 1.3f;
+    [SerializeField, Min(0.05f)] private float itemSize = 1f;
     [SerializeField, Min(0f)] private float bobHeight = 0.08f;
     [SerializeField] private float bobSpeed = 1.6f;
     [SerializeField] private float swayAngle = 18f;
 
     [Header("Resplandor detrás de cada uno")]
     [SerializeField] private Color auraColor = new Color(0.72f, 0.55f, 1f, 0.6f);
-    [SerializeField, Min(0f)] private float auraSize = 2.2f;
+    [SerializeField, Min(0f)] private float auraSize = 1.55f;
 
     [Header("Al preparar")]
     [Tooltip("Cuánto más arriba de la boca pasan antes de hundirse")]
