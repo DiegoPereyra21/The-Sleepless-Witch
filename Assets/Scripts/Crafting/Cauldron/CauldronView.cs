@@ -48,6 +48,12 @@ public class CauldronView : MonoBehaviour, IPointerTarget, IDropTarget, ICraftin
     [SerializeField] private float diveHeight = 1.2f;
     [SerializeField] private float diveDepth = 0.5f;
 
+    [Header("Luz sobre los ingredientes")]
+    [Tooltip("Sin esto los hongos, las bayas y demás quedan oscuros junto al caldero")]
+    [SerializeField, Min(0f)] private float itemLightIntensity = 10f;
+    [SerializeField, Min(0f)] private float itemLightRange = 9f;
+    [SerializeField] private Vector3 itemLightPosition = new Vector3(0f, 1.6f, -3f);
+
     private readonly List<CauldronItem> items = new List<CauldronItem>();
     private CraftingService service;
     private Texture2D auraTexture;
@@ -72,6 +78,7 @@ public class CauldronView : MonoBehaviour, IPointerTarget, IDropTarget, ICraftin
     public void Bind(CraftingService craftingService)
     {
         service = craftingService;
+        CreateItemLight();
         service.Cauldron.OnChanged += Sync;
         Sync();
     }
@@ -162,6 +169,20 @@ public class CauldronView : MonoBehaviour, IPointerTarget, IDropTarget, ICraftin
         }
 
         if (items.Count == 0) IsSwallowing = false;
+    }
+
+    private void CreateItemLight()
+    {
+        if (itemLightIntensity <= 0f || contentRoot == null || contentRoot.Find("LuzIngredientes") != null) return;
+
+        Light light = new GameObject("LuzIngredientes") { layer = contentRoot.gameObject.layer }.AddComponent<Light>();
+        light.transform.SetParent(contentRoot, false);
+        light.transform.localPosition = itemLightPosition;
+        light.type = LightType.Point;
+        light.range = itemLightRange;
+        light.intensity = itemLightIntensity;
+        light.color = new Color(1f, 0.95f, 0.85f);
+        light.shadows = LightShadows.None;
     }
 
     private CauldronItem Find(ItemKey key)

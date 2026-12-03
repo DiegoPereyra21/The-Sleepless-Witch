@@ -300,8 +300,9 @@ public class HUDController : MonoBehaviour
 
         if (isOutside && objective == Objective.Gather)
         {
-            // Lo ya recolectado se reparte entre las quests en orden, como en el diario
-            Dictionary<ItemData, int> remaining = new Dictionary<ItemData, int>();
+            // Un solo renglon por ingrediente, sumando lo que piden todas las pociones pendientes
+            List<ItemData> order = new List<ItemData>();
+            Dictionary<ItemData, int> needed = new Dictionary<ItemData, int>();
 
             List<PotionData> potions = new List<PotionData>();
             foreach (QuestData quest in uncovered)
@@ -314,33 +315,41 @@ public class HUDController : MonoBehaviour
             {
                 foreach (KeyValuePair<ItemData, int> pair in QuestRequirements.GetItemTotals(potion))
                 {
-                    if (!remaining.ContainsKey(pair.Key))
-                        remaining[pair.Key] = QuestRequirements.GetOwned(pair.Key, inventory);
-
-                    int have = Mathf.Min(remaining[pair.Key], pair.Value);
-                    remaining[pair.Key] -= have;
-
-                    Label entry = new Label(pair.Key.DisplayName + "  " + have + "/" + pair.Value);
-                    entry.AddToClassList(EntryClass);
-                    entry.EnableInClassList(EntryDoneClass, have >= pair.Value);
-                    VisualElement line = new VisualElement();
-                    line.style.flexDirection = FlexDirection.Row;
-                    line.style.alignItems = Align.Center;
-
-                    Sprite icon = pair.Key.GetIcon(ItemState.Raw);
-                    if (icon != null)
+                    if (!needed.ContainsKey(pair.Key))
                     {
-                        Image image = new Image { sprite = icon, scaleMode = ScaleMode.ScaleToFit };
-                        image.style.width = 30;
-                        image.style.height = 30;
-                        image.style.flexShrink = 0;
-                        image.style.marginRight = 6;
-                        line.Add(image);
+                        needed[pair.Key] = 0;
+                        order.Add(pair.Key);
                     }
-
-                    line.Add(entry);
-                    ingredientItems.Add(line);
+                    needed[pair.Key] += pair.Value;
                 }
+            }
+
+            foreach (ItemData item in order)
+            {
+                int total = needed[item];
+                int have = Mathf.Min(QuestRequirements.GetOwned(item, inventory), total);
+
+                Label entry = new Label(item.DisplayName + "  " + have + "/" + total);
+                entry.AddToClassList(EntryClass);
+                entry.EnableInClassList(EntryDoneClass, have >= total);
+                VisualElement line = new VisualElement();
+                line.AddToClassList("ingredient-line");
+                line.style.flexDirection = FlexDirection.Row;
+                line.style.alignItems = Align.Center;
+
+                Sprite icon = item.GetIcon(ItemState.Raw);
+                if (icon != null)
+                {
+                    Image image = new Image { sprite = icon, scaleMode = ScaleMode.ScaleToFit };
+                    image.style.width = 30;
+                    image.style.height = 30;
+                    image.style.flexShrink = 0;
+                    image.style.marginRight = 6;
+                    line.Add(image);
+                }
+
+                line.Add(entry);
+                ingredientItems.Add(line);
             }
         }
 

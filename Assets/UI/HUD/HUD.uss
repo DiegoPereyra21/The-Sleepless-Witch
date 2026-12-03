@@ -157,7 +157,7 @@
     left: 25px;
     top: 100px;
     width: 340px;
-    max-height: 360px;
+    max-height: 640px;
     padding: 14px 18px 16px 18px;
     background-color: rgba(28, 12, 38, 0.93);
     border-radius: 18px;
@@ -180,6 +180,12 @@
 #IngredientListItems {
     flex-direction: column;
     width: 100%;
+}
+
+.ingredient-line {
+    flex-shrink: 0;
+    min-height: 40px;
+    margin-bottom: 6px;
 }
 
 .ingredient-entry--done {
