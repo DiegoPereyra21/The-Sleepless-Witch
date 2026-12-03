@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Por que comer variado...
   villagerName: Sebas Housen
   potion: {fileID: 11400000, guid: e43ce8b4cc37b2643b2ad55804656982, type: 2}
-  moneyReward: 10
+  moneyReward: 20
   availableDay: 3

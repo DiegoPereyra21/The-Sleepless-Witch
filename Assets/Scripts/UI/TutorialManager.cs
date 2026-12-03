@@ -215,14 +215,14 @@ public class TutorialManager : MonoBehaviour
         Show("Juntá todo antes de que amanezca: de día los ingredientes se marchitan.");
     }
 
-    // Aviso del grimorio (tecla J): sale una sola vez al juntar el primer ingrediente.
+    // Aviso del grimorio (tecla K): sale una sola vez al juntar el primer ingrediente.
     private void HandleInventoryChanged()
     {
         if (currentStep != Step.CollectItems || grimoireTipShown) return;
         if (inventory.TotalCount <= 0) return;
 
         grimoireTipShown = true;
-        Show("¿No conocés un ingrediente? Pulsá J y mirá la pestaña Compendio del grimorio.");
+        Show("¿No conocés un ingrediente? Pulsá K y mirá la pestaña Compendio del grimorio.");
     }
 
     // Entrar a la casa cierra la parte de afuera pase lo que pase (te saltees el buzón o no) —

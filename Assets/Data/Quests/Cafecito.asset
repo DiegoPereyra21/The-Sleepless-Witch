@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Animando la fiesta...
   villagerName: Cafecito
   potion: {fileID: 11400000, guid: 055851faf71ee9343860697131602862, type: 2}
-  moneyReward: 10
+  moneyReward: 20
   availableDay: 2

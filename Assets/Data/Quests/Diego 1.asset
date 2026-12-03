@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Solo un script mas...
   villagerName: Diego 1
   potion: {fileID: 11400000, guid: 4c242cf82da7203408bc81bf898560a5, type: 2}
-  moneyReward: 10
+  moneyReward: 20
   availableDay: 1

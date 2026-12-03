@@ -10,9 +10,14 @@ public class QuestData : GameDataAsset
     [SerializeField, Min(0)] private int moneyReward;
     [SerializeField, Min(1)] private int availableDay = 1;
 
+    [Header("Catálogo")]
+    [Tooltip("Las del tutorial solo salen en la escena del tutorial; las demás, solo en la partida.")]
+    [SerializeField] private bool tutorialOnly;
+
     public string VillagerName => villagerName;
     public string MissionName => DisplayName;
     public PotionData Potion => potion;
     public int MoneyReward => moneyReward;
     public int AvailableDay => availableDay;
+    public bool TutorialOnly => tutorialOnly;
 }

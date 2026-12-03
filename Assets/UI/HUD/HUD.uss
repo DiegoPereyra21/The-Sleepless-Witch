@@ -157,7 +157,7 @@
     left: 25px;
     top: 100px;
     width: 340px;
-    max-height: 640px;
+    max-height: 800px;
     padding: 14px 18px 16px 18px;
     background-color: rgba(28, 12, 38, 0.93);
     border-radius: 18px;
@@ -186,6 +186,64 @@
     flex-shrink: 0;
     min-height: 40px;
     margin-bottom: 6px;
+}
+
+#IngredientTabs {
+    position: absolute;
+    right: -52px;
+    top: 12px;
+}
+
+.ingredient-tab {
+    width: 46px;
+    height: 56px;
+    margin-bottom: 8px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(28, 12, 38, 0.8);
+    border-width: 3px;
+    border-left-width: 0;
+    border-color: rgba(220, 170, 120, 0.45);
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.ingredient-tab Label {
+    font-size: 30px;
+    -unity-font-style: bold;
+    color: rgba(255, 238, 200, 0.55);
+}
+
+.ingredient-tab--active {
+    background-color: rgba(72, 42, 98, 0.97);
+    border-color: rgb(255, 214, 74);
+    width: 54px;
+}
+
+.ingredient-tab--active Label {
+    color: rgb(255, 214, 74);
+}
+
+.ingredient-mission {
+    color: rgb(220, 170, 120);
+    font-size: 22px;
+    -unity-font-style: bold;
+    white-space: normal;
+    margin-top: 2px;
+    margin-bottom: 4px;
+}
+
+.ingredient-divider {
+    height: 2px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    background-color: rgba(220, 170, 120, 0.45);
+}
+
+.ingredient-entry--compact {
+    min-height: 30px;
+    padding: 3px 6px;
+    font-size: 21px;
 }
 
 .ingredient-entry--done {

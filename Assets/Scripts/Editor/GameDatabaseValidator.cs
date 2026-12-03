@@ -254,6 +254,9 @@ public class GameDatabaseValidator : IPreprocessBuildWithReport
         {
             if (quest == null) continue;
 
+            if (!quest.TutorialOnly && quest.AvailableDay > GameProgressManager.TotalDays)
+                result.Warning($"'{quest.name}' sale el día {quest.AvailableDay} pero la partida dura {GameProgressManager.TotalDays}.", quest);
+
             if (string.IsNullOrWhiteSpace(quest.VillagerName))
                 result.Warning($"'{quest.name}' no tiene aldeano.", quest);
 
@@ -263,6 +266,17 @@ public class GameDatabaseValidator : IPreprocessBuildWithReport
                 result.Error($"'{quest.name}': la poción '{quest.Potion.name}' no está en el GameDatabase.", quest);
             else if (quest.Potion == db.SleepPotion)
                 result.Warning($"'{quest.name}' pide la poción del sueño.", quest);
+        }
+
+        // El buzón arma su catálogo con estas quests: si falta alguna en la base, nunca sale
+        foreach (string guid in AssetDatabase.FindAssets("t:QuestData"))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            if (path.Contains("/Descartadas/")) continue; //guardadas a propósito, fuera del juego
+
+            QuestData asset = AssetDatabase.LoadAssetAtPath<QuestData>(path);
+            if (asset != null && !db.Quests.Contains(asset))
+                result.Warning($"La quest '{asset.name}' no está en el GameDatabase: el buzón no la va a ofrecer.", asset);
         }
     }
 

@@ -532,7 +532,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SanityVisualEffect
   profile: {fileID: 11400000, guid: ab09877e2e707104187f6f83e2f62510, type: 2}
-  maxDay: 7
   maxVignetteIntensity: 0.35
   maxChromaticAberration: 0.3
   maxFilmGrain: 0.4

@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Esto no pega...
   villagerName: Diego Thunderhand
   potion: {fileID: 11400000, guid: feb569f1568ed474094c77425c51c792, type: 2}
-  moneyReward: 10
+  moneyReward: 20
   availableDay: 2

@@ -53,28 +53,21 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8bb01ea19684c894badaf1de57b3eac1, type: 2}
   - {fileID: 11400000, guid: afaa90087d668ec4db2af9110726bc0b, type: 2}
   quests:
-  - {fileID: 11400000, guid: fb2b7e915d4134841ade079100e8da69, type: 2}
-  - {fileID: 11400000, guid: d8ed2b9b76cd31847a08f5e6c5e67baf, type: 2}
   - {fileID: 11400000, guid: 7b2b1de0503f5e24d9dc0abdb85a3262, type: 2}
   - {fileID: 11400000, guid: 8e5d93e362ecce243b65f3c825a35d52, type: 2}
   - {fileID: 11400000, guid: 1cc18421f7cb3294db902cef3138294a, type: 2}
   - {fileID: 11400000, guid: 12257750ceb7ee846a851a4bc4ed3195, type: 2}
   - {fileID: 11400000, guid: daf51394ce9268e4b9b26d67b669091a, type: 2}
-  - {fileID: 11400000, guid: e7326a2e864e46c49832f58ff8f8ebd8, type: 2}
   - {fileID: 11400000, guid: 438d0b273f8724941837f259cb007bc0, type: 2}
   - {fileID: 11400000, guid: cca473c29de1bef4292603db61d8e20e, type: 2}
   - {fileID: 11400000, guid: ecfc3f18212f9484483bfcbddb5da97b, type: 2}
   - {fileID: 11400000, guid: f5867c320e16f9c40ac914b405063040, type: 2}
   - {fileID: 11400000, guid: 6b07e57a21db35f48b56b11e2b888ec0, type: 2}
   - {fileID: 11400000, guid: 184b64800628097478c2a566ec14a587, type: 2}
-  - {fileID: 11400000, guid: 47a519459cd8c834aa5cd3224f763384, type: 2}
   - {fileID: 11400000, guid: 8f689824ee376654f872399de6b8c678, type: 2}
   - {fileID: 11400000, guid: 7a6329bae21658a42ac598bff304996f, type: 2}
-  - {fileID: 11400000, guid: 9ba8f14c9c1f580478ff8da2273b2906, type: 2}
   - {fileID: 11400000, guid: e9c5be2f962b8ac42ae149e58ac19a4b, type: 2}
-  - {fileID: 11400000, guid: a85c944a706c7bc4fbf953a381ed44cb, type: 2}
   - {fileID: 11400000, guid: 0ac66318b25f6af408c8b4c78d89a577, type: 2}
   - {fileID: 11400000, guid: c0ec2cbbb951dff438db49758d195352, type: 2}
-  - {fileID: 11400000, guid: b6ba64b35d10f454b95729d049a482a5, type: 2}
   sleepPotion: {fileID: 11400000, guid: d90363fa66aa45347969eba7cb297d30, type: 2}
   sleepIngredient: {fileID: 11400000, guid: 56576e2cd2da023429f14be9af9d1117, type: 2}

@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Vuela vuela...
   villagerName: Cafecito
   potion: {fileID: 11400000, guid: 3ce0a733d51ec4141b9fa6ff1fe724a1, type: 2}
-  moneyReward: 10
+  moneyReward: 20
   availableDay: 1

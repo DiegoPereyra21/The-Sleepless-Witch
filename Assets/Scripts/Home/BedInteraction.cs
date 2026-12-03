@@ -46,7 +46,7 @@ public class BedInteraction : TriggerInteractable
             return;
         }
 
-        if (GameProgressManager.Instance.CurrentDay >= 7)
+        if (GameProgressManager.Instance.CurrentDay >= GameProgressManager.TotalDays)
         {
             questManager.ProcessPendingDeliveries();
             questManager.Save();
@@ -76,7 +76,12 @@ public class BedInteraction : TriggerInteractable
 
     private void Start()
     {
-        if (GameProgressManager.Instance.ConsumeWelcomeFade())
-            dayTransition.PlayDayIntro(GameProgressManager.Instance.CurrentDay, GameProgressManager.Instance.Money);
+        GameProgressManager progress = GameProgressManager.Instance;
+        if (!progress.ConsumeWelcomeFade()) return;
+
+        if (progress.ConsumeStoryIntro())
+            dayTransition.PlayNewGameIntro(progress.CurrentDay, progress.Money);
+        else
+            dayTransition.PlayDayIntro(progress.CurrentDay, progress.Money);
     }
 }

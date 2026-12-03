@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Como sera vivir como un caracol?...
   villagerName: Cafecito
   potion: {fileID: 11400000, guid: a132fff7375e45344add3dd9123bc36f, type: 2}
-  moneyReward: 10
+  moneyReward: 20
   availableDay: 3

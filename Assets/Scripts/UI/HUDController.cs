@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 // Llena los paneles de HUD.uxml: objetivo, ingredientes por recoger, estado (canasto, sanidad, oro) y día del reloj.
@@ -11,7 +12,7 @@ public class HUDController : MonoBehaviour
 
     private enum Objective
     {
-        CheckMailbox, Gather, GoHome, Brew, Pack, Deliver, BrewSleepPotion, BuySpecial, CollectSpecial, Rest
+        CheckMailbox, Gather, GoHome, Brew, Pack, Deliver, BrewSleepPotion, BuySpecial, Rest
     }
 
     private const float ObjectivePollInterval = 0.5f;
@@ -50,6 +51,7 @@ public class HUDController : MonoBehaviour
         objectiveText = root.Q<Label>("ObjectiveText");
         ingredientPanel = root.Q<VisualElement>("IngredientPickupList");
         ingredientItems = root.Q<VisualElement>("IngredientListItems");
+        BuildIngredientTabs();
         dayLabel = root.Q<Label>("DayLabel");
 
         statusNames = new[] { root.Q<Label>("StatusName1"), root.Q<Label>("StatusName2"), root.Q<Label>("StatusName3") };
@@ -69,6 +71,21 @@ public class HUDController : MonoBehaviour
     }
 
     private void OnDisable() => Unsubscribe();
+
+    // C abre y cierra el listado de ingredientes por recolectar
+    private bool ingredientListOpen = true;
+
+    private void ToggleIngredientList()
+    {
+        ingredientListOpen = !ingredientListOpen;
+        ApplyIngredientListVisibility();
+    }
+
+    private void ApplyIngredientListVisibility()
+    {
+        bool show = ingredientListOpen && ingredientItems.childCount > 0;
+        ingredientPanel.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
+    }
 
     // Estos objetos viven en la escena, no en el prefab del HUD
     private void FindSources()
@@ -123,6 +140,11 @@ public class HUDController : MonoBehaviour
                 RefreshQuests();
             }
         }
+
+        if (Time.timeScale > 0f && Keyboard.current != null && Keyboard.current.cKey.wasPressedThisFrame)
+            ToggleIngredientList();
+
+        HandleIngredientViewKeys();
 
         if (inventory != null)
         {
@@ -195,14 +217,8 @@ public class HUDController : MonoBehaviour
         if (mailbox != null && mailbox.RemainingCount > 0 && !questManager.IsAtCapacity())
             return Objective.CheckMailbox;
 
-        if (progress.SleepIngredientPurchased)
-        {
-            if (progress.CurrentDay > progress.SleepIngredientPurchaseDay) return Objective.CollectSpecial;
-        }
-        else if (progress.Money >= (sleepBox != null ? sleepBox.Cost : SleepPotionBox.DefaultCost))
-        {
+        if (!progress.SleepIngredientObtained && progress.Money >= (sleepBox != null ? sleepBox.Cost : SleepPotionBox.DefaultCost))
             return Objective.BuySpecial;
-        }
 
         return Objective.Rest;
     }
@@ -222,7 +238,6 @@ public class HUDController : MonoBehaviour
             case Objective.Deliver: return GameText.Pick("Entregar pedidos al buzón", "Deliver orders to the mailbox");
             case Objective.BrewSleepPotion: return GameText.Pick("Preparar poción de sueño pesado", "Brew the deep sleep potion");
             case Objective.BuySpecial: return GameText.Pick("Comprar ingrediente especial", "Buy the special ingredient");
-            case Objective.CollectSpecial: return GameText.Pick("Recoger ingrediente especial", "Pick up the special ingredient");
             default: return GameText.Pick("Recostarse un rato", "Lie down for a while");
         }
     }
@@ -299,60 +314,173 @@ public class HUDController : MonoBehaviour
         ingredientItems.Clear();
 
         if (isOutside && objective == Objective.Gather)
+            BuildIngredientList(uncovered);
+
+        ApplyIngredientListVisibility();
+    }
+
+    // El listado se puede ver unificado (1) o separado por misión (2)
+    private enum IngredientView { Unified, ByMission }
+
+    private IngredientView ingredientView = IngredientView.Unified;
+    private VisualElement[] ingredientTabs;
+
+    private void BuildIngredientTabs()
+    {
+        ingredientPanel.Q<VisualElement>("IngredientTabs")?.RemoveFromHierarchy();
+
+        VisualElement strip = new VisualElement { name = "IngredientTabs" };
+        ingredientTabs = new VisualElement[2];
+
+        for (int i = 0; i < ingredientTabs.Length; i++)
         {
-            // Un solo renglon por ingrediente, sumando lo que piden todas las pociones pendientes
-            List<ItemData> order = new List<ItemData>();
-            Dictionary<ItemData, int> needed = new Dictionary<ItemData, int>();
+            IngredientView view = (IngredientView)i;
+            Label number = new Label((i + 1).ToString());
+            number.pickingMode = PickingMode.Ignore;
 
-            List<PotionData> potions = new List<PotionData>();
-            foreach (QuestData quest in uncovered)
-                potions.Add(quest.Potion);
+            VisualElement tab = new VisualElement();
+            tab.AddToClassList("ingredient-tab");
+            tab.Add(number);
+            tab.RegisterCallback<ClickEvent>(_ => SetIngredientView(view));
 
-            PotionData sleepPotion = QuestRequirements.GetSleepPotionToBrew();
-            if (sleepPotion != null) potions.Add(sleepPotion);
+            strip.Add(tab);
+            ingredientTabs[i] = tab;
+        }
 
-            foreach (PotionData potion in potions)
+        ingredientPanel.Add(strip);
+        UpdateIngredientTabs();
+    }
+
+    private void UpdateIngredientTabs()
+    {
+        if (ingredientTabs == null) return;
+        for (int i = 0; i < ingredientTabs.Length; i++)
+            ingredientTabs[i].EnableInClassList("ingredient-tab--active", i == (int)ingredientView);
+    }
+
+    private void SetIngredientView(IngredientView view)
+    {
+        if (ingredientView == view) return;
+        ingredientView = view;
+        UpdateIngredientTabs();
+        RefreshQuests();
+    }
+
+    private void HandleIngredientViewKeys()
+    {
+        if (Time.timeScale <= 0f || Keyboard.current == null) return;
+        if (ingredientPanel.resolvedStyle.display == DisplayStyle.None) return;
+
+        if (Keyboard.current.digit1Key.wasPressedThisFrame || Keyboard.current.numpad1Key.wasPressedThisFrame)
+            SetIngredientView(IngredientView.Unified);
+        else if (Keyboard.current.digit2Key.wasPressedThisFrame || Keyboard.current.numpad2Key.wasPressedThisFrame)
+            SetIngredientView(IngredientView.ByMission);
+    }
+
+    // Una entrada por pedido pendiente (las misiones y, al final, la poción del sueño profundo)
+    private void BuildIngredientList(List<QuestData> uncovered)
+    {
+        List<KeyValuePair<string, PotionData>> orders = new List<KeyValuePair<string, PotionData>>();
+        foreach (QuestData quest in uncovered)
+            orders.Add(new KeyValuePair<string, PotionData>(quest.MissionName, quest.Potion));
+
+        PotionData sleepPotion = QuestRequirements.GetSleepPotionToBrew();
+        if (sleepPotion != null)
+            orders.Add(new KeyValuePair<string, PotionData>(sleepPotion.DisplayName, sleepPotion));
+
+        if (ingredientView == IngredientView.ByMission)
+            BuildMissionList(orders);
+        else
+            BuildUnifiedList(orders);
+    }
+
+    // Un solo renglon por ingrediente, sumando lo que piden todas las pociones pendientes
+    private void BuildUnifiedList(List<KeyValuePair<string, PotionData>> orders)
+    {
+        List<ItemData> order = new List<ItemData>();
+        Dictionary<ItemData, int> needed = new Dictionary<ItemData, int>();
+
+        foreach (KeyValuePair<string, PotionData> entry in orders)
+        {
+            foreach (KeyValuePair<ItemData, int> pair in QuestRequirements.GetItemTotals(entry.Value))
             {
-                foreach (KeyValuePair<ItemData, int> pair in QuestRequirements.GetItemTotals(potion))
+                if (!needed.ContainsKey(pair.Key))
                 {
-                    if (!needed.ContainsKey(pair.Key))
-                    {
-                        needed[pair.Key] = 0;
-                        order.Add(pair.Key);
-                    }
-                    needed[pair.Key] += pair.Value;
+                    needed[pair.Key] = 0;
+                    order.Add(pair.Key);
                 }
-            }
-
-            foreach (ItemData item in order)
-            {
-                int total = needed[item];
-                int have = Mathf.Min(QuestRequirements.GetOwned(item, inventory), total);
-
-                Label entry = new Label(item.DisplayName + "  " + have + "/" + total);
-                entry.AddToClassList(EntryClass);
-                entry.EnableInClassList(EntryDoneClass, have >= total);
-                VisualElement line = new VisualElement();
-                line.AddToClassList("ingredient-line");
-                line.style.flexDirection = FlexDirection.Row;
-                line.style.alignItems = Align.Center;
-
-                Sprite icon = item.GetIcon(ItemState.Raw);
-                if (icon != null)
-                {
-                    Image image = new Image { sprite = icon, scaleMode = ScaleMode.ScaleToFit };
-                    image.style.width = 30;
-                    image.style.height = 30;
-                    image.style.flexShrink = 0;
-                    image.style.marginRight = 6;
-                    line.Add(image);
-                }
-
-                line.Add(entry);
-                ingredientItems.Add(line);
+                needed[pair.Key] += pair.Value;
             }
         }
 
-        ingredientPanel.style.display = ingredientItems.childCount > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+        foreach (ItemData item in order)
+        {
+            int total = needed[item];
+            int have = Mathf.Min(QuestRequirements.GetOwned(item, inventory), total);
+            ingredientItems.Add(BuildIngredientLine(item, have, total, false));
+        }
+    }
+
+    // Lo que se tiene se reparte entre las misiones en orden, para no contarlo dos veces
+    private void BuildMissionList(List<KeyValuePair<string, PotionData>> orders)
+    {
+        Dictionary<ItemData, int> remaining = new Dictionary<ItemData, int>();
+        bool first = true;
+
+        foreach (KeyValuePair<string, PotionData> entry in orders)
+        {
+            List<KeyValuePair<ItemData, int>> totals = QuestRequirements.GetItemTotals(entry.Value);
+            if (totals.Count == 0) continue;
+
+            if (!first)
+            {
+                VisualElement divider = new VisualElement();
+                divider.AddToClassList("ingredient-divider");
+                ingredientItems.Add(divider);
+            }
+            first = false;
+
+            Label title = new Label(entry.Key);
+            title.AddToClassList("ingredient-mission");
+            ingredientItems.Add(title);
+
+            foreach (KeyValuePair<ItemData, int> pair in totals)
+            {
+                if (!remaining.ContainsKey(pair.Key))
+                    remaining[pair.Key] = QuestRequirements.GetOwned(pair.Key, inventory);
+
+                int have = Mathf.Min(remaining[pair.Key], pair.Value);
+                remaining[pair.Key] -= have;
+                ingredientItems.Add(BuildIngredientLine(pair.Key, have, pair.Value, true));
+            }
+        }
+    }
+
+    private static VisualElement BuildIngredientLine(ItemData item, int have, int total, bool compact)
+    {
+        Label entry = new Label(item.DisplayName + "  " + have + "/" + total);
+        entry.AddToClassList(EntryClass);
+        entry.EnableInClassList(EntryDoneClass, have >= total);
+        entry.EnableInClassList("ingredient-entry--compact", compact);
+
+        VisualElement line = new VisualElement();
+        line.AddToClassList("ingredient-line");
+        line.style.flexDirection = FlexDirection.Row;
+        line.style.alignItems = Align.Center;
+
+        Sprite icon = item.GetIcon(ItemState.Raw);
+        if (icon != null)
+        {
+            int size = compact ? 26 : 30;
+            Image image = new Image { sprite = icon, scaleMode = ScaleMode.ScaleToFit };
+            image.style.width = size;
+            image.style.height = size;
+            image.style.flexShrink = 0;
+            image.style.marginRight = 6;
+            line.Add(image);
+        }
+
+        line.Add(entry);
+        return line;
     }
 }

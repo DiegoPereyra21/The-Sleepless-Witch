@@ -21,7 +21,7 @@ public class DayTransition : MonoBehaviour
     [SerializeField] private float fadeDuration = 0.8f;
     [SerializeField] private float textDuration = 2f;
     [SerializeField] private bool triggerOnlyOnce = true;
-    [SerializeField] private int sanityLossPerDay = 15;
+    private const int SanityAtLastDay = 10; //la cordura baja pareja hasta este valor en el último día
 
     // manejo de menus
     [SerializeField] private UIDocument hudDocument;
@@ -241,6 +241,55 @@ public class DayTransition : MonoBehaviour
         transitionCoroutine = null;
     }
 
+    // Partida nueva: pantalla negra con lo que le pasó a Ofelia, y recién ahí el día 1
+    public void PlayNewGameIntro(int day, int money)
+    {
+        if (transitionCoroutine != null) return;
+        transitionCoroutine = StartCoroutine(PlayNewGameIntroRoutine(day, money));
+    }
+
+    private IEnumerator PlayNewGameIntroRoutine(int day, int money)
+    {
+        PauseGame();
+        SetHudVisible(false);
+
+        // Arranca ya en negro: así no se ve la casa un instante antes del texto
+        winScreen.style.display = DisplayStyle.Flex;
+        winScreen.style.opacity = 1f;
+        winLabel.style.fontSize = 56;
+        winLabel.text = "";
+
+        yield return new WaitForSecondsRealtime(0.6f);
+
+        winLabel.text = GameText.Pick(
+            $"Me quedé sin el ingrediente especial. Ya lo pedí, pero llega en {GameProgressManager.TotalDays} días. Tengo que juntar {SleepPotionBox.DefaultCost} de oro para cuando llegue.",
+            $"I ran out of the special ingredient. I've already ordered it, but it arrives in {GameProgressManager.TotalDays} days. I need to save up {SleepPotionBox.DefaultCost} gold for when it comes.");
+
+        yield return new WaitForSecondsRealtime(3f);
+
+        while (!AnyInputPressed())
+            yield return null;
+
+        // El día 1 pausa por su cuenta: se suelta la pausa de acá para que no recuerde un tiempo detenido
+        ResumeGame();
+
+        // El panel del día aparece por encima del negro y recién entonces se retira la pantalla de historia
+        transitionPanel.BringToFront();
+
+        yield return PlayDayIntroRoutine(day, money, () =>
+        {
+            winScreen.style.display = DisplayStyle.None;
+            winLabel.style.fontSize = StyleKeyword.Null;
+        });
+    }
+
+    private static bool AnyInputPressed()
+    {
+        bool key = Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame;
+        bool click = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+        return key || click;
+    }
+
     public void HideHud() => SetHudVisible(false);
 
     // Durante las transiciones se esconde todo el HUD: el principal y los atajos
@@ -265,7 +314,10 @@ public class DayTransition : MonoBehaviour
         get
         {
             GameProgressManager progress = GameProgressManager.Instance;
-            return !progress.IsInsane ? 100 : Mathf.Max(0, 100 - ((progress.CurrentDay - 1) * sanityLossPerDay));
+            if (!progress.IsInsane) return 100;
+
+            float elapsed = Mathf.Clamp01((progress.CurrentDay - 1) / (float)(GameProgressManager.TotalDays - 1));
+            return Mathf.RoundToInt(Mathf.Lerp(100f, SanityAtLastDay, elapsed));
         }
     }
 

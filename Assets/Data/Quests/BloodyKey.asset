@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Cuidando...
   villagerName: BloodyKey
   potion: {fileID: 11400000, guid: ec4df1e222be70f45bb3728ca066b698, type: 2}
-  moneyReward: 10
+  moneyReward: 20
   availableDay: 2

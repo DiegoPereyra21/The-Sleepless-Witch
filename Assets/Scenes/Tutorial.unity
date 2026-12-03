@@ -349,18 +349,6 @@ PrefabInstance:
       propertyPath: questManager
       value: 
       objectReference: {fileID: 1952524287}
-    - target: {fileID: 5493438591194862085, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
-      propertyPath: allLetters.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5493438591194862085, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
-      propertyPath: 'allLetters.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 0ac66318b25f6af408c8b4c78d89a577, type: 2}
-    - target: {fileID: 5493438591194862085, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
-      propertyPath: 'allLetters.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: c0ec2cbbb951dff438db49758d195352, type: 2}
     - target: {fileID: 5975442752183980662, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901

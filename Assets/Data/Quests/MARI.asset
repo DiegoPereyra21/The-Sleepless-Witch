@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Nice try dude...
   villagerName: Mari Juana de Arco
   potion: {fileID: 11400000, guid: fbf4de2ec65c0874d816fab6f03ba11d, type: 2}
-  moneyReward: 25
-  availableDay: 7
+  moneyReward: 30
+  availableDay: 5

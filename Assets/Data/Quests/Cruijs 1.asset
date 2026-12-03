@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Quieras o no...
   villagerName: Cruijs
   potion: {fileID: 11400000, guid: ce153079c6959354c9ae224f03201e4b, type: 2}
-  moneyReward: 10
+  moneyReward: 20
   availableDay: 3

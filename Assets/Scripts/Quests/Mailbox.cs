@@ -7,10 +7,23 @@ public class Mailbox : Interactable
     private const string SaveKey = "Mailbox_Data";
 
     [SerializeField] private QuestManager questManager;
-    [SerializeField] private List<QuestData> allLetters = new List<QuestData>(); //el catálogo completo, se configura en el Inspector
     [SerializeField] private float interactRadius = 2f;
 
     private List<QuestData> pendingLetters = new List<QuestData>();
+
+    // El catálogo sale del GameDatabase: partida y tutorial usan cada una sus propias quests, ordenadas por día
+    private static List<QuestData> BuildCatalog()
+    {
+        List<QuestData> catalog = new List<QuestData>();
+        GameDatabase database = GameDatabase.Instance;
+        if (database == null) return catalog;
+
+        foreach (QuestData quest in database.Quests)
+            if (quest != null && quest.TutorialOnly == TutorialModeFlag.IsActive)
+                catalog.Add(quest);
+
+        return catalog.OrderBy(q => q.AvailableDay).ToList();
+    }
 
     public event System.Action OnDelivered;
 
@@ -157,15 +170,16 @@ public class Mailbox : Interactable
     {
         if (TutorialModeFlag.IsActive || !PlayerPrefs.HasKey(SaveKey))
         {
-            pendingLetters = new List<QuestData>(allLetters);
+            pendingLetters = BuildCatalog();
             return;
         }
 
         SaveData data = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(SaveKey));
         pendingLetters = new List<QuestData>();
+        List<QuestData> catalog = BuildCatalog();
         foreach (string id in data.letterIds)
         {
-            QuestData letter = allLetters.Find(q => q.Id == id);
+            QuestData letter = catalog.Find(q => q.Id == id);
             if (letter != null) pendingLetters.Add(letter);
         }
     }
