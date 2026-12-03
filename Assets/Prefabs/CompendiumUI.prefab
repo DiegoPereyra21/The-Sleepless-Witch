@@ -70,3 +70,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BookController
   recipeDatabase: {fileID: 11400000, guid: 4e94c71289c33ec48af7307126840f98, type: 2}
   openBookAction: {fileID: -2689522614556992845, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  objectiveEntryTemplate: {fileID: 9197481963319205126, guid: 5e1f3a7c9b2d4c68a0d4f7b3e6c81a25, type: 3}

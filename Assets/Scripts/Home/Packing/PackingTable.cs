@@ -104,7 +104,7 @@ public class PackingTable : Interactable
     private void RemindToPack(PotionData potion)
     {
         if (HomeStorage.IsPackable(potion))
-            Say("Ahora la empaqueto en la mesita.", "Now to pack it at the small table.");
+            Say("Ahora empaqueto la poción en la mesa de empaquetado.", "Now I pack the potion at the packing table.");
     }
 
     private static void Say(string spanish, string english)

@@ -509,3 +509,40 @@
     color: rgb(255, 214, 74);
     -unity-font-style: bold;
 }
+
+/* Destello e ícono de misión del objetivo actual */
+.objective__flash {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    background-color: rgba(255, 209, 102, 0);
+}
+
+.objective__icon {
+    position: absolute;
+    left: 14px;
+    top: 18px;
+    width: 34px;
+    height: 34px;
+    border-width: 2px;
+    border-color: rgb(219, 171, 120);
+    border-radius: 17px;
+    background-color: rgba(84, 46, 115, 0.95);
+    justify-content: center;
+    align-items: center;
+}
+
+.objective-block .objective__mark {
+    margin: 0;
+    padding: 0;
+    color: rgb(255, 214, 74);
+    font-size: 24px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}

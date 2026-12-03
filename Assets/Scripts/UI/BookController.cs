@@ -11,6 +11,8 @@ public class BookController : MonoBehaviour
 
     [Header("Quests")]
     [SerializeField] private QuestManager questManager;
+    [Tooltip("UI/HUD/ObjectiveEntry.uxml: una misión de la lista")]
+    [SerializeField] private VisualTreeAsset objectiveEntryTemplate;
 
     private UIDocument uiDocument;
     private CinemachineInputAxisController lookController;
@@ -582,46 +584,15 @@ public class BookController : MonoBehaviour
 
     private void CreateObjectiveEntry(QuestData quest)
     {
-        VisualElement entry = new VisualElement();
-        entry.AddToClassList("objective-entry");
+        VisualElement entry = objectiveEntryTemplate.Instantiate().Q<VisualElement>("ObjectiveEntry");
 
-        VisualElement info = new VisualElement();
-        info.AddToClassList("objective-info");
-
-        Label objectiveTitle = new Label();
-        objectiveTitle.name = "ObjectiveTitle";
-        objectiveTitle.text = quest.MissionName;
-        objectiveTitle.AddToClassList("objective-title");
-
-        Label objectiveDescription = new Label();
-        objectiveDescription.name = "ObjectiveDescription";
-        objectiveDescription.text = BuildQuestDescription(quest);
-        objectiveDescription.AddToClassList("objective-description");
-
-        info.Add(objectiveTitle);
-        info.Add(objectiveDescription);
-
-        VisualElement right = new VisualElement();
-        right.AddToClassList("objective-right");
-
-        Image objectiveImage = new Image();
-        objectiveImage.name = "ObjectiveImage";
-        objectiveImage.AddToClassList("objective-image");
+        entry.Q<Label>("ObjectiveTitle").text = quest.MissionName;
+        entry.Q<Label>("ObjectiveDescription").text = BuildQuestDescription(quest);
 
         if (quest.Potion != null)
-            objectiveImage.sprite = quest.Potion.Image;
+            entry.Q<Image>("ObjectiveImage").sprite = quest.Potion.Image;
 
-        Button objectiveButton = new Button();
-        objectiveButton.name = "ObjectiveButton";
-        objectiveButton.text = "✓";
-        objectiveButton.SetEnabled(false);
-        objectiveButton.AddToClassList("objective-button");
-
-        right.Add(objectiveImage);
-        right.Add(objectiveButton);
-
-        entry.Add(info);
-        entry.Add(right);
+        entry.Q<Button>("ObjectiveButton").SetEnabled(false);
 
         objectivesContainer.Add(entry);
     }

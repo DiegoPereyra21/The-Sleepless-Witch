@@ -147,7 +147,7 @@
 /* Pociones hechas: de a tres desde la esquina y después hacia la izquierda, sin tapar la mesa */
 .tray {
     position: absolute;
-    right: 290px; /* a la izquierda del reloj del HUD */
+    right: 430px; /* a la izquierda del reloj y del botón de ingredientes del HUD */
     bottom: 20px;
     height: 222px;
     width: 1100px;

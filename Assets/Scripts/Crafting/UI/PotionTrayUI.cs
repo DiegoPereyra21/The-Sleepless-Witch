@@ -130,11 +130,10 @@ public class PotionTrayUI : MonoBehaviour
         icon.style.backgroundImage = StyleKeyword.Null;
         icon.AddToClassList("parcel");
 
-        VisualElement tag = new VisualElement { pickingMode = PickingMode.Ignore };
-        tag.AddToClassList("parcel__tag");
+        VisualElement tag = icon.Q<VisualElement>("ParcelTag");
+        tag.style.display = DisplayStyle.Flex;
         if (image != null)
             tag.style.backgroundImage = new StyleBackground(image);
-        icon.Add(tag);
 
         return card;
     }
@@ -148,6 +147,8 @@ public class PotionTrayUI : MonoBehaviour
         if (potion.Image != null)
             icon.style.backgroundImage = new StyleBackground(potion.Image);
 
+        // La etiqueta de la caja solo se usa en los paquetes
+        icon.Q<VisualElement>("ParcelTag").style.display = DisplayStyle.None;
         card.Q<Label>("TrayName").text = potion.DisplayName;
         return card;
     }

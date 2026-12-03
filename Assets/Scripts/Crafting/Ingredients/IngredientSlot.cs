@@ -133,7 +133,9 @@ public class IngredientSlot : MonoBehaviour, IDragSource, ICraftingPart
 
     public Transform BeginDrag()
     {
-        int index = Mathf.Min(Count, visuals.Count) - 1;
+        // Se agarra un modelo que se esté viendo: los ocultos son de reserva
+        int index = visuals.Count - 1;
+        while (index >= 0 && !visuals[index].gameObject.activeSelf) index--;
         if (index < 0) return null;
 
         dragged = visuals[index];
@@ -147,10 +149,19 @@ public class IngredientSlot : MonoBehaviour, IDragSource, ICraftingPart
     {
         if (dragged == null) return;
 
-        dragged.SetParent(transform, false);
-        dragged.localRotation = Quaternion.identity;
-        dragged.localScale = Vector3.one;
-        visuals.Add(dragged);
+        // Si el estante ya se rearmó con otro modelo, el que se arrastró sobra
+        if (visuals.Count >= places.Length)
+        {
+            Destroy(dragged.gameObject);
+        }
+        else
+        {
+            dragged.SetParent(transform, false);
+            dragged.localRotation = Quaternion.identity;
+            dragged.localScale = Vector3.one;
+            visuals.Add(dragged);
+        }
+
         dragged = null;
         Refresh();
     }

@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/HUD/HUD.uss?fileID=7433441132597879392&amp;guid=518bcd79b1069024ba1524d2cb69461d&amp;type=3#HUD"/>
     <Style src="project://database/Assets/UI/Common/FramePill.uss?fileID=7433441132597879392&amp;guid=8e3b1d57a9c24f60b2d5e7a1c4f90836&amp;type=3#FramePill"/>
-    <ui:VisualElement name="HUDRoot">
+    <ui:VisualElement name="HUDRoot" picking-mode="Ignore">
         <ui:VisualElement name="ConversationPanel">
             <ui:VisualElement picking-mode="Ignore" class="panel__frame"/>
             <ui:VisualElement name="ConversationPortrait"/>
@@ -12,7 +12,7 @@
                 <ui:Label name="Conversation" text="Texto de diálogo de ejemplo..."/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="ExplorationHUD">
+        <ui:VisualElement name="ExplorationHUD" picking-mode="Ignore">
             <ui:VisualElement name="StatusContainer" style="background-color: rgba(31, 20, 47, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; border-top-left-radius: 0%; border-top-right-radius: 0%; border-bottom-right-radius: 0%; border-bottom-left-radius: 0%; width: 374px; height: 115px; top: 8px; left: 10px; background-image: none; overflow: visible; display: none;">
                 <ui:VisualElement name="Background" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Art/UI/borde_2_fondo.png?fileID=2800000&amp;guid=8f8dad344a28c45429b1f6bc86405177&amp;type=3#borde_2_fondo&quot;); top: 0; left: 0; background-color: rgba(86, 94, 140, 0); -unity-background-image-tint-color: rgba(255, 255, 255, 0.906); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0;"/>
                 <ui:Label text="Recolectar ingredientes"/>
@@ -40,17 +40,21 @@
                 <ui:VisualElement name="QuestObjectives" style="overflow: hidden; height: 72px; width: 329px;">
                     <ui:VisualElement name="Objective2" class="objective-block" style="background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); border-left-color: rgba(0, 0, 0, 0); overflow: hidden; background-color: rgba(31, 20, 47, 0); border-left-width: 0; width: 320px; height: 70px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-background-scale-mode: stretch-to-fill;">
                         <ui:VisualElement name="Background" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Art/UI/borde_2_fondo.png?fileID=2800000&amp;guid=8f8dad344a28c45429b1f6bc86405177&amp;type=3#borde_2_fondo&quot;); top: 0; left: 0; background-color: rgba(86, 94, 140, 0); -unity-background-image-tint-color: rgba(255, 255, 255, 0.906); display: flex; width: 320px;"/>
-                        <ui:Label name="ObjectiveText" text="Recolectar ingredientes" style="justify-content: center; align-self: center; align-content: center; align-items: center; -unity-text-align: middle-left; font-size: 26px; width: 253px;"/>
+                        <ui:Label name="ObjectiveText" text="Recolectar ingredientes" style="justify-content: center; align-self: flex-start; align-content: center; align-items: center; -unity-text-align: middle-left; font-size: 26px; width: 252px; margin-left: 58px; white-space: normal;"/>
                         <ui:VisualElement name="Frame" style="background-image: none; width: 350px;"/>
+                        <ui:VisualElement name="ObjectiveFlash" picking-mode="Ignore" class="objective__flash"/>
+                        <ui:VisualElement name="ObjectiveIcon" picking-mode="Ignore" class="objective__icon">
+                            <ui:Label text="!" picking-mode="Ignore" class="objective__mark"/>
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:ScrollView name="QuestScrollView" style="width: 345px; height: 84px; display: none;"/>
             </ui:VisualElement>
             <ui:VisualElement name="IngredientPickupList" style="top: 116px; left: 28px;">
                 <ui:Label name="IngredientListTitle" text="Ingredientes por recoger" style="color: rgb(220, 170, 120);"/>
-                <ui:ScrollView name="IngredientListScroll">
+                <ui:VisualElement name="IngredientListScroll">
                     <ui:VisualElement name="IngredientListItems"/>
-                </ui:ScrollView>
+                </ui:VisualElement>
                 <ui:VisualElement picking-mode="Ignore" class="panel__frame" style="top: -4px; bottom: -4px; right: -3px; left: -3px;"/>
             </ui:VisualElement>
             <ui:VisualElement name="NotificationFeed" picking-mode="Ignore" style="left: 40px;"/>

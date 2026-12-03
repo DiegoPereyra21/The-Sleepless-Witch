@@ -224,55 +224,11 @@ public class HUDController : MonoBehaviour
         }
     }
 
-    // Ícono de misión al lado del texto y un destello dorado para marcar los cambios
+    // El ícono de misión y el destello dorado que marca los cambios están en HUD.uxml
     private void BuildObjectiveDecoration()
     {
-        VisualElement block = objectiveText.parent;
-        if (block == null) return;
-
-        objectiveFlash = new VisualElement { pickingMode = PickingMode.Ignore };
-        objectiveFlash.style.position = Position.Absolute;
-        objectiveFlash.style.left = 0;
-        objectiveFlash.style.right = 0;
-        objectiveFlash.style.top = 0;
-        objectiveFlash.style.bottom = 0;
-        objectiveFlash.style.borderTopLeftRadius = objectiveFlash.style.borderTopRightRadius = 14;
-        objectiveFlash.style.borderBottomLeftRadius = objectiveFlash.style.borderBottomRightRadius = 14;
-        objectiveFlash.style.backgroundColor = new Color(1f, 0.82f, 0.4f, 0f);
-        block.Add(objectiveFlash);
-
-        objectiveIcon = new VisualElement { pickingMode = PickingMode.Ignore };
-        objectiveIcon.style.position = Position.Absolute;
-        objectiveIcon.style.left = 14;
-        objectiveIcon.style.top = 18;
-        objectiveIcon.style.width = 34;
-        objectiveIcon.style.height = 34;
-        objectiveIcon.style.borderTopLeftRadius = objectiveIcon.style.borderTopRightRadius = 17;
-        objectiveIcon.style.borderBottomLeftRadius = objectiveIcon.style.borderBottomRightRadius = 17;
-        objectiveIcon.style.borderTopWidth = objectiveIcon.style.borderRightWidth =
-            objectiveIcon.style.borderBottomWidth = objectiveIcon.style.borderLeftWidth = 2;
-        Color gold = new Color(0.86f, 0.67f, 0.47f, 1f);
-        objectiveIcon.style.borderTopColor = objectiveIcon.style.borderRightColor =
-            objectiveIcon.style.borderBottomColor = objectiveIcon.style.borderLeftColor = gold;
-        objectiveIcon.style.backgroundColor = new Color(0.33f, 0.18f, 0.45f, 0.95f);
-        objectiveIcon.style.justifyContent = Justify.Center;
-        objectiveIcon.style.alignItems = Align.Center;
-
-        Label mark = new Label("!") { pickingMode = PickingMode.Ignore };
-        mark.style.color = new Color(1f, 0.84f, 0.29f, 1f);
-        mark.style.fontSize = 24;
-        mark.style.unityFontStyleAndWeight = FontStyle.Bold;
-        mark.style.unityTextAlign = TextAnchor.MiddleCenter;
-        mark.style.marginTop = mark.style.marginBottom = mark.style.marginLeft = mark.style.marginRight = 0;
-        mark.style.paddingTop = mark.style.paddingBottom = mark.style.paddingLeft = mark.style.paddingRight = 0;
-        objectiveIcon.Add(mark);
-        block.Add(objectiveIcon);
-
-        // El texto arranca después del ícono y se achica si es largo
-        objectiveText.style.alignSelf = Align.FlexStart;
-        objectiveText.style.marginLeft = 58;
-        objectiveText.style.width = 252;
-        objectiveText.style.whiteSpace = WhiteSpace.Normal;
+        objectiveFlash = objectivePanel.Q<VisualElement>("ObjectiveFlash");
+        objectiveIcon = objectivePanel.Q<VisualElement>("ObjectiveIcon");
     }
 
     // Texto nuevo: entra deslizándose, el panel hace un pulso y el borde destella

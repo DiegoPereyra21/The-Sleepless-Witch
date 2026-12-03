@@ -108,30 +108,59 @@ public class RecipePanelUI : MonoBehaviour, ICraftingPart
     {
         if (service == null || questManager == null || !room.IsInside) return;
 
+        // Pedidos pendientes y, una vez recibido el ingrediente especial, la poción del sueño pesado
         List<QuestData> pending = QuestRequirements.GetUncoveredQuests(questManager);
+        List<PotionData> potions = new List<PotionData>();
+        List<string> owners = new List<string>();
+
+        foreach (QuestData quest in pending)
+        {
+            potions.Add(quest.Potion);
+            owners.Add(quest.VillagerName);
+        }
+
+        PotionData sleepPotion = SleepPotionToBrew();
+        if (sleepPotion != null)
+        {
+            potions.Add(sleepPotion);
+            owners.Add(GameText.Pick("Para mí", "For me"));
+        }
+
         rows.Clear();
 
-        bool several = pending.Count > 1;
+        bool several = potions.Count > 1;
         previous.style.display = several ? DisplayStyle.Flex : DisplayStyle.None;
         next.style.display = several ? DisplayStyle.Flex : DisplayStyle.None;
 
-        if (pending.Count == 0)
+        if (potions.Count == 0)
         {
             header.text = GameText.Pick("Pedidos", "Orders");
             title.text = GameText.Pick("No quedan pociones por preparar", "No potions left to brew");
             return;
         }
 
-        index = (index % pending.Count + pending.Count) % pending.Count;
-        QuestData quest = pending[index];
+        index = (index % potions.Count + potions.Count) % potions.Count;
 
         string order = GameText.Pick("Pedido", "Order");
-        header.text = several ? $"{order} {index + 1}/{pending.Count}" : order;
-        if (!string.IsNullOrWhiteSpace(quest.VillagerName))
-            header.text += $" - {quest.VillagerName}";
+        header.text = several ? $"{order} {index + 1}/{potions.Count}" : order;
+        if (!string.IsNullOrWhiteSpace(owners[index]))
+            header.text += $" - {owners[index]}";
 
-        title.text = quest.Potion.DisplayName;
-        AddIngredients(quest.Potion);
+        title.text = potions[index].DisplayName;
+        AddIngredients(potions[index]);
+    }
+
+    // La del sueño pesado no es un pedido: aparece cuando Ofelia ya tiene el ojo de leprechaun
+    private static PotionData SleepPotionToBrew()
+    {
+        GameProgressManager progress = GameProgressManager.Instance;
+        GameDatabase database = GameDatabase.Instance;
+        HomeStorage storage = HomeStorage.Instance;
+
+        if (progress == null || database == null || storage == null) return null;
+        if (!progress.SleepIngredientObtained || database.SleepPotion == null) return null;
+
+        return storage.HasCraftedPotion(database.SleepPotion) ? null : database.SleepPotion;
     }
 
     private void AddIngredients(PotionData potion)

@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="ObjectiveEntry" class="objective-entry">
+        <ui:VisualElement class="objective-info">
+            <ui:Label name="ObjectiveTitle" text="Misión" class="objective-title" />
+            <ui:Label name="ObjectiveDescription" text="Descripción" class="objective-description" />
+        </ui:VisualElement>
+        <ui:VisualElement class="objective-right">
+            <ui:Image name="ObjectiveImage" class="objective-image" />
+            <ui:Button name="ObjectiveButton" text="✓" enabled="false" class="objective-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
