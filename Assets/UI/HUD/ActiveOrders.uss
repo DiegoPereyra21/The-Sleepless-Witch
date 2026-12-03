@@ -1,0 +1,267 @@
+
+.orders-screen {
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(20, 16, 28, 0.75);
+}
+
+.main-container {
+    width: 95%;
+    height: 88%;
+    align-self: center;
+    flex-direction: column;
+    padding: 18px;
+    border-width: 3px;
+    border-color: rgb(177, 137, 75);
+    border-radius: 8px;
+}
+
+.header {
+    position: relative;
+    width: 100%;
+    height: 22%;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.screen-title {
+    position: absolute;
+    width: 100%;
+    font-size: 54px;
+    color: rgb(235, 213, 178);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.initial-note {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 25%;
+    height: 75%;
+    padding: 12px 30px 12px 15px;
+    background-color: rgb(224, 190, 145);
+    border-width: 2px;
+    border-color: rgb(91, 48, 37);
+    justify-content: center;
+}
+
+.note-title {
+    font-size: 18px;
+    color: rgb(55, 25, 31);
+    margin-bottom: 5px;
+    -unity-font-style: bold;
+}
+
+.note-text {
+    font-size: 13px;
+    color: rgb(65, 42, 35);
+    white-space: normal;
+}
+
+.note-close-button {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    font-size: 17px;
+    color: rgb(55, 25, 31);
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.orders-scroll-view {
+    flex-grow: 1;
+    width: 100%;
+}
+
+.order-list {
+    width: 100%;
+    flex-direction: column;
+    overflow: visible;
+    padding-right: 22px;
+}
+
+.order-card {
+    position: relative;
+    width: 100%;
+    min-height: 165px;
+    padding: 22px 55px 22px 28px;
+    margin-bottom: 20px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgb(224, 190, 145);
+    border-width: 2px;
+    border-color: rgb(91, 48, 37);
+    overflow: visible;
+}
+
+.order-card:hover {
+    background-color: rgb(237, 205, 161);
+}
+
+.order-info {
+    flex-grow: 1;
+    justify-content: center;
+    padding-right: 20px;
+}
+
+.order-title {
+    font-size: 27px;
+    color: rgb(55, 25, 31);
+    -unity-font-style: bold;
+    margin-bottom: 12px;
+}
+
+.order-description {
+    font-size: 18px;
+    color: rgb(65, 42, 35);
+    white-space: normal;
+}
+
+.order-actions {
+    width: 125px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.recipe-button {
+    width: 120px;
+    height: 42px;
+    font-size: 16px;
+    color: rgb(244, 216, 168);
+    background-color: rgb(76, 48, 83);
+    border-color: rgb(129, 91, 104);
+    border-width: 1px;
+    border-radius: 4px;
+}
+
+.recipe-button:hover {
+    background-color: rgb(99, 65, 108);
+}
+
+.reward-container {
+    width: 120px;
+    height: 42px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 4px 8px;
+    background-color: rgba(91, 48, 37, 0.12);
+    border-width: 1px;
+    border-color: rgb(150, 111, 65);
+}
+
+.gold-icon {
+    width: 26px;
+    height: 26px;
+}
+
+.gold-amount {
+    font-size: 19px;
+    color: rgb(91, 48, 37);
+    -unity-font-style: bold;
+}
+
+.remove-order-button {
+    position: absolute;
+    right: -18px;
+    top: 12px;
+    width: 36px;
+    height: 48px;
+    padding: 0;
+    font-size: 23px;
+    color: rgb(244, 216, 168);
+    background-color: rgb(100, 43, 47);
+    border-width: 2px;
+    border-color: rgb(91, 48, 37);
+    border-radius: 3px;
+}
+
+.remove-order-button:hover {
+    background-color: rgb(125, 53, 56);
+}
+
+.popup-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(15, 12, 20, 0.75);
+}
+
+.hidden {
+    display: none;
+}
+
+.popup-panel {
+    width: 42%;
+    min-width: 350px;
+    padding: 25px;
+    align-items: center;
+    background-color: rgb(224, 190, 145);
+    border-width: 3px;
+    border-color: rgb(91, 48, 37);
+}
+
+.popup-title {
+    font-size: 25px;
+    color: rgb(55, 25, 31);
+    -unity-font-style: bold;
+    margin-bottom: 15px;
+}
+
+.popup-message {
+    font-size: 16px;
+    color: rgb(65, 42, 35);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-bottom: 25px;
+}
+
+.popup-actions {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+}
+
+.popup-button {
+    width: 45%;
+    height: 42px;
+    font-size: 15px;
+    border-width: 1px;
+    border-radius: 4px;
+}
+
+.cancel-button {
+    color: rgb(55, 25, 31);
+    background-color: rgb(193, 156, 117);
+    border-color: rgb(91, 48, 37);
+}
+
+.confirm-button {
+    color: rgb(244, 216, 168);
+    background-color: rgb(100, 43, 47);
+    border-color: rgb(145, 82, 72);
+}
+
+.cancel-button:hover {
+    background-color: rgb(210, 174, 132);
+}
+
+.confirm-button:hover {
+    background-color: rgb(125, 53, 56);
+}
