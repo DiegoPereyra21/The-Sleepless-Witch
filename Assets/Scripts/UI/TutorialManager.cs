@@ -166,11 +166,11 @@ public class TutorialManager : MonoBehaviour
         }
 
         // El tutorial se aparta también mientras se muestra la poción nueva o se empaqueta, para no tapar esas escenas
-        bool suppressed = OrderScreenUI.IsOpen || ActiveOrdersUI.IsOpen || BookController.IsOpen
+        bool suppressed = OrderScreenUI.IsOpen || ActiveOrdersUI.IsOpen || GrimoireController.IsOpen
             || (showcase != null && showcase.IsPlaying)
             || (packingTable != null && packingTable.IsBusy);
         TutorialUI.Instance.SetSuppressed(suppressed);
-        if (BookController.IsOpen) TutorialUI.Instance.StopHudPulse("CompendiumButton");
+        if (GrimoireController.IsOpen) TutorialUI.Instance.StopHudPulse("CompendiumButton");
 
         if (!suppressed && currentStep != Step.Done
             && Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)

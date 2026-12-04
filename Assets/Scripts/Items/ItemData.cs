@@ -32,6 +32,25 @@ public class ItemData : GameDataAsset
     [SerializeField] private Sprite processedIcon;
     [SerializeField] private GameObject processedModel;
 
+    [Header("Grimorio")]
+    [Tooltip("Las tres llevan descripción, nota de Ofelia, nota de procesado y recolección. B no tiene imagen cortada (pensado para los que no se cortan).")]
+    [SerializeField] private GrimoireTemplate grimoireTemplate;
+    [Tooltip("Imagen principal o general. Si está vacía se usa el ícono crudo.")]
+    [SerializeField] private Sprite grimoireImage;
+    [Tooltip("Imagen del ingrediente cortado (A y C). Si está vacía se usa el ícono procesado.")]
+    [SerializeField] private Sprite grimoireCutImage;
+    [Tooltip("Nota corta de Ofelia sobre el ingrediente.")]
+    [TextArea(2, 4)]
+    [SerializeField] private string ofeliaNote;
+    [Tooltip("Nota de procesado. Si está vacía se arma sola según la mesa.")]
+    [TextArea(2, 4)]
+    [SerializeField] private string processedNote;
+    [Tooltip("Texto de cómo se recolecta.")]
+    [TextArea(2, 4)]
+    [SerializeField] private string harvestNote;
+    [Tooltip("Dibujo de cómo se recolecta.")]
+    [SerializeField] private Sprite harvestImage;
+
     public string Description => description;
     public TableType Table => table;
     public bool Processable => processable;
@@ -42,6 +61,24 @@ public class ItemData : GameDataAsset
 
     public bool IsGrindable => processable && table == TableType.Mortar;
     public bool IsCuttable => processable && table == TableType.CuttingBoard;
+
+    public GrimoireTemplate GrimoireTemplate => grimoireTemplate;
+    public Sprite GrimoireImage => grimoireImage != null ? grimoireImage : rawIcon;
+    public Sprite GrimoireCutImage => grimoireCutImage != null ? grimoireCutImage : processedIcon;
+    public string OfeliaNote => ofeliaNote;
+    public string HarvestNote => harvestNote;
+    public Sprite HarvestImage => harvestImage;
+
+    public string ProcessedNote
+    {
+        get
+        {
+            if (!string.IsNullOrEmpty(processedNote)) return processedNote;
+            if (IsGrindable) return $"Se muele en el mortero: {processedName}.";
+            if (IsCuttable) return $"Se corta en la tabla: {processedName}.";
+            return "No se procesa, se usa entero.";
+        }
+    }
 
     public bool HasState(ItemState state) => state == ItemState.Raw || processable;
 

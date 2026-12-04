@@ -65,9 +65,9 @@ public class PauseMenu : MonoBehaviour
     private void OnPausePressed(InputAction.CallbackContext ctx)
     {
         // Con el compendio abierto, la tecla de pausa solo lo cierra
-        if (BookController.IsOpen)
+        if (GrimoireController.IsOpen)
         {
-            BookController.Instance.CloseBook();
+            GrimoireController.Instance.CloseBook();
             return;
         }
 

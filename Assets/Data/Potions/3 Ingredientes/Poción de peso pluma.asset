@@ -17,6 +17,9 @@ MonoBehaviour:
   description: "\xDAtil para perder peso, solo aseg\xFArese de no consumir demasiada
     o una brisa ya lo mandar\xE1 volando."
   image: {fileID: 21300000, guid: 23d17403d744fa049a3d58e11491572b, type: 3}
+  spanishName: "Poci\xF3n de Peso Pluma"
+  latinName: Potio Tenuit et Levis
+  ofeliaNote: Cerrar las ventanas antes de probarla. El viento sur no perdona.
   model: {fileID: 678515908760259906, guid: 3e3f94b064ea7fa4c8fc5df4dfffcd1f, type: 3}
   ingredients:
   - item: {fileID: 11400000, guid: eb70433d7f9733b4fa22b9235f36b5ff, type: 2}

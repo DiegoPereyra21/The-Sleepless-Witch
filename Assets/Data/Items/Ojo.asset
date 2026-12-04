@@ -27,3 +27,10 @@ MonoBehaviour:
   processedName: 
   processedIcon: {fileID: 0}
   processedModel: {fileID: 0}
+  grimoireTemplate: 1
+  grimoireImage: {fileID: 0}
+  grimoireCutImage: {fileID: 0}
+  ofeliaNote: "No le gusta que lo agarren. A m\xED tampoco, la verdad."
+  processedNote: 
+  harvestNote: 
+  harvestImage: {fileID: 0}

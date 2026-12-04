@@ -27,3 +27,11 @@ MonoBehaviour:
   processedName: Flor Blanca Polvo
   processedIcon: {fileID: 21300000, guid: 79f325906a42a68418bbb4cdb1af3051, type: 3}
   processedModel: {fileID: 6306181808556498813, guid: 30a6335083ddc0a4e88f274a8a95c378, type: 3}
+  grimoireTemplate: 0
+  grimoireImage: {fileID: 0}
+  grimoireCutImage: {fileID: 0}
+  ofeliaNote: "Molida tiene un perfume rico... hasta que te acord\xE1s de d\xF3nde
+    crece."
+  processedNote: 
+  harvestNote: 
+  harvestImage: {fileID: 0}

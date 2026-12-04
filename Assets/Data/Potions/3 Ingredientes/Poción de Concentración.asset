@@ -17,6 +17,9 @@ MonoBehaviour:
   description: "Se usa para concentrarse en tareas mon\xF3tonas, util para personas
     distra\xEDdas, como cierta brujita."
   image: {fileID: 21300000, guid: 00df070f98d6b4e439ef841ece0bb10f, type: 3}
+  spanishName: "Poci\xF3n de Concentraci\xF3n"
+  latinName: Potio Intentio Totalis
+  ofeliaNote: "Hecha especialmente para m\xED. Si est\xE1s leyendo esto, tomala."
   model: {fileID: 8284658585461249048, guid: 0441686f2f9e1cd42b93f1b6f6a17ed5, type: 3}
   ingredients:
   - item: {fileID: 11400000, guid: 92abb7ebae28c1f4a92111fea5d0a941, type: 2}

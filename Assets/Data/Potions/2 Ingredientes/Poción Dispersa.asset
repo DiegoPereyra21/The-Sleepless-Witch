@@ -17,6 +17,9 @@ MonoBehaviour:
   description: "Este brebaje ayuda a calmar los nervios y relajarse, ideal para despu\xE9s
     de una extensa jornada de trabajo."
   image: {fileID: 21300000, guid: 62f10b21f8f25aa4b8850265b7b4f886, type: 3}
+  spanishName: "Poci\xF3n Dispersa"
+  latinName: Potio Absoluta Tranquillitas
+  ofeliaNote: "Ideal despu\xE9s de un d\xEDa de pedidos. O de cualquier d\xEDa."
   model: {fileID: 3731558795791989139, guid: ed9c95dcc1449934dba0e66cedfb6959, type: 3}
   ingredients:
   - item: {fileID: 11400000, guid: f6ae417d5710f0e448489672d37a404a, type: 2}

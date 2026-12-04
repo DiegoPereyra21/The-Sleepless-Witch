@@ -86,9 +86,9 @@ public class TutorialUI : MonoBehaviour
 
         currentPulseColor = pulseBorderColor;
 
-        BuildChecklist(uiRoot);
-        BuildBanner();
-        BuildArrow(uiRoot);
+        FindChecklist(uiRoot);
+        FindBanner(uiRoot);
+        FindArrow(uiRoot);
 
         Hide();
     }
@@ -122,35 +122,11 @@ public class TutorialUI : MonoBehaviour
 
     // ---------------------------------------------------------------- Feedback de cambios
 
-    private void BuildBanner()
+    // El diseño está en UI/HUD/Tutorial.uxml y Tutorial.uss
+    private void FindBanner(VisualElement uiRoot)
     {
-        banner = new VisualElement { name = "TutorialBanner", pickingMode = PickingMode.Ignore };
-        banner.style.maxWidth = 780;
-        banner.style.marginBottom = 12;
-        banner.style.paddingTop = 8;
-        banner.style.paddingBottom = 10;
-        banner.style.paddingLeft = 30;
-        banner.style.paddingRight = 30;
-        banner.style.backgroundColor = ChecklistBackground;
-        banner.style.borderTopLeftRadius = 18;
-        banner.style.borderTopRightRadius = 18;
-        banner.style.borderBottomLeftRadius = 18;
-        banner.style.borderBottomRightRadius = 18;
-        banner.style.borderTopWidth = 3;
-        banner.style.borderBottomWidth = 3;
-        banner.style.borderLeftWidth = 3;
-        banner.style.borderRightWidth = 3;
-        banner.style.display = DisplayStyle.None;
-        banner.AddToClassList("tutorial-hud");
-
-        bannerLabel = new Label { pickingMode = PickingMode.Ignore, enableRichText = true };
-        bannerLabel.style.fontSize = 34;
-        bannerLabel.style.unityFontStyleAndWeight = FontStyle.Bold;
-        bannerLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
-        bannerLabel.style.whiteSpace = WhiteSpace.Normal;
-        banner.Add(bannerLabel);
-
-        anchor.Insert(0, banner);
+        banner = uiRoot.Q<VisualElement>("TutorialBanner");
+        bannerLabel = uiRoot.Q<Label>("TutorialBannerText");
     }
 
     // Cartel que aparece con un "golpe" y se desvanece solo. Verde para lo bueno, naranja para lo que hay que rehacer
@@ -331,7 +307,7 @@ public class TutorialUI : MonoBehaviour
 
         if (checklistShown && !float.IsNaN(width))
         {
-            noticeFeed.style.left = checklist.style.left.value.value + width + 22f;
+            noticeFeed.style.left = checklist.resolvedStyle.left + width + 22f;
             noticeFeedShifted = true;
         }
         else if (noticeFeedShifted)
@@ -420,68 +396,17 @@ public class TutorialUI : MonoBehaviour
 
     // ---------------------------------------------------------------- Cartelito del pedido
 
-    private static readonly Color ChecklistBackground = new Color(28f / 255f, 12f / 255f, 38f / 255f, 0.9f);
+    // Dorado del título y del contorno que late (el mismo del Tutorial.uss)
     private static readonly Color ChecklistTitleColor = new Color32(255, 213, 74, 255);
-    private static readonly Color ChecklistTextColor = new Color32(244, 232, 238, 255);
-    private static readonly Color ChecklistMutedColor = new Color32(160, 148, 170, 255);
 
-    private void BuildChecklist(VisualElement uiRoot)
+    private void FindChecklist(VisualElement uiRoot)
     {
-        checklist = new VisualElement { name = "TutorialChecklist", pickingMode = PickingMode.Ignore };
-        checklist.style.position = Position.Absolute;
-        checklist.style.left = 22;
-        checklist.style.bottom = 178;
-        checklist.style.maxWidth = 500;
-        checklist.style.paddingTop = 12;
-        checklist.style.paddingBottom = 14;
-        checklist.style.paddingLeft = 20;
-        checklist.style.paddingRight = 22;
-        checklist.style.backgroundColor = ChecklistBackground;
-        checklist.style.borderTopLeftRadius = 16;
-        checklist.style.borderTopRightRadius = 16;
-        checklist.style.borderBottomLeftRadius = 16;
-        checklist.style.borderBottomRightRadius = 16;
-        checklist.style.display = DisplayStyle.None;
-        checklist.AddToClassList("tutorial-hud");
-
-        checklistTitle = new Label { pickingMode = PickingMode.Ignore };
-        checklistTitle.style.fontSize = 30;
-        checklistTitle.style.color = ChecklistTitleColor;
-        checklistTitle.style.unityFontStyleAndWeight = FontStyle.Bold;
-        checklistTitle.style.whiteSpace = WhiteSpace.Normal;
-        checklistTitle.style.marginBottom = 6;
-        checklist.Add(checklistTitle);
-
-        // Tip de la zona o pista, donde antes estaba la lista de pasos
-        tip = new VisualElement { name = "TutorialTip", pickingMode = PickingMode.Ignore };
-        tip.style.display = DisplayStyle.None;
-        tip.style.marginTop = 2;
-        tip.style.paddingTop = 6;
-        tip.style.borderTopWidth = 1;
-        tip.style.borderTopColor = new Color(1f, 1f, 1f, 0.18f);
-
-        tipTitle = new Label { pickingMode = PickingMode.Ignore };
-        tipTitle.style.fontSize = 27;
-        tipTitle.style.color = ChecklistTitleColor;
-        tipTitle.style.unityFontStyleAndWeight = FontStyle.Bold;
-        tipTitle.style.whiteSpace = WhiteSpace.Normal;
-        tip.Add(tipTitle);
-
-        tipText = new Label { pickingMode = PickingMode.Ignore, enableRichText = true };
-        tipText.style.fontSize = 27;
-        tipText.style.color = ChecklistTextColor;
-        tipText.style.whiteSpace = WhiteSpace.Normal;
-        tipText.style.marginTop = 2;
-        tip.Add(tipText);
-        checklist.Add(tip);
-
-        checklistFooter = new Label("H: repetir el último aviso") { pickingMode = PickingMode.Ignore };
-        checklistFooter.style.fontSize = 22;
-        checklistFooter.style.color = ChecklistMutedColor;
-        checklistFooter.style.marginTop = 8;
-        checklist.Add(checklistFooter);
-
-        uiRoot.Add(checklist);
+        checklist = uiRoot.Q<VisualElement>("TutorialChecklist");
+        checklistTitle = uiRoot.Q<Label>("TutorialChecklistTitle");
+        checklistFooter = uiRoot.Q<Label>("TutorialChecklistFooter");
+        tip = uiRoot.Q<VisualElement>("TutorialTip");
+        tipTitle = uiRoot.Q<Label>("TutorialTipTitle");
+        tipText = uiRoot.Q<Label>("TutorialTipText");
     }
 
     public void SetChecklistVisible(bool visible)
@@ -515,60 +440,10 @@ public class TutorialUI : MonoBehaviour
 
     // ---------------------------------------------------------------- Flecha al objetivo
 
-    private void BuildArrow(VisualElement uiRoot)
+    private void FindArrow(VisualElement uiRoot)
     {
-        arrow = new VisualElement { name = "TutorialArrow", pickingMode = PickingMode.Ignore };
-        arrow.style.position = Position.Absolute;
-        arrow.style.width = 56;
-        arrow.style.height = 56;
-        arrow.style.backgroundImage = new StyleBackground(MakeArrowTexture());
-        arrow.style.unityBackgroundImageTintColor = (Color)new Color32(255, 213, 74, 255);
-        arrow.style.display = DisplayStyle.None;
-        arrow.style.translate = new Translate(Length.Percent(-50), Length.Percent(-50));
-
-        arrowLabel = new Label { pickingMode = PickingMode.Ignore };
-        arrowLabel.style.position = Position.Absolute;
-        arrowLabel.style.top = 60;
-        arrowLabel.style.left = -30;
-        arrowLabel.style.width = 116;
-        arrowLabel.style.fontSize = 22;
-        arrowLabel.style.color = (Color)new Color32(255, 213, 74, 255);
-        arrowLabel.style.unityFontStyleAndWeight = FontStyle.Bold;
-        arrowLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
-        arrowLabel.AddToClassList("tutorial-hud");
-        arrow.Add(arrowLabel);
-
-        uiRoot.Add(arrow);
-    }
-
-    // Triángulo que apunta hacia arriba, dibujado a mano para no depender de una imagen
-    private static Texture2D MakeArrowTexture()
-    {
-        const int size = 64;
-        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
-        {
-            hideFlags = HideFlags.HideAndDontSave,
-            wrapMode = TextureWrapMode.Clamp,
-            filterMode = FilterMode.Bilinear
-        };
-
-        Color[] pixels = new Color[size * size];
-        for (int y = 0; y < size; y++)
-        {
-            float t = y / (size - 1f);
-            float half = Mathf.Lerp(0.46f, 0f, t) * size;
-
-            for (int x = 0; x < size; x++)
-            {
-                float edge = half - Mathf.Abs(x + 0.5f - size * 0.5f);
-                float alpha = Mathf.Clamp01(edge + 0.5f);
-                pixels[y * size + x] = new Color(1f, 1f, 1f, y < 3 ? 0f : alpha);
-            }
-        }
-
-        texture.SetPixels(pixels);
-        texture.Apply();
-        return texture;
+        arrow = uiRoot.Q<VisualElement>("TutorialArrow");
+        arrowLabel = uiRoot.Q<Label>("TutorialArrowLabel");
     }
 
     // position: viewport (0-1, el origen abajo a la izquierda); angle: grados, 0 = hacia arriba

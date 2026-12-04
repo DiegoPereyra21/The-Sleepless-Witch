@@ -21,12 +21,24 @@ public class PotionData : GameDataAsset
     [TextArea(2, 4)]
     [SerializeField] private string description;
     [SerializeField] private Sprite image;
+
+    [Header("Grimorio")]
+    [Tooltip("Título de la página, en español. Vacío = usa el nombre de arriba.")]
+    [SerializeField] private string spanishName;
+    [Tooltip("Subtítulo de la página, el nombre en latín.")]
+    [SerializeField] private string latinName;
+    [Tooltip("Nota de Ofelia en la página de la poción.")]
+    [TextArea(2, 4)]
+    [SerializeField] private string ofeliaNote;
     [Tooltip("Modelo para el showcase, la caja y el área de entregas.")]
     [SerializeField] private GameObject model;
     [SerializeField] private List<PotionIngredient> ingredients = new List<PotionIngredient>();
 
     public string Description => description;
     public Sprite Image => image;
+    public string SpanishName => string.IsNullOrEmpty(spanishName) ? DisplayName : spanishName;
+    public string LatinName => latinName;
+    public string OfeliaNote => ofeliaNote;
     public GameObject Model => model;
     public IReadOnlyList<PotionIngredient> Ingredients => ingredients;
 

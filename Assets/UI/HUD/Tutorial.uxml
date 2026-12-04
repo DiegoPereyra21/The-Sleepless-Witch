@@ -2,11 +2,25 @@
     <Style src="project://database/Assets/UI/Common/FramePill.uss?fileID=7433441132597879392&amp;guid=8e3b1d57a9c24f60b2d5e7a1c4f90836&amp;type=3#FramePill" />
     <Style src="Tutorial.uss" />
     <ui:VisualElement name="TutorialAnchor" picking-mode="Ignore" class="tutorial-anchor">
+        <ui:VisualElement name="TutorialBanner" picking-mode="Ignore" class="tutorial-banner">
+            <ui:Label text="¡Paso 1 completo!" name="TutorialBannerText" picking-mode="Ignore" enable-rich-text="true" class="tutorial-banner__text" />
+        </ui:VisualElement>
         <ui:VisualElement name="TutorialPanel" class="tutorial" style="display: none;">
             <ui:Label text="Tutorial" name="TutorialName" class="tutorial__title" />
             <ui:Label text="Usa ASDW para moverte y E para interactuar con los objetos del ambiente" name="TutorialText" class="tutorial__text" />
             <ui:Button text="Siguiente" name="NextButton" class="tutorial__next" />
             <ui:VisualElement picking-mode="Ignore" class="panel__frame" />
         </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="TutorialChecklist" picking-mode="Ignore" class="tutorial-hud tutorial-checklist">
+        <ui:Label text="Pedido 1 de 2: Jugo de frutas" name="TutorialChecklistTitle" picking-mode="Ignore" class="tutorial-checklist__title" />
+        <ui:VisualElement name="TutorialTip" picking-mode="Ignore" class="tutorial-tip">
+            <ui:Label text="Tip · Cementerio" name="TutorialTipTitle" picking-mode="Ignore" class="tutorial-tip__title" />
+            <ui:Label text="Los dedos se sacan de las tumbas." name="TutorialTipText" picking-mode="Ignore" enable-rich-text="true" class="tutorial-tip__text" />
+        </ui:VisualElement>
+        <ui:Label text="H: repetir el último aviso" name="TutorialChecklistFooter" picking-mode="Ignore" class="tutorial-checklist__footer" />
+    </ui:VisualElement>
+    <ui:VisualElement name="TutorialArrow" picking-mode="Ignore" class="tutorial-arrow">
+        <ui:Label text="45 m" name="TutorialArrowLabel" picking-mode="Ignore" class="tutorial-hud tutorial-arrow__label" />
     </ui:VisualElement>
 </ui:UXML>

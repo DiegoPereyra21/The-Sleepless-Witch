@@ -28,3 +28,10 @@ MonoBehaviour:
   processedName: 
   processedIcon: {fileID: 0}
   processedModel: {fileID: 0}
+  grimoireTemplate: 1
+  grimoireImage: {fileID: 0}
+  grimoireCutImage: {fileID: 0}
+  ofeliaNote: Los guardo en un frasco aparte. No confundir con las galletitas.
+  processedNote: 
+  harvestNote: 
+  harvestImage: {fileID: 0}

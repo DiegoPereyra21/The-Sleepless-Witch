@@ -17,6 +17,9 @@ MonoBehaviour:
   description: "Poci\xF3n que permite a una persona dormir sin interrupciones por
     un largo tiempo, dependiendo de la dosis; tu \xFAnica forma de dormir ahora."
   image: {fileID: 21300000, guid: e67578b7df946614b88162f5b696a02e, type: 3}
+  spanishName: "Poci\xF3n del Sue\xF1o Pesado"
+  latinName: Potio Somnus Plenus
+  ofeliaNote: "La \xFAnica que todav\xEDa funciona conmigo. Cuidarla como oro."
   model: {fileID: 7520948132050687777, guid: d341ab4a3ec277443b6eab93f66fcbae, type: 3}
   ingredients:
   - item: {fileID: 11400000, guid: 56576e2cd2da023429f14be9af9d1117, type: 2}

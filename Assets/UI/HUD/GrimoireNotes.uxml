@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/HUD/GrimoireNotes.uss?fileID=7433441132597879392&amp;guid=d23a70fbc30818243831632da4cf03da&amp;type=3#GrimoireNotes"/>
+    <ui:VisualElement name="GrimoireNotes" style="width: 100%; height: 100%;">
+        <ui:VisualElement name="NotesPage" class="notes-page">
+            <ui:Label text="Notas" class="notes-title"/>
+            <ui:Label text="Este es mi grimorio personal. Tengo todo bien documentado y ordenado porque siempre me olvido de las cosas. Si sos la Ofelia del futuro y no te acordás de algo o estás confundida, como siempre... acá te dejo un resumen de todo lo que podés necesitar, con amor niñita." class="notes-text notes-intro"/>
+            <ui:Label text="Exploración" class="notes-subtitle"/>
+            <ui:Label text="- Estando en el bosque se habilita un compás de puntos cardinales en la parte superior de la pantalla, muy útil para guiarte por el bosque. ¡Recordá que los ingredientes crecen en lugares específicos!" class="notes-text"/>
+            <ui:Label text="- Siempre que te alejes de la casa va a aparecer una flechita en la parte baja de la pantalla que te guía para volver." class="notes-text"/>
+            <ui:Label text="- Recolectá los ingredientes antes de que amanezca porque algunos materiales pierden efectividad cuando los toca el sol y ya no te van a servir para las pociones." class="notes-text"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="NotesPage" class="notes-page">
+            <ui:Label text="Pociones" class="notes-subtitle"/>
+            <ui:Label text="- Seguramente recordás tu entrenamiento en el Tutorial, guiño guiño, pero asegurate de moler o cortar los ingredientes antes de usarlos, ¡no hay devoluciones!" class="notes-text"/>
+            <ui:Label text="- El delivery mágico tiene límite de tiempo, así que tenés que enviar las pociones antes de que se haga de tarde o el pedido va a esperar hasta el otro día." class="notes-text"/>
+            <ui:Label text="Recomendación Ultra Mega Especial Solo Para Vos ♥" class="notes-subtitle"/>
+            <ui:Label text="Si no encontrás un ingrediente leé el grimorio, así vas a saber dónde encontrar exactamente lo que necesitás." class="notes-text notes-highlight"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="NotesPage" class="notes-page">
+            <ui:Label text="Boceto del bosque" class="notes-title"/>
+            <ui:VisualElement name="NotesMap" class="notes-map"/>
+            <ui:Label text="Esta zona del bosque no es demasiado extensa, así que no hay mucho que dibujar (por ahora). Solo no vayas por el camino de la cruz roja: ese sendero va hacia el pueblo. La gente nos compra pociones, pero es mejor mantener distancia." class="notes-text"/>
+            <ui:Label text="Igualmente puse un hechizo de barrera por si lo olvidás ♥" class="notes-text notes-intro"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

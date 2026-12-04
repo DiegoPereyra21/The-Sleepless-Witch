@@ -18,6 +18,9 @@ MonoBehaviour:
     demasiado seguido crea inmunidad. Por desgracia, t\xFA descubriste esto de la
     peor manera."
   image: {fileID: 21300000, guid: 956c1e9e2f6dcbd43885580dbe50d058, type: 3}
+  spanishName: "Poci\xF3n de Sue\xF1o"
+  latinName: Potio Somni Brevis
+  ofeliaNote: "A m\xED ya no me hace nada. A los clientes s\xED, y bastante."
   model: {fileID: 7258419128477129906, guid: a745d08890cb42b4ea5dbaa4eecc6646, type: 3}
   ingredients:
   - item: {fileID: 11400000, guid: f6ae417d5710f0e448489672d37a404a, type: 2}

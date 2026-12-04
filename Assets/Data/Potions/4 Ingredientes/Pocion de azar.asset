@@ -17,6 +17,10 @@ MonoBehaviour:
   description: "\xDAtil para cuando sientes que est\xE1s qued\xE1ndote sin suerte,
     aunque es una l\xE1stima que esta no estar\xE1 siempre de tu lado."
   image: {fileID: 21300000, guid: c1d0874b7dec7154db2840de00366c30, type: 3}
+  spanishName: "Poci\xF3n de Azar"
+  latinName: Potio Chaos Felix
+  ofeliaNote: "La prob\xE9 un martes y encontr\xE9 una moneda. Despu\xE9s se me volc\xF3
+    el caldero."
   model: {fileID: 5633016870742186332, guid: a249c0f082cad214197e0822c12e3eb9, type: 3}
   ingredients:
   - item: {fileID: 11400000, guid: a8e0b8ff55d9e914ea7e09c204f903ac, type: 2}

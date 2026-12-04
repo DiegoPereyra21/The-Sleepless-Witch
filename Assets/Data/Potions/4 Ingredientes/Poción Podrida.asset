@@ -17,6 +17,9 @@ MonoBehaviour:
   description: "Una poci\xF3n de horrible gusto, hedionda y con textura gomosa. En
     serio, \xA1\xBFa quien se le ocurrir\xEDa tomar esto?!"
   image: {fileID: 21300000, guid: 1278b928dbee1c84384b87c1e510c7ed, type: 3}
+  spanishName: "Poci\xF3n Podrida"
+  latinName: Potio Putridus
+  ofeliaNote: "Taparse la nariz al embotellarla. Y no preguntar qui\xE9n la pide."
   model: {fileID: 8447261873446564785, guid: 93b4047deade6f54a83285370a436189, type: 3}
   ingredients:
   - item: {fileID: 11400000, guid: 20e2ca4a60d7f5f4287a10424bfc7183, type: 2}

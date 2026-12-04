@@ -55,6 +55,13 @@
                 <ui:VisualElement name="IngredientListScroll">
                     <ui:VisualElement name="IngredientListItems"/>
                 </ui:VisualElement>
+                <ui:Label name="IngredientHint" text="1 · 2: cambiar de pedido" picking-mode="Ignore" class="ingredient-hint"/>
+                <ui:VisualElement name="IngredientTabs">
+                    <ui:VisualElement name="IngredientTab1" class="ingredient-tab ingredient-tab--active"><ui:Label text="1" picking-mode="Ignore"/></ui:VisualElement>
+                    <ui:VisualElement name="IngredientTab2" class="ingredient-tab"><ui:Label text="2" picking-mode="Ignore"/></ui:VisualElement>
+                    <ui:VisualElement name="IngredientTab3" class="ingredient-tab"><ui:Label text="3" picking-mode="Ignore"/></ui:VisualElement>
+                    <ui:VisualElement name="IngredientTab4" class="ingredient-tab"><ui:Label text="4" picking-mode="Ignore"/></ui:VisualElement>
+                </ui:VisualElement>
                 <ui:VisualElement picking-mode="Ignore" class="panel__frame" style="top: -4px; bottom: -4px; right: -3px; left: -3px;"/>
             </ui:VisualElement>
             <ui:VisualElement name="NotificationFeed" picking-mode="Ignore" style="left: 40px;"/>

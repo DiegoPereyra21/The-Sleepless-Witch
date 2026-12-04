@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4206616066283449012}
   - component: {fileID: 1113241816325750991}
-  - component: {fileID: 2184416763169968396}
+  - component: {fileID: 5884636343003221505}
   m_Layer: 0
   m_Name: CompendiumUI
   m_TagString: Untagged
@@ -47,7 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
   m_PanelSettings: {fileID: 11400000, guid: 6f6dbf061ef65e5409a9545acf652c92, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: cac601caf4a4de34db714bed4bee42fb, type: 3}
+  sourceAsset: {fileID: 9197481963319205126, guid: 7c3aa69910de6154f9cd4f20ee033bd1, type: 3}
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
---- !u!114 &2184416763169968396
+--- !u!114 &5884636343003221505
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -65,9 +65,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 1335753075332011221}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3ae464d9de056a14d9921649d418daa2, type: 3}
+  m_Script: {fileID: 11500000, guid: 65470789c22b1c44d9f08327299cc7ab, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BookController
-  recipeDatabase: {fileID: 11400000, guid: 4e94c71289c33ec48af7307126840f98, type: 2}
+  m_EditorClassIdentifier: Assembly-CSharp::GrimoireController
   openBookAction: {fileID: -2689522614556992845, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  objectiveEntryTemplate: {fileID: 9197481963319205126, guid: 5e1f3a7c9b2d4c68a0d4f7b3e6c81a25, type: 3}
+  coverTemplate: {fileID: 9197481963319205126, guid: 04fb891e2d12fc94cbc3d5948e2a2ee2, type: 3}
+  ingredientTemplates: {fileID: 9197481963319205126, guid: f6178e988c2ab5342915ec1321f3a24d, type: 3}
+  potionTemplate: {fileID: 9197481963319205126, guid: a3d6c7228e89ff645a67c547fa9fbcd4, type: 3}
+  notesTemplate: {fileID: 9197481963319205126, guid: 1e4abaddc9516f5409690892287f2a48, type: 3}
+  designPageWidth: 820
+  textFont: {fileID: 12800000, guid: 83fdf4e43437b5047af3fc8747253fbe, type: 3}
+  textSize: 26
+  textColor: {r: 0.29411766, g: 0.21176471, b: 0.16470589, a: 1}
+  coverImage: {fileID: 21300000, guid: b21cc5247b43fab47a96ca11ea537059, type: 3}
+  recipeArrow: {fileID: 21300000, guid: a6a48741a81e85c4cbaac1fb835bf9f2, type: 3}
+  recipeCauldron: {fileID: 21300000, guid: 15c9389c081f42048a151fb3bda5af2b, type: 3}
+  grindIcon: {fileID: 21300000, guid: acf5c6e3a157aa9419308fb29d5621e5, type: 3}
+  cutIcon: {fileID: 21300000, guid: c8dc5520e0fcad341951623db1099310, type: 3}
+  ingredientsTabImage: {fileID: 0}
+  potionsTabImage: {fileID: 0}
+  notesTabImage: {fileID: 0}
+  missingIngredientImage: {fileID: 21300000, guid: ec547f5ac4919b549947c4493525c3bb, type: 3}
+  missingCutImage: {fileID: 21300000, guid: 6967d8098e34bfc4e9e0f28238ed39c1, type: 3}
+  missingHarvestImage: {fileID: 21300000, guid: 52da738cf20a08742ad6ca35b57579d3, type: 3}
+  missingPotionImage: {fileID: 21300000, guid: 1d040b2900ea93e4f852e1b4a01d66f9, type: 3}

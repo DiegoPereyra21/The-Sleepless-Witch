@@ -17,6 +17,9 @@ MonoBehaviour:
   description: "Para los que fueron lo suficientemente despistados o idiotas como
     para tomar la poci\xF3n de veneno."
   image: {fileID: 21300000, guid: 1278b928dbee1c84384b87c1e510c7ed, type: 3}
+  spanishName: "Poci\xF3n Antiveneno"
+  latinName: Potio Doloris Stomach
+  ofeliaNote: Tener siempre una a mano. Siempre. Lo digo por experiencia.
   model: {fileID: 3577460451240146545, guid: 230e2a2058e6754459d8b5ebb845a1d8, type: 3}
   ingredients:
   - item: {fileID: 11400000, guid: ed085998d2c65804d8e1a37831b36fae, type: 2}

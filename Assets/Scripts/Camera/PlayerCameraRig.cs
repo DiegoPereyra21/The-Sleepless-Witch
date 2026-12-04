@@ -2,7 +2,9 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Alterna entre la cámara en 3ra y en 1ra persona según las FirstPersonZone
+// Alterna entre la cámara en 3ra y en 1ra persona: dentro de la casa va en 1ra y afuera en 3ra.
+// Se guía por el estado del juego (GameProgressManager.IsOutside); las FirstPersonZone quedan
+// para las escenas donde ese estado no existe o si se desmarca "followHouseState".
 [DefaultExecutionOrder(-5)]
 [RequireComponent(typeof(PlayerMovement))]
 public class PlayerCameraRig : MonoBehaviour
@@ -27,8 +29,10 @@ public class PlayerCameraRig : MonoBehaviour
     [Tooltip("Esas mallas se ocultan cuando la cámara está más cerca que esto de los ojos")]
     [SerializeField, Min(0f)] private float hideDistance = 3.5f;
 
-    [Header("Zona")]
-    [Tooltip("Cuánto hay que alejarse del borde de la zona para volver a 3ra persona")]
+    [Header("Cuándo va en primera persona")]
+    [Tooltip("Adentro de la casa = 1ra persona y afuera = 3ra, según GameProgressManager. Si no, se usan las FirstPersonZone.")]
+    [SerializeField] private bool followHouseState = true;
+    [Tooltip("Solo con zonas: cuánto hay que alejarse del borde de la zona para volver a 3ra persona")]
     [SerializeField, Min(0f)] private float zoneExitMargin = 0.5f;
 
     private const int ActivePriority = 20;
@@ -47,6 +51,8 @@ public class PlayerCameraRig : MonoBehaviour
     public bool IsFirstPerson { get; private set; }
     public CinemachineCamera ActiveCamera => IsFirstPerson ? firstPersonCamera : thirdPersonCamera;
     public float FieldOfView => firstPersonCamera.Lens.FieldOfView;
+    // A esta distancia de los ojos la cámara ya está "dentro" de la cabeza
+    public float HideDistance => hideDistance;
 
     // Dónde quedan los ojos con el personaje quieto en esa pose y mirando al frente
     public Vector3 RestEyePosition(Vector3 position, Quaternion rotation) =>
@@ -79,8 +85,17 @@ public class PlayerCameraRig : MonoBehaviour
 
     public void RefreshMode()
     {
-        bool inside = FirstPersonZone.AnyContains(transform.position, IsFirstPerson ? zoneExitMargin : 0f);
+        bool inside = IsInsideHouse();
         if (inside != IsFirstPerson) Apply(inside);
+    }
+
+    private bool IsInsideHouse()
+    {
+        GameProgressManager progress = GameProgressManager.Instance;
+        if (followHouseState && progress != null)
+            return !progress.IsOutside;
+
+        return FirstPersonZone.AnyContains(transform.position, IsFirstPerson ? zoneExitMargin : 0f);
     }
 
     // Corre después del Animator y antes de Cinemachine

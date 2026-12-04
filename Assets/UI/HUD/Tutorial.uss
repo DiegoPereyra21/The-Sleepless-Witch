@@ -81,3 +81,89 @@
 .tutorial-hud {
     -unity-font-definition: url("project://database/Assets/Art/Fonts/Alegreya,Jim_Nightshade,Noto_Serif/Alegreya/Alegreya-Italic-VariableFont_wght.ttf?fileID=12800000&guid=abb940bfb20575541b04e7e3299b35c1&type=3#Alegreya-Italic-VariableFont_wght");
 }
+
+/* Cartel grande de cambios (paso completo, volviste atrás...): el color del borde y del texto lo pone el código */
+.tutorial-banner {
+    max-width: 780px;
+    margin-bottom: 12px;
+    padding: 8px 30px 10px 30px;
+    background-color: rgba(28, 12, 38, 0.9);
+    border-width: 3px;
+    border-color: rgb(156, 240, 122);
+    border-radius: 18px;
+}
+
+.tutorial-banner__text {
+    font-size: 34px;
+    color: rgb(156, 240, 122);
+    white-space: normal;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+/* Cartelito del pedido, abajo a la izquierda: título, Tip de la zona o pista, y la tecla H */
+.tutorial-checklist {
+    position: absolute;
+    left: 22px;
+    bottom: 178px;
+    max-width: 500px;
+    padding: 12px 22px 14px 20px;
+    background-color: rgba(28, 12, 38, 0.9);
+    border-radius: 16px;
+}
+
+.tutorial-checklist__title {
+    margin: 0 0 6px 0;
+    font-size: 30px;
+    color: rgb(255, 213, 74);
+    white-space: normal;
+    -unity-font-style: bold;
+}
+
+.tutorial-checklist__footer {
+    margin: 8px 0 0 0;
+    font-size: 22px;
+    color: rgb(160, 148, 170);
+}
+
+.tutorial-tip {
+    margin-top: 2px;
+    padding-top: 6px;
+    border-top-width: 1px;
+    border-top-color: rgba(255, 255, 255, 0.18);
+}
+
+.tutorial-tip__title {
+    font-size: 27px;
+    color: rgb(255, 213, 74);
+    white-space: normal;
+    -unity-font-style: bold;
+}
+
+.tutorial-tip__text {
+    margin-top: 2px;
+    font-size: 27px;
+    color: rgb(244, 232, 238);
+    white-space: normal;
+}
+
+/* Flecha al objetivo: el código la mueve y la gira; la imagen es Art/UI/flecha_tutorial */
+.tutorial-arrow {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    background-image: url("/Assets/Art/UI/flecha_tutorial.png");
+    -unity-background-image-tint-color: rgb(255, 213, 74);
+    translate: -50% -50%;
+}
+
+.tutorial-arrow__label {
+    position: absolute;
+    top: 60px;
+    left: -30px;
+    width: 116px;
+    font-size: 22px;
+    color: rgb(255, 213, 74);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}

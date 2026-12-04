@@ -171,7 +171,10 @@ public class PlayerAutoWalk : MonoBehaviour
         Begin(doorSpeed);
         animator.SetBool("IsWalking", false);
         animator.SetFloat("VelZ", 0f);
-        rig.SetBodyHidden(true);
+
+        // Al entrar la vista parte desde la 3ra persona: el cuerpo se ve hasta que la cámara llega a los ojos
+        bool bodyHidden = rig.IsFirstPerson;
+        rig.SetBodyHidden(bodyHidden);
 
         // La vista arranca exactamente donde estaba
         Camera main = Camera.main;
@@ -206,12 +209,19 @@ public class PlayerAutoWalk : MonoBehaviour
             doorView.SetPositionAndRotation(
                 Vector3.Lerp(startEye, stopEye, near) + ahead * (doorPushIn * push * push), gaze);
 
+            if (!bodyHidden && Vector3.Distance(doorView.position, rig.RestEyePosition(transform.position, transform.rotation)) < rig.HideDistance * 0.4f)
+            {
+                bodyHidden = true;
+                rig.SetBodyHidden(true);
+            }
+
             passage.SetOpen((time - openAt) / passage.SwingTime, outward);
             ShowIrisAhead(push);
             yield return null;
         }
 
         ShowIrisAhead(1f);
+        rig.SetBodyHidden(true); // con la pantalla ya cerrada, la vista de la puerta nunca muestra el cuerpo
         yield return null;
 
         // Con la pantalla en negro aparece del otro lado, con el mismo rumbo y la puerta ya cerrada
@@ -353,7 +363,12 @@ public class PlayerAutoWalk : MonoBehaviour
         look.FaceDirection(facing);
         movement.ResetMotion(); // para que el giro de llegada no dispare la animación de girar
         rig.SetBodyHidden(false);
-        cameraTransition.SnapToPlayer();
+
+        // Al salir de la casa la vista de la puerta (1ra persona) se aleja suave hasta la 3ra; en el resto, corte directo
+        rig.RefreshMode();
+        if (rig.IsFirstPerson) cameraTransition.SnapToPlayer();
+        else cameraTransition.TransitionToPlayer();
+
         onArrived?.Invoke();
     }
 

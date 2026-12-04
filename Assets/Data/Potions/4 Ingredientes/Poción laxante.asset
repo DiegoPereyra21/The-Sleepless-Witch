@@ -17,6 +17,9 @@ MonoBehaviour:
   description: "Para esos d\xEDas que necesitas usar toda la fuerza posible y un
     empujoncito m\xE1s."
   image: {fileID: 21300000, guid: e48aecd9890862d418f82a7e93c1dd8b, type: 3}
+  spanishName: "Poci\xF3n Laxante"
+  latinName: Potio Plena Solutio
+  ofeliaNote: "Dejar el ba\xF1o libre, por las dudas."
   model: {fileID: 9206889130490248292, guid: 46bb88099966ddb4cac54cfcc367b51f, type: 3}
   ingredients:
   - item: {fileID: 11400000, guid: 20e2ca4a60d7f5f4287a10424bfc7183, type: 2}

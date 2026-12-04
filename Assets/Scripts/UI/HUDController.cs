@@ -313,6 +313,7 @@ public class HUDController : MonoBehaviour
         }
 
         ingredientItems.Clear();
+        if (ingredientHint != null) ingredientHint.style.display = DisplayStyle.None;
 
         if (isOutside && objective == Objective.Gather)
             BuildIngredientList(uncovered);
@@ -325,35 +326,29 @@ public class HUDController : MonoBehaviour
 
     private int selectedOrder;
     private VisualElement[] ingredientTabs;
+    private Label ingredientHint;
     private int shownTabCount = -1;
 
     // Al terminar el pedido que se está viendo, la lista pasa sola al siguiente que falta; con 1, 2, 3 se puede volver
     private bool autoSelectPending;
     private readonly HashSet<string> doneOrders = new HashSet<string>();
 
+    // Las pestañas (IngredientTab1, 2, 3...) y el recordatorio de teclas están en HUD.uxml; acá solo se enganchan
     private void BuildIngredientTabs()
     {
-        ingredientPanel.Q<VisualElement>("IngredientTabs")?.RemoveFromHierarchy();
-
-        VisualElement strip = new VisualElement { name = "IngredientTabs" };
-        ingredientTabs = new VisualElement[MaxIngredientTabs];
-
-        for (int i = 0; i < ingredientTabs.Length; i++)
+        List<VisualElement> found = new List<VisualElement>();
+        for (int i = 0; i < MaxIngredientTabs; i++)
         {
+            VisualElement tab = ingredientPanel.Q<VisualElement>("IngredientTab" + (i + 1));
+            if (tab == null) break;
+
             int index = i;
-            Label number = new Label((i + 1).ToString());
-            number.pickingMode = PickingMode.Ignore;
-
-            VisualElement tab = new VisualElement();
-            tab.AddToClassList("ingredient-tab");
-            tab.Add(number);
             tab.RegisterCallback<ClickEvent>(_ => SetSelectedOrder(index));
-
-            strip.Add(tab);
-            ingredientTabs[i] = tab;
+            found.Add(tab);
         }
 
-        ingredientPanel.Add(strip);
+        ingredientTabs = found.ToArray();
+        ingredientHint = ingredientPanel.Q<Label>("IngredientHint");
         shownTabCount = -1;
         UpdateIngredientTabs(0);
     }
@@ -362,6 +357,7 @@ public class HUDController : MonoBehaviour
     {
         if (ingredientTabs == null) return;
 
+        count = Mathf.Min(count, ingredientTabs.Length);
         shownTabCount = count;
         for (int i = 0; i < ingredientTabs.Length; i++)
         {
@@ -484,12 +480,11 @@ public class HUDController : MonoBehaviour
             }
         }
 
-        if (orders.Count > 1)
+        if (ingredientHint != null && orders.Count > 1)
         {
-            string numbers = string.Join(" · ", System.Linq.Enumerable.Range(1, orders.Count));
-            Label hint = new Label(numbers + GameText.Pick(": cambiar de pedido", ": switch order"));
-            hint.AddToClassList("ingredient-hint");
-            ingredientItems.Add(hint);
+            string numbers = string.Join(" · ", System.Linq.Enumerable.Range(1, Mathf.Min(orders.Count, ingredientTabs.Length)));
+            ingredientHint.text = numbers + GameText.Pick(": cambiar de pedido", ": switch order");
+            ingredientHint.style.display = DisplayStyle.Flex;
         }
     }
 

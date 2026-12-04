@@ -18,6 +18,9 @@ MonoBehaviour:
     a la mitad de velocidad. \xBFCu\xE1l es el problema? \xA1Que el bebedor tambi\xE9n
     lo hace!"
   image: {fileID: 21300000, guid: daa26c44ee8ca6440aadd810f42d8eeb, type: 3}
+  spanishName: "Poci\xF3n de Lentitud"
+  latinName: Potio Lentus ut Limax
+  ofeliaNote: Revolverla despacio, aunque no la hayas tomado. Se contagia.
   model: {fileID: 3692877725328737120, guid: c89179895e7d4284881092be2002a3a5, type: 3}
   ingredients:
   - item: {fileID: 11400000, guid: c9be85a1e97fb7048984aa2f5849034f, type: 2}
