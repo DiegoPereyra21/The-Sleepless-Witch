@@ -32,6 +32,14 @@ public class TutorialUI : MonoBehaviour
     private Button nextButton;
     private VisualElement anchor;
 
+    // Lista fija de pasos del pedido y flecha hacia el próximo objetivo
+    private VisualElement checklist;
+    private Label checklistTitle;
+    private readonly List<VisualElement> checklistRows = new List<VisualElement>();
+    private VisualElement arrow;
+    private Label arrowLabel;
+    private VisualElement documentRoot;
+
     private readonly Queue<string> messageQueue = new Queue<string>();
     private float pulseElapsed = -1f;
 
@@ -40,6 +48,7 @@ public class TutorialUI : MonoBehaviour
         Instance = this;
 
         VisualElement uiRoot = GetComponent<UIDocument>().rootVisualElement;
+        documentRoot = uiRoot;
         anchor = uiRoot.Q<VisualElement>("TutorialAnchor");
         root = uiRoot.Q<VisualElement>("TutorialPanel");
         nameLabel = root.Q<Label>("TutorialName");
@@ -51,6 +60,9 @@ public class TutorialUI : MonoBehaviour
 
         if (nextButton != null)
             nextButton.clicked += AdvanceQueue;
+
+        BuildChecklist(uiRoot);
+        BuildArrow(uiRoot);
 
         Hide();
     }
@@ -96,9 +108,201 @@ public class TutorialUI : MonoBehaviour
         ShowNextInQueue();
     }
 
+    // Mientras se lee una carta u otra pantalla grande, todo el tutorial se aparta para no tapar nada
+    public void SetSuppressed(bool suppressed)
+    {
+        if (documentRoot != null)
+            documentRoot.style.display = suppressed ? DisplayStyle.None : DisplayStyle.Flex;
+    }
+
     public void Hide()
     {
         root.style.display = DisplayStyle.None;
+        SetChecklistVisible(false);
+        SetArrow(false, Vector2.zero, 0f, null);
+    }
+
+    // ---------------------------------------------------------------- Lista de pasos
+
+    private static readonly Color ChecklistBackground = new Color(28f / 255f, 12f / 255f, 38f / 255f, 0.9f);
+    private static readonly Color ChecklistTitleColor = new Color32(255, 213, 74, 255);
+    private static readonly Color ChecklistTextColor = new Color32(244, 232, 238, 255);
+    private static readonly Color ChecklistDoneColor = new Color32(156, 240, 122, 255);
+    private static readonly Color ChecklistMutedColor = new Color32(160, 148, 170, 255);
+
+    private void BuildChecklist(VisualElement uiRoot)
+    {
+        checklist = new VisualElement { name = "TutorialChecklist", pickingMode = PickingMode.Ignore };
+        checklist.style.position = Position.Absolute;
+        checklist.style.left = 22;
+        checklist.style.bottom = 178;
+        checklist.style.maxWidth = 380;
+        checklist.style.paddingTop = 10;
+        checklist.style.paddingBottom = 12;
+        checklist.style.paddingLeft = 16;
+        checklist.style.paddingRight = 18;
+        checklist.style.backgroundColor = ChecklistBackground;
+        checklist.style.borderTopLeftRadius = 16;
+        checklist.style.borderTopRightRadius = 16;
+        checklist.style.borderBottomLeftRadius = 16;
+        checklist.style.borderBottomRightRadius = 16;
+        checklist.style.display = DisplayStyle.None;
+        checklist.AddToClassList("tutorial-hud");
+
+        checklistTitle = new Label { pickingMode = PickingMode.Ignore };
+        checklistTitle.style.fontSize = 22;
+        checklistTitle.style.color = ChecklistTitleColor;
+        checklistTitle.style.unityFontStyleAndWeight = FontStyle.Bold;
+        checklistTitle.style.whiteSpace = WhiteSpace.Normal;
+        checklistTitle.style.marginBottom = 6;
+        checklist.Add(checklistTitle);
+
+        uiRoot.Add(checklist);
+    }
+
+    public void SetChecklistVisible(bool visible)
+    {
+        if (checklist != null)
+            checklist.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+    }
+
+    // Una fila por paso: cuadradito (lleno si está hecho) y texto. El primero sin hacer queda resaltado
+    public void SetChecklist(string title, IList<string> lines, IList<bool> done)
+    {
+        if (checklist == null) return;
+
+        checklistTitle.text = title;
+
+        while (checklistRows.Count < lines.Count)
+        {
+            VisualElement row = new VisualElement { pickingMode = PickingMode.Ignore };
+            row.style.flexDirection = FlexDirection.Row;
+            row.style.alignItems = Align.Center;
+            row.style.marginTop = 3;
+
+            VisualElement box = new VisualElement { name = "Box", pickingMode = PickingMode.Ignore };
+            box.style.width = 18;
+            box.style.height = 18;
+            box.style.marginRight = 10;
+            box.style.flexShrink = 0;
+            box.style.borderTopLeftRadius = 5;
+            box.style.borderTopRightRadius = 5;
+            box.style.borderBottomLeftRadius = 5;
+            box.style.borderBottomRightRadius = 5;
+            box.style.borderTopWidth = 2;
+            box.style.borderBottomWidth = 2;
+            box.style.borderLeftWidth = 2;
+            box.style.borderRightWidth = 2;
+            row.Add(box);
+
+            Label label = new Label { name = "Text", pickingMode = PickingMode.Ignore };
+            label.style.fontSize = 21;
+            label.style.whiteSpace = WhiteSpace.Normal;
+            label.style.flexShrink = 1;
+            row.Add(label);
+
+            checklist.Add(row);
+            checklistRows.Add(row);
+        }
+
+        bool currentMarked = false;
+        for (int i = 0; i < checklistRows.Count; i++)
+        {
+            VisualElement row = checklistRows[i];
+            bool used = i < lines.Count;
+            row.style.display = used ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!used) continue;
+
+            bool isDone = done[i];
+            bool isCurrent = !isDone && !currentMarked;
+            if (isCurrent) currentMarked = true;
+
+            Color accent = isDone ? ChecklistDoneColor : isCurrent ? ChecklistTitleColor : ChecklistMutedColor;
+            VisualElement box = row.Q<VisualElement>("Box");
+            box.style.backgroundColor = isDone ? ChecklistDoneColor : Color.clear;
+            box.style.borderTopColor = accent;
+            box.style.borderBottomColor = accent;
+            box.style.borderLeftColor = accent;
+            box.style.borderRightColor = accent;
+
+            Label label = row.Q<Label>("Text");
+            label.text = lines[i];
+            label.style.color = isDone ? ChecklistMutedColor : isCurrent ? ChecklistTextColor : ChecklistMutedColor;
+            label.style.unityFontStyleAndWeight = isCurrent ? FontStyle.Bold : FontStyle.Normal;
+        }
+    }
+
+    // ---------------------------------------------------------------- Flecha al objetivo
+
+    private void BuildArrow(VisualElement uiRoot)
+    {
+        arrow = new VisualElement { name = "TutorialArrow", pickingMode = PickingMode.Ignore };
+        arrow.style.position = Position.Absolute;
+        arrow.style.width = 56;
+        arrow.style.height = 56;
+        arrow.style.backgroundImage = new StyleBackground(MakeArrowTexture());
+        arrow.style.unityBackgroundImageTintColor = (Color)new Color32(255, 213, 74, 255);
+        arrow.style.display = DisplayStyle.None;
+        arrow.style.translate = new Translate(Length.Percent(-50), Length.Percent(-50));
+
+        arrowLabel = new Label { pickingMode = PickingMode.Ignore };
+        arrowLabel.style.position = Position.Absolute;
+        arrowLabel.style.top = 60;
+        arrowLabel.style.left = -30;
+        arrowLabel.style.width = 116;
+        arrowLabel.style.fontSize = 22;
+        arrowLabel.style.color = (Color)new Color32(255, 213, 74, 255);
+        arrowLabel.style.unityFontStyleAndWeight = FontStyle.Bold;
+        arrowLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
+        arrowLabel.AddToClassList("tutorial-hud");
+        arrow.Add(arrowLabel);
+
+        uiRoot.Add(arrow);
+    }
+
+    // Triángulo que apunta hacia arriba, dibujado a mano para no depender de una imagen
+    private static Texture2D MakeArrowTexture()
+    {
+        const int size = 64;
+        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+        {
+            hideFlags = HideFlags.HideAndDontSave,
+            wrapMode = TextureWrapMode.Clamp,
+            filterMode = FilterMode.Bilinear
+        };
+
+        Color[] pixels = new Color[size * size];
+        for (int y = 0; y < size; y++)
+        {
+            float t = y / (size - 1f);
+            float half = Mathf.Lerp(0.46f, 0f, t) * size;
+
+            for (int x = 0; x < size; x++)
+            {
+                float edge = half - Mathf.Abs(x + 0.5f - size * 0.5f);
+                float alpha = Mathf.Clamp01(edge + 0.5f);
+                pixels[y * size + x] = new Color(1f, 1f, 1f, y < 3 ? 0f : alpha);
+            }
+        }
+
+        texture.SetPixels(pixels);
+        texture.Apply();
+        return texture;
+    }
+
+    // position: viewport (0-1, el origen abajo a la izquierda); angle: grados, 0 = hacia arriba
+    public void SetArrow(bool visible, Vector2 viewportPosition, float angle, string label)
+    {
+        if (arrow == null) return;
+
+        arrow.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+        if (!visible) return;
+
+        arrow.style.left = Length.Percent(viewportPosition.x * 100f);
+        arrow.style.top = Length.Percent((1f - viewportPosition.y) * 100f);
+        arrow.style.rotate = new Rotate(new Angle(angle, AngleUnit.Degree));
+        arrowLabel.text = label ?? "";
+        arrowLabel.style.rotate = new Rotate(new Angle(-angle, AngleUnit.Degree));
     }
 
     // Versión baja y sin título, para no tapar la mesa mientras se craftea (ver Tutorial.uss)

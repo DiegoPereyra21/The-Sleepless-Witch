@@ -600,12 +600,12 @@ public class BookController : MonoBehaviour
     private string BuildQuestDescription(QuestData quest)
     {
         if (quest.Potion == null || quest.Potion.Ingredients.Count == 0)
-            return quest.VillagerName;
+            return quest.ClientName;
 
         string description = "";
 
-        if (!string.IsNullOrEmpty(quest.VillagerName))
-            description += $"Para {quest.VillagerName}:\n";
+        if (!string.IsNullOrEmpty(quest.ClientName))
+            description += $"Para {quest.ClientName}:\n";
 
         foreach (PotionIngredient ingredient in quest.Potion.Ingredients)
         {

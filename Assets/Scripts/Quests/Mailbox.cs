@@ -35,6 +35,9 @@ public class Mailbox : Interactable
 
     public event System.Action OnDelivered;
 
+    // El tutorial deja entrar las cartas de a una: si hay filtro, solo pasan las que lo cumplen
+    public System.Func<QuestData, bool> LetterGate;
+
     // Paquetes que corresponden a algún pedido activo
     public int DeliverableCount => FindDeliverable().Count;
 
@@ -70,6 +73,8 @@ public class Mailbox : Interactable
         {
             if (inbox.Count >= MaxStoredLetters) break;
             if (quest.AvailableDay > currentDay || resolvedIds.Contains(quest.Id) || inbox.Contains(quest)) continue;
+            if (LetterGate != null && !LetterGate(quest)) continue;
+            if (quest.Requires != null && !questManager.HasCompleted(quest.Requires)) continue;
 
             inbox.Add(quest);
             changed = true;
@@ -77,6 +82,8 @@ public class Mailbox : Interactable
 
         if (changed) Save();
     }
+
+    public void RefreshLetters() => ReceiveNewLetters();
 
     public bool CanAcceptLetter => !questManager.IsAtCapacity();
 

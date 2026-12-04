@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: cruijs_1
   displayName: Quieras o no...
-  villagerName: Cruijs
+  client: {fileID: 11400000, guid: 6208dab314f0ad24e952a15396cdda41, type: 2}
   potion: {fileID: 11400000, guid: ce153079c6959354c9ae224f03201e4b, type: 2}
   moneyReward: 20
   availableDay: 3
+  letterEs: 
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0

@@ -116,7 +116,7 @@ public class RecipePanelUI : MonoBehaviour, ICraftingPart
         foreach (QuestData quest in pending)
         {
             potions.Add(quest.Potion);
-            owners.Add(quest.VillagerName);
+            owners.Add(quest.ClientName);
         }
 
         PotionData sleepPotion = SleepPotionToBrew();

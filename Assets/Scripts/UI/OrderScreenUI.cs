@@ -122,7 +122,10 @@ public class OrderScreenUI : MonoBehaviour
         panel.style.transitionDuration = new List<TimeValue> { FlyOutSeconds, FlyOutSeconds, FlyOutSeconds, FlyOutSeconds };
         panel.style.transitionTimingFunction = new List<EasingFunction> { EasingMode.EaseOut };
 
-        panel.Q<Label>("MessageText").text = BuildMessage(letter);
+        Label message = panel.Q<Label>("MessageText");
+        message.text = BuildMessage(letter);
+        message.style.fontSize = FontSizeFor(message.text.Length);
+        ClientData.ApplyPortrait(panel.Q<VisualElement>("PortraitImage"), letter.Client);
 
         Card card = new Card
         {
@@ -137,18 +140,28 @@ public class OrderScreenUI : MonoBehaviour
         return card;
     }
 
+    // Las cartas largas bajan la letra para que entren en la hoja
+    private static float FontSizeFor(int characters)
+    {
+        if (characters <= 330) return 40f;
+        if (characters <= 480) return 34f;
+        if (characters <= 780) return 29f;
+        return 25f;
+    }
+
     private static string BuildMessage(QuestData letter)
     {
         string potion = letter.Potion != null ? letter.Potion.DisplayName : "";
-        string text = letter.MissionName;
+        // Con texto propio la carta lo usa en lugar del nombre de la misión
+        string text = letter.HasLetterText ? letter.LetterText : letter.MissionName;
 
         if (!string.IsNullOrEmpty(potion))
             text += "\n\n" + GameText.Pick($"Necesito: {potion}.", $"I need: {potion}.");
 
         text += "\n" + GameText.Pick($"Pago: {letter.MoneyReward} monedas.", $"Reward: {letter.MoneyReward} coins.");
 
-        if (!string.IsNullOrEmpty(letter.VillagerName))
-            text += $"\n\n— {letter.VillagerName}";
+        if (!string.IsNullOrEmpty(letter.ClientName))
+            text += $"\n\n— {letter.ClientName}";
 
         return text;
     }

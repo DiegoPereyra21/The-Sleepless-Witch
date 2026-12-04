@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: diego_2
   displayName: No debi tomar tanto cafe...
-  villagerName: Diego Thunderhand
+  client: {fileID: 11400000, guid: 2102824f44b218d43a646ca0b6b8c892, type: 2}
   potion: {fileID: 11400000, guid: 87f9f695e80fedd40b6dfdff621d5abc, type: 2}
   moneyReward: 20
   availableDay: 4
+  letterEs: 
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0

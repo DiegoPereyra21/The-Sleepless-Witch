@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: furia_1
   displayName: Solo me quedan un par de horas...
-  villagerName: Furia Firewrath
+  client: {fileID: 11400000, guid: deaa28de36b66c748be0a0f6f07294bc, type: 2}
   potion: {fileID: 11400000, guid: e3cf01db7f6870346b2393e4daabacc7, type: 2}
   moneyReward: 20
   availableDay: 4
+  letterEs: 
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0

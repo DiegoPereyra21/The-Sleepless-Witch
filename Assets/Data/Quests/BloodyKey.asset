@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: bloodykey_0
   displayName: Cuidando...
-  villagerName: BloodyKey
+  client: {fileID: 11400000, guid: 4a05ccce88a04584db4a44936b9831cf, type: 2}
   potion: {fileID: 11400000, guid: ec4df1e222be70f45bb3728ca066b698, type: 2}
   moneyReward: 20
   availableDay: 2
+  letterEs: 
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0

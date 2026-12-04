@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: sebas_3
   displayName: Demasiado trabajo...
-  villagerName: Sebas Housen
+  client: {fileID: 11400000, guid: 09dc01a4b2ff3914a911651610cac669, type: 2}
   potion: {fileID: 11400000, guid: 60e09424dd646994b803b6057e63f690, type: 2}
   moneyReward: 10
   availableDay: 6
+  letterEs: 
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0

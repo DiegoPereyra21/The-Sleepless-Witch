@@ -32,11 +32,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e5727bf847cadc648a1a17c8049adfeb, type: 2}
   - {fileID: 11400000, guid: 7b4b5d4673a7d86478facb632ff80182, type: 2}
   - {fileID: 11400000, guid: feb569f1568ed474094c77425c51c792, type: 2}
-  - {fileID: 11400000, guid: a4bf350eee36b8e478e544628382159d, type: 2}
+  - {fileID: 0}
   - {fileID: 11400000, guid: 09db0339a5ef0cc44ae31445c08c16e1, type: 2}
-  - {fileID: 11400000, guid: fbf4de2ec65c0874d816fab6f03ba11d, type: 2}
+  - {fileID: 0}
   - {fileID: 11400000, guid: 40833a3db79b044459627a5ccd9b5313, type: 2}
-  - {fileID: 11400000, guid: e43ce8b4cc37b2643b2ad55804656982, type: 2}
+  - {fileID: 0}
   - {fileID: 11400000, guid: 055851faf71ee9343860697131602862, type: 2}
   - {fileID: 11400000, guid: ce153079c6959354c9ae224f03201e4b, type: 2}
   - {fileID: 11400000, guid: a132fff7375e45344add3dd9123bc36f, type: 2}
@@ -50,7 +50,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 89a02107a22beee4184f0a4990a1a007, type: 2}
   - {fileID: 11400000, guid: d66f877dfea2bb2428dce39dbf0277fc, type: 2}
   - {fileID: 11400000, guid: dd571700381de75409de9e1618ae1f40, type: 2}
-  - {fileID: 11400000, guid: 8bb01ea19684c894badaf1de57b3eac1, type: 2}
   - {fileID: 11400000, guid: afaa90087d668ec4db2af9110726bc0b, type: 2}
   quests:
   - {fileID: 11400000, guid: 7b2b1de0503f5e24d9dc0abdb85a3262, type: 2}
@@ -67,7 +66,26 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8f689824ee376654f872399de6b8c678, type: 2}
   - {fileID: 11400000, guid: 7a6329bae21658a42ac598bff304996f, type: 2}
   - {fileID: 11400000, guid: e9c5be2f962b8ac42ae149e58ac19a4b, type: 2}
-  - {fileID: 11400000, guid: 0ac66318b25f6af408c8b4c78d89a577, type: 2}
   - {fileID: 11400000, guid: c0ec2cbbb951dff438db49758d195352, type: 2}
+  - {fileID: 11400000, guid: b6ba64b35d10f454b95729d049a482a5, type: 2}
+  clients:
+  - {fileID: 11400000, guid: 4a05ccce88a04584db4a44936b9831cf, type: 2}
+  - {fileID: 11400000, guid: f44642ccbb271444097c8fa2ad5e83df, type: 2}
+  - {fileID: 11400000, guid: 6208dab314f0ad24e952a15396cdda41, type: 2}
+  - {fileID: 11400000, guid: deaa28de36b66c748be0a0f6f07294bc, type: 2}
+  - {fileID: 11400000, guid: 09dc01a4b2ff3914a911651610cac669, type: 2}
+  - {fileID: 11400000, guid: 2102824f44b218d43a646ca0b6b8c892, type: 2}
+  - {fileID: 11400000, guid: 5c64772242f115940b31c95a47620cf6, type: 2}
+  - {fileID: 11400000, guid: 5e6093dd0e5686a4991bda0afad9d76d, type: 2}
+  - {fileID: 11400000, guid: ca00aaba9573fc941b6ba83b4a5b5bbd, type: 2}
+  - {fileID: 11400000, guid: 520a5969e956c244b8446e2e30f42f58, type: 2}
+  - {fileID: 11400000, guid: 50eb64c06cf24014c9867e168e866e11, type: 2}
+  - {fileID: 11400000, guid: ebbd34b360003d04d82ea8eba66f520b, type: 2}
+  - {fileID: 11400000, guid: 8e5bfde2a2ebd0a409343f7d64367bb6, type: 2}
+  - {fileID: 11400000, guid: 24d31fc279bcefb4291aa0d5ec65e990, type: 2}
+  - {fileID: 11400000, guid: 66f62adb723c8a14f830ff921cc0af47, type: 2}
+  - {fileID: 11400000, guid: 6d6ce2c1c3348c943a503a9b561ab5a2, type: 2}
+  - {fileID: 11400000, guid: a5e3f33bca9ad1a46a9d0de2e5a2c743, type: 2}
+  - {fileID: 11400000, guid: 7e7ff7a3ad3f8a441a37d1ef5b5ddb5f, type: 2}
   sleepPotion: {fileID: 11400000, guid: d90363fa66aa45347969eba7cb297d30, type: 2}
   sleepIngredient: {fileID: 11400000, guid: 56576e2cd2da023429f14be9af9d1117, type: 2}

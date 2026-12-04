@@ -137,7 +137,7 @@ public class QuestJournalUI : MonoBehaviour
     {
         VisualElement card = questCardTemplate.Instantiate();
 
-        card.Q<Label>("VillagerName").text = quest.VillagerName;
+        card.Q<Label>("VillagerName").text = quest.ClientName;
         card.Q<Label>("MissionName").text = quest.MissionName;
 
         VisualElement rowsContainer = card.Q<VisualElement>("RowsContainer");
@@ -176,7 +176,7 @@ public class QuestJournalUI : MonoBehaviour
     {
         VisualElement card = questCardTemplate.Instantiate();
 
-        card.Q<Label>("VillagerName").text = quest.VillagerName;
+        card.Q<Label>("VillagerName").text = quest.ClientName;
         card.Q<Label>("MissionName").text = quest.MissionName;
 
         VisualElement rowsContainer = card.Q<VisualElement>("RowsContainer");

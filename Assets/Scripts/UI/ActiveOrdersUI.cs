@@ -155,6 +155,7 @@ public class ActiveOrdersUI : MonoBehaviour
         description.text = summary;
 
         card.Q<Label>("GoldAmount").text = quest.MoneyReward.ToString();
+        ClientData.ApplyPortrait(card.Q<VisualElement>("ClientPortrait"), quest.Client);
 
         // Receta alterna con el resumen del pedido
         Button recipeButton = card.Q<Button>("OpenRecipeButton");
@@ -179,13 +180,16 @@ public class ActiveOrdersUI : MonoBehaviour
     private string BuildSummary(QuestData quest, bool delivered)
     {
         string potion = quest.Potion != null ? quest.Potion.DisplayName : "";
-        string text = string.IsNullOrEmpty(quest.VillagerName)
+        string text = string.IsNullOrEmpty(quest.ClientName)
             ? potion
-            : GameText.Pick($"Para {quest.VillagerName}: {potion}", $"For {quest.VillagerName}: {potion}");
+            : GameText.Pick($"Para {quest.ClientName}: {potion}", $"For {quest.ClientName}: {potion}");
 
+        // La descripción de la misión reemplaza al estado; lo entregado sigue avisando que la paga llega al dormir
         string status;
         if (delivered)
             status = GameText.Pick("Entregado: la paga llega al dormir", "Delivered: payment arrives when you sleep");
+        else if (quest.HasSummary)
+            status = quest.Summary;
         else if (QuestRequirements.GetUncoveredQuests(questManager).Contains(quest))
             status = GameText.Pick("Falta prepararlo", "Still to brew");
         else

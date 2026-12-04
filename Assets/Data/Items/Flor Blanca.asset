@@ -14,14 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: flor_blanca
   displayName: Flor Blanca
-  description: Crecen cerca de caminos, les gusta recibir mucho sol.
+  description: Crecen entre las tumbas del cementerio, donde les da el sol.
   table: 0
   processable: 1
   isKeyItem: 0
+  rawTableScale: 1
+  processedTableScale: 0.76
   rawIcon: {fileID: 21300000, guid: 3e8d3a59c6a9e4740852665e573535ff, type: 3}
   rawModel: {fileID: 7255502035055602732, guid: 297cda47cf4f2f24bbdbd8b9c9b4360d, type: 3}
   basketScale: 1
+  basketRotation: {x: 0, y: 0, z: 0}
   processedName: Flor Blanca Polvo
   processedIcon: {fileID: 21300000, guid: 79f325906a42a68418bbb4cdb1af3051, type: 3}
   processedModel: {fileID: 6306181808556498813, guid: 30a6335083ddc0a4e88f274a8a95c378, type: 3}
-  processedTableScale: 0.76

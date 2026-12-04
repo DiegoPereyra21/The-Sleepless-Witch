@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: sebas_2
   displayName: Por que comer variado...
-  villagerName: Sebas Housen
+  client: {fileID: 11400000, guid: 09dc01a4b2ff3914a911651610cac669, type: 2}
   potion: {fileID: 11400000, guid: e43ce8b4cc37b2643b2ad55804656982, type: 2}
   moneyReward: 20
   availableDay: 3
+  letterEs: 
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0

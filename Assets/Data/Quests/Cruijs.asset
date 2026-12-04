@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: cruijs_0
   displayName: Para seguir viciando a Brotato...
-  villagerName: Cruijs
+  client: {fileID: 11400000, guid: 6208dab314f0ad24e952a15396cdda41, type: 2}
   potion: {fileID: 11400000, guid: 40833a3db79b044459627a5ccd9b5313, type: 2}
   moneyReward: 20
   availableDay: 4
+  letterEs: 
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0

@@ -14,6 +14,7 @@
             <ui:ScrollView name="OrdersScrollView" vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden" class="orders-scroll-view">
                 <ui:VisualElement name="OrderList" class="order-list">
                     <ui:VisualElement name="OrderCard_01" class="order-card">
+                        <ui:VisualElement name="ClientPortrait" class="client-portrait"/>
                         <ui:VisualElement class="order-info">
                             <ui:Label name="OrderTitle" text="Example Order" class="order-title"/>
                             <ui:Label name="OrderDescription" text="A short description of the order." class="order-description"/>

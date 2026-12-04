@@ -16,6 +16,11 @@ public class QuestManager : MonoBehaviour
     public IReadOnlyList<QuestData> PendingDeliveries => pendingDeliveries;
     public const int MaxActiveQuests = 3;
 
+    // Quests ya entregadas: algunas cartas esperan a que otra se haya entregado
+    private readonly HashSet<string> completedIds = new HashSet<string>();
+
+    public bool HasCompleted(QuestData quest) => quest != null && completedIds.Contains(quest.Id);
+
     public bool IsQuestActive(QuestData quest) => activeQuests.Contains(quest);
     public bool IsAtCapacity() => activeQuests.Count >= MaxActiveQuests;
 
@@ -65,6 +70,7 @@ public class QuestManager : MonoBehaviour
 
     public void CompleteQuest(QuestData quest)
     {
+        if (quest != null) completedIds.Add(quest.Id);
         activeQuests.Remove(quest);
         OnQuestsChanged?.Invoke();
     }
@@ -81,6 +87,8 @@ public class QuestManager : MonoBehaviour
         foreach (QuestData quest in pendingDeliveries)
             data.pendingDeliveryIds.Add(quest.Id);
 
+        data.completedIds.AddRange(completedIds);
+
         string json = JsonUtility.ToJson(data);
         PlayerPrefs.SetString(SaveKey, json);
         PlayerPrefs.Save();
@@ -92,6 +100,7 @@ public class QuestManager : MonoBehaviour
     {
         activeQuests.Clear();
         pendingDeliveries.Clear();
+        completedIds.Clear();
 
         if (TutorialModeFlag.IsActive)
         {
@@ -116,6 +125,9 @@ public class QuestManager : MonoBehaviour
                 activeQuests.Add(quest);
         }
 
+        if (data.completedIds != null)
+            completedIds.UnionWith(data.completedIds);
+
         foreach (string id in data.pendingDeliveryIds)
         {
             QuestData quest = database.FindQuest(id);
@@ -132,6 +144,7 @@ public class QuestManager : MonoBehaviour
     {
         public List<string> questIds = new List<string>();
         public List<string> pendingDeliveryIds = new List<string>();
+        public List<string> completedIds = new List<string>();
     }
 
     // Con el ojo de leprechaun lo único que importa es la poción del sueño:

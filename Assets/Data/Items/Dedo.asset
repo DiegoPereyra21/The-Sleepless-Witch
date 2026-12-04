@@ -14,14 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: dedo
   displayName: Dedo
-  description: Se consigue excavando tumbas humanas, raros de localizar pero faciles
-    de mantener.
+  description: "Se consigue excavando las tumbas del cementerio. Raros de localizar,
+    pero f\xE1ciles de mantener."
   table: 1
   processable: 0
   isKeyItem: 0
+  rawTableScale: 1
+  processedTableScale: 1
   rawIcon: {fileID: 21300000, guid: b8ab5a9643595374bb59260772e43078, type: 3}
   rawModel: {fileID: 3083801397981548104, guid: a36737bfe0d69d6419674a147fc57d73, type: 3}
   basketScale: 1
+  basketRotation: {x: 0, y: 0, z: 0}
   processedName: 
   processedIcon: {fileID: 0}
   processedModel: {fileID: 0}

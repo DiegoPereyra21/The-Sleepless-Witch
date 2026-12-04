@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: furia_2
   displayName: Necesito recordar...
-  villagerName: Furia Firewrath
+  client: {fileID: 11400000, guid: deaa28de36b66c748be0a0f6f07294bc, type: 2}
   potion: {fileID: 11400000, guid: 40833a3db79b044459627a5ccd9b5313, type: 2}
   moneyReward: 20
   availableDay: 5
+  letterEs: 
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0

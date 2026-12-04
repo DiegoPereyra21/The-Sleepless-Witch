@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: cafecito_2
   displayName: Como sera vivir como un caracol?...
-  villagerName: Cafecito
+  client: {fileID: 11400000, guid: f44642ccbb271444097c8fa2ad5e83df, type: 2}
   potion: {fileID: 11400000, guid: a132fff7375e45344add3dd9123bc36f, type: 2}
   moneyReward: 20
   availableDay: 3
+  letterEs: 
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0

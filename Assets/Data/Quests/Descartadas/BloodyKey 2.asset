@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: bloodykey_2
   displayName: A falta de horas...
-  villagerName: BloodyKey
+  client: {fileID: 11400000, guid: 4a05ccce88a04584db4a44936b9831cf, type: 2}
   potion: {fileID: 11400000, guid: e3cf01db7f6870346b2393e4daabacc7, type: 2}
   moneyReward: 10
   availableDay: 6
+  letterEs: 
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0

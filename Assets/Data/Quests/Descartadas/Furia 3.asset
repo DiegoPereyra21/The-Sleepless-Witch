@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: furia_3
   displayName: La mala suerte continua...
-  villagerName: Furia Firewrath
+  client: {fileID: 11400000, guid: deaa28de36b66c748be0a0f6f07294bc, type: 2}
   potion: {fileID: 11400000, guid: 7b4b5d4673a7d86478facb632ff80182, type: 2}
   moneyReward: 10
   availableDay: 7
+  letterEs: 
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0

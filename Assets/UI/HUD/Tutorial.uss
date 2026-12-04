@@ -65,3 +65,8 @@
     margin-top: 0;
     font-size: 27px;
 }
+
+/* Lista de pasos y flecha: misma tipografía que el cartel */
+.tutorial-hud {
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Alegreya,Jim_Nightshade,Noto_Serif/Alegreya/Alegreya-Italic-VariableFont_wght.ttf?fileID=12800000&guid=abb940bfb20575541b04e7e3299b35c1&type=3#Alegreya-Italic-VariableFont_wght");
+}

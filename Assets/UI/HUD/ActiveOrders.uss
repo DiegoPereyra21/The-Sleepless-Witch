@@ -4,7 +4,7 @@
     justify-content: center;
     align-items: center;
     background-color: rgba(12, 5, 20, 0.96);
-    -unity-font-definition: url("project://database/Assets/Art/Fonts/Alegreya,Jim_Nightshade,Noto_Serif/Alegreya/static/Alegreya-Regular.ttf?fileID=12800000&guid=949d24c53b475394db78c3a8f5b3a66b&type=3#Alegreya-Regular");
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Medium.ttf?fileID=12800000&guid=6b232d406d079394c924e0b219b15cd8&type=3#CormorantGaramond-Medium");
 }
 
 .main-container {
@@ -104,6 +104,21 @@
 
 .order-card:hover {
     background-color: rgba(62, 36, 86, 0.97);
+}
+
+.client-portrait {
+    width: 130px;
+    height: 130px;
+    flex-shrink: 0;
+    margin-right: 26px;
+    background-color: rgb(160, 137, 116);
+    border-width: 3px;
+    border-color: rgb(91, 48, 37);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    -unity-background-scale-mode: scale-and-crop;
 }
 
 .order-info {

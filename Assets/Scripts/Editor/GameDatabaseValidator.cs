@@ -257,8 +257,15 @@ public class GameDatabaseValidator : IPreprocessBuildWithReport
             if (!quest.TutorialOnly && quest.AvailableDay > GameProgressManager.TotalDays)
                 result.Warning($"'{quest.name}' sale el día {quest.AvailableDay} pero la partida dura {GameProgressManager.TotalDays}.", quest);
 
-            if (string.IsNullOrWhiteSpace(quest.VillagerName))
-                result.Warning($"'{quest.name}' no tiene aldeano.", quest);
+            if (quest.Client == null)
+            {
+                if (!quest.TutorialOnly)
+                    result.Warning($"'{quest.name}' no tiene cliente.", quest);
+            }
+            else if (!db.Clients.Contains(quest.Client))
+                result.Error($"'{quest.name}': el cliente '{quest.Client.name}' no está en el GameDatabase.", quest);
+
+            ValidateRequirement(db, quest, result);
 
             if (quest.Potion == null)
                 result.Error($"'{quest.name}' no tiene poción asignada.", quest);
@@ -278,6 +285,42 @@ public class GameDatabaseValidator : IPreprocessBuildWithReport
             if (asset != null && !db.Quests.Contains(asset))
                 result.Warning($"La quest '{asset.name}' no está en el GameDatabase: el buzón no la va a ofrecer.", asset);
         }
+
+        foreach (string guid in AssetDatabase.FindAssets("t:ClientData"))
+        {
+            ClientData asset = AssetDatabase.LoadAssetAtPath<ClientData>(AssetDatabase.GUIDToAssetPath(guid));
+            if (asset != null && !db.Clients.Contains(asset))
+                result.Warning($"El cliente '{asset.name}' no está en el GameDatabase.", asset);
+        }
+    }
+
+    // La carta que pide haber entregado otra: que exista en el catálogo, no se espere a sí misma ni haga un ciclo
+    private static void ValidateRequirement(GameDatabase db, QuestData quest, Result result)
+    {
+        QuestData required = quest.Requires;
+        if (required == null) return;
+
+        if (!db.Quests.Contains(required))
+        {
+            result.Error($"'{quest.name}' requiere '{required.name}', que no está en el GameDatabase: nunca va a salir.", quest);
+            return;
+        }
+
+        if (required.TutorialOnly != quest.TutorialOnly)
+            result.Error($"'{quest.name}' requiere '{required.name}', que es de {(required.TutorialOnly ? "tutorial" : "partida")}: nunca va a salir.", quest);
+
+        HashSet<QuestData> seen = new HashSet<QuestData> { quest };
+        for (QuestData step = required; step != null; step = step.Requires)
+        {
+            if (!seen.Add(step))
+            {
+                result.Error($"'{quest.name}' queda en un ciclo de requisitos con '{step.name}'.", quest);
+                return;
+            }
+        }
+
+        if (required.AvailableDay > quest.AvailableDay)
+            result.Warning($"'{quest.name}' sale el día {quest.AvailableDay} pero lo que requiere ('{required.name}') recién sale el día {required.AvailableDay}.", quest);
     }
 
     private static void ValidateSpecialReferences(GameDatabase db, Result result)

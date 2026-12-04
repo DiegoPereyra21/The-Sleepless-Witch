@@ -46,6 +46,9 @@ public class DayTransition : MonoBehaviour
     private bool endingPlaying;
 
     // Mientras corre una transición o un final, el tiempo lo maneja esta clase: la pausa no debe tocarlo
+    // Con el texto del día ya a la vista, antes de que vuelva el juego (el tutorial termina ahí)
+    public static event Action IntroTextShown;
+
     public static bool IsBusy => current != null && (current.transitionCoroutine != null || current.endingPlaying);
 
     private Label moneyValue;
@@ -214,8 +217,13 @@ public class DayTransition : MonoBehaviour
 
         SetHudVisible(false);
 
+        if (TutorialModeFlag.IsActive)
+        {
+            dayTitle.text = GameText.Pick("Tutorial completo", "Tutorial complete");
+            daySubtitle.text = GameText.Pick("Cobraste tus pedidos. Ahora, a trabajar de verdad...", "You got paid for your orders. Now, time for real work...");
+        }
         // Al continuar una partida se puede volver de día
-        if (GameProgressManager.Instance.IsNightActive)
+        else if (GameProgressManager.Instance.IsNightActive)
         {
             dayTitle.text = GameText.Pick("Noche ", "Night ") + day;
             daySubtitle.text = GameText.Pick("La oscuridad comienza...", "Darkness falls...");
@@ -237,6 +245,7 @@ public class DayTransition : MonoBehaviour
         daySubtitle.RemoveFromClassList("breathing");
 
         onComplete?.Invoke();
+        IntroTextShown?.Invoke();
 
         yield return Fade(1f, 0f);
 

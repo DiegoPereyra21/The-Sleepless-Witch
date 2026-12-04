@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: osvaldo_quest
   displayName: Lo de siempre...
-  villagerName: OSVALDO
+  client: {fileID: 11400000, guid: 5e6093dd0e5686a4991bda0afad9d76d, type: 2}
   potion: {fileID: 11400000, guid: a4bf350eee36b8e478e544628382159d, type: 2}
   moneyReward: 30
   availableDay: 5
+  letterEs: 
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0

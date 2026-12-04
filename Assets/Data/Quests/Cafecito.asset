@@ -14,7 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: cafecito_0
   displayName: Animando la fiesta...
-  villagerName: Cafecito
+  client: {fileID: 11400000, guid: f44642ccbb271444097c8fa2ad5e83df, type: 2}
   potion: {fileID: 11400000, guid: 055851faf71ee9343860697131602862, type: 2}
   moneyReward: 20
   availableDay: 2
+  summaryEs: probando
+  summaryEn: 
+  letterEs: probando probando probando
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0

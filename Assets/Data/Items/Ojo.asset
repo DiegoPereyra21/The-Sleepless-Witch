@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: ojo
   displayName: Ojo
-  description: Se recolectan de las flores del ojos, usualmente se encuentran alrededor
-    de cementerios o lugares donde se encuentran cadaveres.
+  description: Se recolectan de las flores de ojo que crecen en el pantano.
   table: 1
   processable: 0
   isKeyItem: 0
+  rawTableScale: 1
+  processedTableScale: 1
   rawIcon: {fileID: 21300000, guid: fa82c49a1a7c62b479c7838a4b5c595d, type: 3}
   rawModel: {fileID: 3135222020907653588, guid: 72e92e3b41293244fbf5828909652fe0, type: 3}
   basketScale: 0.85

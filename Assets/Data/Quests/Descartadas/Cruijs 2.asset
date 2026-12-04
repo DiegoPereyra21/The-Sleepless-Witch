@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: cruijs_2
   displayName: A ver si encuentro mis llaves...
-  villagerName: Cruijs
+  client: {fileID: 11400000, guid: 6208dab314f0ad24e952a15396cdda41, type: 2}
   potion: {fileID: 11400000, guid: f1125af579d2f7c44b69cdfa428c9127, type: 2}
   moneyReward: 10
   availableDay: 6
+  letterEs: 
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0

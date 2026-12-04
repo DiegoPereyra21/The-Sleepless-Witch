@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: hada
   displayName: Hada
-  description: Las hadas cuidan el bosque, van y vienen por todos lados, es mas facil
-    encontrarlas en el centro del bosque que por los bordes.
+  description: Viven en su claro, al sudeste del bosque. Afuera casi no se las ve.
   table: 1
   processable: 1
   isKeyItem: 0
@@ -24,6 +23,7 @@ MonoBehaviour:
   rawIcon: {fileID: 21300000, guid: 3ecf6b58a4a37b54c904ffdcd148d82c, type: 3}
   rawModel: {fileID: 6590866449139015112, guid: 74b97f2f3ffc9a748bc262ea20850b77, type: 3}
   basketScale: 1
+  basketRotation: {x: 0, y: 0, z: 0}
   processedName: Hada Cortada
   processedIcon: {fileID: 21300000, guid: 35dcf150a6d5a8a429971fcb733a05c3, type: 3}
   processedModel: {fileID: 6590866449139015112, guid: cabcabe6ebd6d244e8dbc9b10ed20972, type: 3}

@@ -13,9 +13,21 @@ MonoBehaviour:
   m_Name: Jugo de frutas
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: tutorial_frutas
-  displayName: Pocion de frutas
-  villagerName: Tutorial
+  displayName: Jugo de frutas
+  client: {fileID: 0}
   potion: {fileID: 11400000, guid: afaa90087d668ec4db2af9110726bc0b, type: 2}
   moneyReward: 50
   availableDay: 1
+  summaryEs: Una naranja cortada y una fruta roja entera. Crecen en el bosque, cerca
+    de tu puerta.
+  summaryEn: A sliced orange and a whole red fruit. Both grow in the forest, close
+    to your door.
+  letterEs: "Me qued\xE9 sin jugo para la merienda. Con una fruta naranja cortada
+    y una roja entera me arreglo.\n\nLas dos crecen en el bosque, cerca de tu puerta."
+  letterEn: 'I ran out of juice for teatime. A sliced orange fruit and a whole red
+    one will do.
+
+
+    Both grow in the forest, close to your door.'
+  requires: {fileID: 0}
   tutorialOnly: 1

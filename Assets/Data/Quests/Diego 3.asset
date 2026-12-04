@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: diego_3
   displayName: Esto no pega...
-  villagerName: Diego Thunderhand
+  client: {fileID: 11400000, guid: 2102824f44b218d43a646ca0b6b8c892, type: 2}
   potion: {fileID: 11400000, guid: feb569f1568ed474094c77425c51c792, type: 2}
   moneyReward: 20
   availableDay: 2
+  letterEs: 
+  letterEn: 
+  requires: {fileID: 0}
+  tutorialOnly: 0
