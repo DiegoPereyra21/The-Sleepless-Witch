@@ -1,9 +1,9 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/Grimoire/Grimoire.uss?fileID=7433441132597879392&amp;guid=5554ec0bfe576cd42a3a5492c445645b&amp;type=3#Grimoire"/>
     <ui:VisualElement name="Grimoire" class="grimoire">
-        <ui:VisualElement name="BookContainer" class="book-container">
+        <ui:VisualElement name="BookContainer" class="book-container" style="height: 94%; width: 91%;">
             <ui:VisualElement name="BookBackground" class="book-background"/>
-            <ui:VisualElement name="LeftPage" class="book-page left-page">
+            <ui:VisualElement name="LeftPage" class="book-page left-page" style="background-image: none;">
                 <ui:VisualElement name="LeftPageContent" class="page-content"/>
             </ui:VisualElement>
             <ui:VisualElement name="BookSpine" class="book-spine" style="height: 873px;"/>
