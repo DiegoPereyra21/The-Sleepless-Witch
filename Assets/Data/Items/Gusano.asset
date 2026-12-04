@@ -16,6 +16,7 @@ MonoBehaviour:
   displayName: Gusano
   description: "Viven dentro de los troncos ca\xEDdos y con musgo que hay por el
     bosque."
+  harvestDescription: 
   table: 1
   processable: 1
   isKeyItem: 0
@@ -35,4 +36,4 @@ MonoBehaviour:
   processedNote: 
   harvestNote: "Se sacan de los troncos ca\xEDdos, por todo el bosque menos el claro
     de las hadas."
-  harvestImage: {fileID: 0}
+  harvestImage: {fileID: 21300000, guid: d2c90f1b4fd31b744881a1eb5b5bbdf1, type: 3}

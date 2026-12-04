@@ -11,13 +11,13 @@ GameObject:
   - component: {fileID: 7989994254991365608}
   - component: {fileID: 723044817294433570}
   - component: {fileID: 5535930555706530981}
-  - component: {fileID: -3281913056171711633}
   - component: {fileID: 4894685338703811008}
   - component: {fileID: 1608406175643808536}
   - component: {fileID: 3024677493707941108}
   - component: {fileID: 4489558489898575433}
   - component: {fileID: 1285408530882922425}
   - component: {fileID: 648638816809466268}
+  - component: {fileID: 8672161046887016234}
   m_Layer: 8
   m_Name: Hongo Rojo
   m_TagString: Untagged
@@ -98,28 +98,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &-3281913056171711633
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5128585774460825056}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 2bc72785a14a8294e972ecfb7722c906, type: 2}
 --- !u!114 &4894685338703811008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -288,3 +266,24 @@ MonoBehaviour:
   closeDistance: 7
   closeStrength: 0.35
   fadeSpeed: 2.5
+--- !u!65 &8672161046887016234
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5128585774460825056}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.9862964, y: 4.675165, z: 3.0660493}
+  m_Center: {x: 0.5007614, y: 2.3375826, z: -0.0041840076}

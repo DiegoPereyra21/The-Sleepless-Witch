@@ -15,6 +15,7 @@ MonoBehaviour:
   id: ojo
   displayName: Ojo
   description: Se recolectan de las flores de ojo que crecen en el pantano.
+  harvestDescription: 
   table: 1
   processable: 0
   isKeyItem: 0
@@ -33,4 +34,4 @@ MonoBehaviour:
   ofeliaNote: "No le gusta que lo agarren. A m\xED tampoco, la verdad."
   processedNote: 
   harvestNote: "Se arrancan de las flores de ojo del pantano. Solo crecen ah\xED."
-  harvestImage: {fileID: 0}
+  harvestImage: {fileID: 21300000, guid: f5711a40cd91e9243bc469095595adcb, type: 3}

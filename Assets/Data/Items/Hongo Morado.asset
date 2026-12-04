@@ -15,6 +15,7 @@ MonoBehaviour:
   id: hongo_morado
   displayName: Hongo Morado
   description: "Crecen alrededor del cementerio, donde la tierra huele a descomposici\xF3n."
+  harvestDescription: 
   table: 0
   processable: 1
   isKeyItem: 0
@@ -34,4 +35,4 @@ MonoBehaviour:
   processedNote: 
   harvestNote: Se arranca del suelo alrededor del cementerio, del lado de afuera
     de las rejas.
-  harvestImage: {fileID: 0}
+  harvestImage: {fileID: 21300000, guid: 88996fee6320bd846b4951d885c4b9be, type: 3}

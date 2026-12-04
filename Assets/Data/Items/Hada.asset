@@ -15,6 +15,7 @@ MonoBehaviour:
   id: hada
   displayName: Hada
   description: Viven en su claro, al sudeste del bosque. Afuera casi no se las ve.
+  harvestDescription: 
   table: 1
   processable: 1
   isKeyItem: 0
@@ -35,4 +36,4 @@ MonoBehaviour:
   processedNote: 
   harvestNote: "Se atrapan al vuelo, de noche. Fuera de su claro casi no hay: conviene
     ir directo ah\xED."
-  harvestImage: {fileID: 0}
+  harvestImage: {fileID: 21300000, guid: 29ddda0df1e4c114bbeaeee61c9da25e, type: 3}

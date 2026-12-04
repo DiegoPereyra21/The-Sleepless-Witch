@@ -29,11 +29,11 @@ public class AudioSettingsUI : MonoBehaviour
     // Aplica los volúmenes guardados sin necesidad de tener la UI abierta
     public static void ApplySavedVolumes()
     {
-        AkSoundEngine.SetRTPCValue(GeneralRTPC, PlayerPrefs.GetFloat(GeneralKey, GeneralDefaultVolume));
-        AkSoundEngine.SetRTPCValue(MenuRTPC, PlayerPrefs.GetFloat(MenuKey, DefaultVolume));
-        AkSoundEngine.SetRTPCValue(MusicRTPC, PlayerPrefs.GetFloat(MusicKey, DefaultVolume));
-        AkSoundEngine.SetRTPCValue(SFXRTPC, PlayerPrefs.GetFloat(SFXKey, DefaultVolume));
-        AkSoundEngine.SetRTPCValue(AmbientRTPC, PlayerPrefs.GetFloat(AmbientKey, DefaultVolume));
+        AkUnitySoundEngine.SetRTPCValue(GeneralRTPC, PlayerPrefs.GetFloat(GeneralKey, GeneralDefaultVolume));
+        AkUnitySoundEngine.SetRTPCValue(MenuRTPC, PlayerPrefs.GetFloat(MenuKey, DefaultVolume));
+        AkUnitySoundEngine.SetRTPCValue(MusicRTPC, PlayerPrefs.GetFloat(MusicKey, DefaultVolume));
+        AkUnitySoundEngine.SetRTPCValue(SFXRTPC, PlayerPrefs.GetFloat(SFXKey, DefaultVolume));
+        AkUnitySoundEngine.SetRTPCValue(AmbientRTPC, PlayerPrefs.GetFloat(AmbientKey, DefaultVolume));
     }
 
     private void OnEnable()
@@ -92,7 +92,7 @@ public class AudioSettingsUI : MonoBehaviour
 
     private void OnGeneralChanged(ChangeEvent<float> evt)
     {
-        AkSoundEngine.SetRTPCValue(GeneralRTPC, evt.newValue);
+        AkUnitySoundEngine.SetRTPCValue(GeneralRTPC, evt.newValue);
 
         PlayerPrefs.SetFloat(GeneralKey, evt.newValue);
         PlayerPrefs.Save();
@@ -100,7 +100,7 @@ public class AudioSettingsUI : MonoBehaviour
 
     private void OnMenuChanged(ChangeEvent<float> evt)
     {
-        AkSoundEngine.SetRTPCValue(MenuRTPC, evt.newValue);
+        AkUnitySoundEngine.SetRTPCValue(MenuRTPC, evt.newValue);
 
         PlayerPrefs.SetFloat(MenuKey, evt.newValue);
         PlayerPrefs.Save();
@@ -108,7 +108,7 @@ public class AudioSettingsUI : MonoBehaviour
 
     private void OnMusicChanged(ChangeEvent<float> evt)
     {
-        AkSoundEngine.SetRTPCValue(MusicRTPC, evt.newValue);
+        AkUnitySoundEngine.SetRTPCValue(MusicRTPC, evt.newValue);
 
         PlayerPrefs.SetFloat(MusicKey, evt.newValue);
         PlayerPrefs.Save();
@@ -116,7 +116,7 @@ public class AudioSettingsUI : MonoBehaviour
 
     private void OnSFXChanged(ChangeEvent<float> evt)
     {
-        AkSoundEngine.SetRTPCValue(SFXRTPC, evt.newValue);
+        AkUnitySoundEngine.SetRTPCValue(SFXRTPC, evt.newValue);
 
         PlayerPrefs.SetFloat(SFXKey, evt.newValue);
         PlayerPrefs.Save();
@@ -124,7 +124,7 @@ public class AudioSettingsUI : MonoBehaviour
 
     private void OnAmbientChanged(ChangeEvent<float> evt)
     {
-        AkSoundEngine.SetRTPCValue(AmbientRTPC, evt.newValue);
+        AkUnitySoundEngine.SetRTPCValue(AmbientRTPC, evt.newValue);
 
         PlayerPrefs.SetFloat(AmbientKey, evt.newValue);
         PlayerPrefs.Save();
@@ -138,11 +138,11 @@ public class AudioSettingsUI : MonoBehaviour
         sfxSlider.value = DefaultVolume;
         ambientSlider.value = DefaultVolume;
 
-        AkSoundEngine.SetRTPCValue(GeneralRTPC, GeneralDefaultVolume);
-        AkSoundEngine.SetRTPCValue(MenuRTPC, DefaultVolume);
-        AkSoundEngine.SetRTPCValue(MusicRTPC, DefaultVolume);
-        AkSoundEngine.SetRTPCValue(SFXRTPC, DefaultVolume);
-        AkSoundEngine.SetRTPCValue(AmbientRTPC, DefaultVolume);
+        AkUnitySoundEngine.SetRTPCValue(GeneralRTPC, GeneralDefaultVolume);
+        AkUnitySoundEngine.SetRTPCValue(MenuRTPC, DefaultVolume);
+        AkUnitySoundEngine.SetRTPCValue(MusicRTPC, DefaultVolume);
+        AkUnitySoundEngine.SetRTPCValue(SFXRTPC, DefaultVolume);
+        AkUnitySoundEngine.SetRTPCValue(AmbientRTPC, DefaultVolume);
 
         PlayerPrefs.SetFloat(GeneralKey, GeneralDefaultVolume);
         PlayerPrefs.SetFloat(MenuKey, DefaultVolume);

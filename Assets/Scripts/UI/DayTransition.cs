@@ -17,7 +17,6 @@ public class DayTransition : MonoBehaviour
         EndOfDay
     }
 
-    [SerializeField] private TransitionType transitionType = TransitionType.Automatic;
     [SerializeField] private float fadeDuration = 0.8f;
     [SerializeField] private float textDuration = 2f;
     [SerializeField] private bool triggerOnlyOnce = true;

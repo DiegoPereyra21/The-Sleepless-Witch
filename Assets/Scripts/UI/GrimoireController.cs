@@ -109,6 +109,7 @@ public class GrimoireController : MonoBehaviour
 
         nextButton?.RegisterCallback<ClickEvent>(OnNextClicked);
         previousButton?.RegisterCallback<ClickEvent>(OnPreviousClicked);
+        startTab?.RegisterCallback<ClickEvent>(OnStartClicked);
         ingredientsTab?.RegisterCallback<ClickEvent>(OnIngredientsClicked);
         potionsTab?.RegisterCallback<ClickEvent>(OnPotionsClicked);
         notesTab?.RegisterCallback<ClickEvent>(OnNotesClicked);
@@ -144,6 +145,7 @@ public class GrimoireController : MonoBehaviour
 
         nextButton?.UnregisterCallback<ClickEvent>(OnNextClicked);
         previousButton?.UnregisterCallback<ClickEvent>(OnPreviousClicked);
+        startTab?.UnregisterCallback<ClickEvent>(OnStartClicked);
         ingredientsTab?.UnregisterCallback<ClickEvent>(OnIngredientsClicked);
         potionsTab?.UnregisterCallback<ClickEvent>(OnPotionsClicked);
         notesTab?.UnregisterCallback<ClickEvent>(OnNotesClicked);
@@ -210,6 +212,7 @@ public class GrimoireController : MonoBehaviour
 
     private void OnNextClicked(ClickEvent evt) => ShowSpread(currentSpread + 1);
     private void OnPreviousClicked(ClickEvent evt) => ShowSpread(currentSpread - 1);
+    private void OnStartClicked(ClickEvent evt) => ShowSpread(0);
     private void OnIngredientsClicked(ClickEvent evt) => ShowSpread(ingredientsSpread);
     private void OnPotionsClicked(ClickEvent evt) => ShowSpread(potionsSpread);
     private void OnNotesClicked(ClickEvent evt) => ShowSpread(notesSpread);
@@ -373,8 +376,13 @@ public class GrimoireController : MonoBehaviour
 
         SetLabel(root, "IngredientTitle" + suffix, item.DisplayName);
         SetImage(root.Q<Image>("IngredientImage" + suffix), item.GrimoireImage, missingIngredientImage);
-        SetImage(root.Q<Image>("HarvestImage" + suffix), item.HarvestImage, missingHarvestImage);
-        SetBoxText(root.Q<VisualElement>("HarvestText" + suffix), item.HarvestDescription);
+        Image harvestImage = root.Q<Image>("HarvestImage" + suffix);
+        SetImage(harvestImage, item.HarvestImage, missingHarvestImage);
+        // Las fotos son cuadradas y las cajas no: se recortan para llenarlas
+        if (harvestImage != null)
+            harvestImage.scaleMode = ScaleMode.ScaleAndCrop;
+        string harvestText = string.IsNullOrEmpty(item.HarvestNote) ? item.HarvestDescription : item.HarvestNote;
+        SetBoxText(root.Q<VisualElement>("HarvestText" + suffix), harvestText);
 
         switch (item.GrimoireTemplate)
         {
@@ -448,10 +456,13 @@ public class GrimoireController : MonoBehaviour
         return page;
     }
 
-    // Una fila por ingrediente: dibujo + proceso. La flecha queda en la fila del medio.
+    // Los ingredientes van en una grilla de hasta dos columnas, lo más grandes que entren,
+    // con el proceso como un sello en la esquina. La flecha queda entre la grilla y el caldero.
     private void BuildRecipe(VisualElement page, PotionData potion)
     {
         VisualElement list = page.Q<VisualElement>("RecipeIngredients");
+        VisualElement content = page.Q<VisualElement>("RecipeContent");
+        VisualElement result = page.Q<VisualElement>("RecipeResult");
         VisualElement firstRow = page.Q<VisualElement>("RecipeIngredientRow1");
         if (list == null || firstRow == null) return;
 
@@ -468,56 +479,144 @@ public class GrimoireController : MonoBehaviour
             return;
         }
 
-        int arrowRow = (ingredients.Count - 1) / 2;
-
-        for (int i = 0; i < ingredients.Count; i++)
+        Image arrow = firstRow.Q<Image>("RecipeArrow");
+        if (arrow != null && content != null && result != null)
         {
-            VisualElement row = firstRow;
-            if (i > 0)
-            {
-                row = potionTemplate.Instantiate().Q<VisualElement>("RecipeIngredientRow1");
-                row.RemoveFromHierarchy();
-                list.Add(row);
-            }
-
-            // Entran tres filas; con más se achican para que no se salgan
-            if (ingredients.Count > 3)
-                row.style.height = Length.Percent(92f / ingredients.Count);
-
-            FillRecipeRow(row, ingredients[i], i == arrowRow);
+            arrow.RemoveFromHierarchy();
+            arrow.style.left = 0;
+            arrow.style.width = Length.Percent(7);
+            arrow.style.height = 34;
+            arrow.style.flexShrink = 0;
+            SetImage(arrow, recipeArrow, null);
+            content.Insert(content.IndexOf(result), arrow);
         }
+
+        // La receta sube un poco y le quita altura al título para que los dibujos sean más grandes
+        VisualElement section = page.Q<VisualElement>("RecipeSection");
+        if (section != null)
+        {
+            section.style.top = Length.Percent(58f);
+            section.style.height = Length.Percent(40f);
+        }
+        VisualElement recipeTitle = page.Q<VisualElement>("RecipeTitle");
+        if (recipeTitle != null) recipeTitle.style.height = Length.Percent(14f);
+        if (content != null) content.style.height = Length.Percent(86f);
+        if (result != null) result.style.width = Length.Percent(19f);
+
+        int count = ingredients.Count;
+
+        list.Clear();
+        list.style.width = Length.Percent(72);
+        list.style.height = Length.Percent(100);
+        list.style.flexDirection = FlexDirection.Row;
+        list.style.flexWrap = Wrap.Wrap;
+        list.style.alignContent = Align.Center;
+        list.style.justifyContent = Justify.Center;
+
+        List<RecipeSlot> slots = new List<RecipeSlot>();
+        for (int i = 0; i < count; i++)
+        {
+            VisualElement cell = new VisualElement();
+            cell.pickingMode = PickingMode.Ignore;
+            cell.style.alignItems = Align.Center;
+            cell.style.justifyContent = Justify.Center;
+            list.Add(cell);
+            RecipeSlot slot = FillRecipeSlot(cell, ingredients[i]);
+            slot.cell = cell;
+            slots.Add(slot);
+        }
+
+        list.RegisterCallback<GeometryChangedEvent>(evt => SizeRecipeSlots(list, slots));
     }
 
-    private void FillRecipeRow(VisualElement row, PotionIngredient ingredient, bool showArrow)
+    private class RecipeSlot
     {
-        Image image = row.Q<Image>("RecipeIngredientImage1");
-        SetImage(image, ingredient.Item.GrimoireImage, missingIngredientImage);
+        public VisualElement cell;
+        public Image icon;
+        public Image process;
+        public Label amount;
+    }
 
-        if (image != null && ingredient.Amount > 1)
+    private RecipeSlot FillRecipeSlot(VisualElement cell, PotionIngredient ingredient)
+    {
+        RecipeSlot slot = new RecipeSlot();
+
+        Image icon = new Image();
+        icon.pickingMode = PickingMode.Ignore;
+        icon.AddToClassList("recipe-ingredient-image");
+        SetImage(icon, ingredient.Item.GrimoireImage, missingIngredientImage);
+        cell.Add(icon);
+        slot.icon = icon;
+
+        if (ingredient.Amount > 1)
         {
             Label amount = CreateText("x" + ingredient.Amount);
             amount.style.position = Position.Absolute;
             amount.style.right = 4;
             amount.style.bottom = 0;
-            amount.style.fontSize = textSize + 4;
             amount.style.unityFontStyleAndWeight = FontStyle.Bold;
-            image.Add(amount);
+            icon.Add(amount);
+            slot.amount = amount;
         }
 
         Sprite process = null;
         if (ingredient.State == ItemState.Processed)
             process = ingredient.Item.IsGrindable ? grindIcon : ingredient.Item.IsCuttable ? cutIcon : null;
 
-        VisualElement processed = row.Q<VisualElement>("RecipeProcessed");
-        if (processed != null)
-            processed.style.visibility = process != null ? Visibility.Visible : Visibility.Hidden;
-        SetImage(row.Q<Image>("RecipeProcessIcon1"), process, null);
-
-        Image arrow = row.Q<Image>("RecipeArrow");
-        if (arrow != null)
+        if (process != null)
         {
-            arrow.style.visibility = showArrow ? Visibility.Visible : Visibility.Hidden;
-            SetImage(arrow, recipeArrow, null);
+            Image badge = new Image();
+            badge.pickingMode = PickingMode.Ignore;
+            badge.AddToClassList("recipe-process-icon");
+            badge.style.position = Position.Absolute;
+            badge.style.left = -6;
+            badge.style.top = -6;
+            SetImage(badge, process, null);
+            icon.Add(badge);
+            slot.process = badge;
+        }
+
+        return slot;
+    }
+
+    // Prueba cuántas columnas dan los dibujos más grandes: 3 o 4 ingredientes entran en una sola fila.
+    private void SizeRecipeSlots(VisualElement list, List<RecipeSlot> slots)
+    {
+        float width = list.resolvedStyle.width;
+        float height = list.resolvedStyle.height;
+        if (float.IsNaN(width) || float.IsNaN(height) || width <= 0f || height <= 0f) return;
+
+        int columns = 1;
+        int rows = slots.Count;
+        float best = 0f;
+        for (int c = 1; c <= slots.Count; c++)
+        {
+            int r = (slots.Count + c - 1) / c;
+            float fit = Mathf.Min(height / r, width / c);
+            if (fit > best + 0.5f)
+            {
+                best = fit;
+                columns = c;
+                rows = r;
+            }
+        }
+
+        float size = Mathf.Clamp(best - 12f, 40f, 190f);
+        foreach (RecipeSlot slot in slots)
+        {
+            slot.cell.style.width = Length.Percent(100f / columns);
+            slot.cell.style.height = Length.Percent(100f / rows);
+            slot.icon.style.width = size;
+            slot.icon.style.height = size;
+
+            if (slot.amount != null)
+                slot.amount.style.fontSize = Mathf.Max(textSize, size * 0.3f);
+
+            if (slot.process != null)
+            {
+                slot.process.style.width = size * 0.45f;
+                slot.process.style.height = size * 0.45f;
+            }
         }
     }
 

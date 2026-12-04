@@ -132,11 +132,11 @@ public class GameProgressManager : MonoBehaviour
 
         if (!inGameScene)
         {
-            AkSoundEngine.StopAll(gameObject);
+            AkUnitySoundEngine.StopAll(gameObject);
             return;
         }
 
-        AkSoundEngine.SetSwitch("TimeOfDay", IsNightActive ? "Night" : "Day", gameObject);
+        AkUnitySoundEngine.SetSwitch("TimeOfDay", IsNightActive ? "Night" : "Day", gameObject);
     }
 
     private void StartMusic()
@@ -144,7 +144,7 @@ public class GameProgressManager : MonoBehaviour
         if (musicStarted || !inGameScene) return;
 
         musicStarted = true;
-        AkSoundEngine.SetSwitch("TimeOfDay", IsNightActive ? "Night" : "Day", gameObject);
+        AkUnitySoundEngine.SetSwitch("TimeOfDay", IsNightActive ? "Night" : "Day", gameObject);
         timeOfDayMusic.Post(gameObject);
     }
 
@@ -323,13 +323,13 @@ public class GameProgressManager : MonoBehaviour
     private void SetDayMusic()
     {
         if (IsMenuScene(SceneManager.GetActiveScene().name)) return;
-        AkSoundEngine.SetSwitch("TimeOfDay", "Day", gameObject);
+        AkUnitySoundEngine.SetSwitch("TimeOfDay", "Day", gameObject);
     }
 
     private void SetNightMusic()
     {
         if (IsMenuScene(SceneManager.GetActiveScene().name)) return;
-        AkSoundEngine.SetSwitch("TimeOfDay", "Night", gameObject);
+        AkUnitySoundEngine.SetSwitch("TimeOfDay", "Night", gameObject);
     }
 
     // Escenas sin partida en curso: no llevan música del juego ni brújula

@@ -15,6 +15,7 @@ MonoBehaviour:
   id: hongo_rojo
   displayName: Hongo Rojo
   description: Crecen en medio del bosque, pero no cerca del agua ni de los muertos.
+  harvestDescription: 
   table: 0
   processable: 1
   isKeyItem: 0
@@ -34,4 +35,4 @@ MonoBehaviour:
   processedNote: 
   harvestNote: Se arranca del suelo. Hay por todo el bosque, menos en el cementerio,
     el pantano, las lagunas y el claro de las hadas.
-  harvestImage: {fileID: 0}
+  harvestImage: {fileID: 21300000, guid: 2125d10ad8894e149ad5481015fae65f, type: 3}

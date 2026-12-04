@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: flor_blanca
   displayName: Flor Blanca
-  description: Crecen en las orillas de las lagunas, donde la humedad las mantiene frescas.
+  description: Crecen en las orillas de las lagunas, donde la humedad las mantiene
+    frescas.
+  harvestDescription: 
   table: 0
   processable: 1
   isKeyItem: 0
@@ -34,4 +36,4 @@ MonoBehaviour:
     crece."
   processedNote: 
   harvestNote: Se corta adentro del cementerio, entre las tumbas.
-  harvestImage: {fileID: 0}
+  harvestImage: {fileID: 21300000, guid: c3cb864c1d1b209409f0c0e9ac8156bf, type: 3}

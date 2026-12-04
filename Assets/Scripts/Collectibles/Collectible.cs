@@ -74,6 +74,7 @@ namespace Game.Collectibles
         {
             base.OnDisable();
             CollectibleBeacons.Unregister(this);
+            if (GameProgressManager.Instance == null) return;
             GameProgressManager.Instance.OnDayStarted -= HandleDayBroke;
             GameProgressManager.Instance.OnNightStarted -= HandleNightStarted;
         }

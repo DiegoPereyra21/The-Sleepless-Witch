@@ -16,6 +16,7 @@ MonoBehaviour:
   displayName: Dedo
   description: "Se consigue excavando las tumbas del cementerio. Raros de localizar,
     pero f\xE1ciles de mantener."
+  harvestDescription: 
   table: 1
   processable: 0
   isKeyItem: 0
@@ -34,4 +35,4 @@ MonoBehaviour:
   ofeliaNote: Los guardo en un frasco aparte. No confundir con las galletitas.
   processedNote: 
   harvestNote: Se excavan en las tumbas del cementerio. Cada noche vuelve a haber.
-  harvestImage: {fileID: 0}
+  harvestImage: {fileID: 21300000, guid: 616b97cda919ea249b67473673193290, type: 3}

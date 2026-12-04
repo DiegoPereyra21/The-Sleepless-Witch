@@ -37,4 +37,4 @@ MonoBehaviour:
   ofeliaNote: Al cortarla salpica todo. El delantal ya es violeta.
   processedNote: 
   harvestNote: 
-  harvestImage: {fileID: 1938582413166158329, guid: 20d06e24512390a45bf9e94678b85ea5, type: 3}
+  harvestImage: {fileID: 21300000, guid: 61e4f927c0ae1444fa9ffe90d0444743, type: 3}
