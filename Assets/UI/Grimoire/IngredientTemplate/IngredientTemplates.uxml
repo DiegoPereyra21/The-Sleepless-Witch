@@ -2,55 +2,59 @@
     <Style src="project://database/Assets/UI/Grimoire/IngredientTemplate/IngredientTemplates.uss?fileID=7433441132597879392&amp;guid=8c8d3abeefac31c4a95f575f8dc5f7b3&amp;type=3#IngredientTemplates"/>
     <ui:VisualElement name="IngredientTemplates" class="ingredient-templates">
         <ui:VisualElement name="IngredientTemplateA" class="ingredient-template template-a active-template" style="top: -1px; left: 0; display: none;">
-            <ui:Label name="IngredientTitleA" enable-rich-text="false" text="Titulo" class="ingredient-title" style="font-size: 50px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBoldItalic.ttf?fileID=12800000&amp;guid=3b12dbc61be69f0478a0929475286ee8&amp;type=3#CormorantGaramond-SemiBoldItalic&quot;);"/>
-            <ui:VisualElement name="IntroductionSectionA" class="introduction-section">
-                <ui:VisualElement name="IntroductionTextA" class="introduction-text" style="height: 115px;"/>
+            <ui:Label name="IngredientTitleA" enable-rich-text="false" text="Titulo" class="ingredient-title" style="font-size: 50px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBoldItalic.ttf?fileID=12800000&amp;guid=3b12dbc61be69f0478a0929475286ee8&amp;type=3#CormorantGaramond-SemiBoldItalic&quot;); top: 10px; left: 64px;"/>
+            <ui:VisualElement name="IntroductionSectionA" class="introduction-section" style="height: 168px; top: 87px; width: 803px; left: 25px;">
+                <ui:VisualElement name="IntroductionTextA" class="introduction-text" style="height: 166px;"/>
             </ui:VisualElement>
-            <ui:Image name="IngredientImageA" class="ingredient-image image-a"/>
+            <ui:Image name="IngredientImageA" class="ingredient-image image-a" style="width: 304px; left: 19px; height: 281px;"/>
             <ui:VisualElement name="DetailSectionA" class="detail-section">
-                <ui:VisualElement name="DetailTextA" class="detail-text"/>
-                <ui:Image name="DetailImageA" class="detail-image"/>
+                <ui:Image name="DetailImageA" class="detail-image" style="width: 234px; right: -29px; top: 26px;"/>
+                <ui:VisualElement name="DetailTextA" class="detail-text" style="height: 242px; width: 247px; left: -23px; top: 22px;"/>
             </ui:VisualElement>
-            <ui:VisualElement name="ProcessedNote" style="flex-grow: 0; height: auto; margin-top: 23px;">
-                <ui:Label name="ProcessedTitle" text="Nota: " class="section-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Regular.ttf?fileID=12800000&amp;guid=83fdf4e43437b5047af3fc8747253fbe&amp;type=3#CormorantGaramond-Regular&quot;); font-size: 30px; top: 516px; left: 48px; width: 54px;"/>
-                <ui:Label name="ProcessedDetail" text="blabla" class="section-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Regular.ttf?fileID=12800000&amp;guid=83fdf4e43437b5047af3fc8747253fbe&amp;type=3#CormorantGaramond-Regular&quot;); font-size: 20px; top: 520px; left: 131px; width: 675px;"/>
+            <ui:VisualElement name="ProcessedNote" style="flex-grow: 0; height: auto; margin-top: 23px; bottom: -41px; left: -29px; align-self: flex-start; align-content: center; -unity-text-align: middle-left; flex-direction: row; justify-content: flex-start; align-items: center;">
+                <ui:Label name="ProcessedTitle" text="Nota: " class="section-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Caveat/Caveat-VariableFont_wght.ttf?fileID=12800000&amp;guid=acf28f6a9c89ef644a92696a80a299d0&amp;type=3#Caveat-VariableFont_wght&quot;); font-size: 30px; top: 516px; left: 48px; width: 54px;"/>
+                <ui:Label name="ProcessedDetail" text="Estas bayas atraen hadas, cuidado!" class="section-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Caveat/Caveat-VariableFont_wght.ttf?fileID=12800000&amp;guid=acf28f6a9c89ef644a92696a80a299d0&amp;type=3#Caveat-VariableFont_wght&quot;); font-size: 30px; top: 520px; left: 131px; width: 675px; -unity-font-style: normal;"/>
             </ui:VisualElement>
-            <ui:Label name="HarvestTitleA" text="Como se recolecta:" class="section-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Regular.ttf?fileID=12800000&amp;guid=83fdf4e43437b5047af3fc8747253fbe&amp;type=3#CormorantGaramond-Regular&quot;); font-size: 30px; top: 614px; left: 49px;"/>
-            <ui:VisualElement name="HarvestSectionA" class="harvest-section" style="top: 654px; left: 49px;">
+            <ui:Label name="HarvestTitleA" text="Como se recolecta:" class="section-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Regular.ttf?fileID=12800000&amp;guid=83fdf4e43437b5047af3fc8747253fbe&amp;type=3#CormorantGaramond-Regular&quot;); font-size: 30px; top: 627px; left: 51px;"/>
+            <ui:VisualElement name="HarvestSectionA" class="harvest-section" style="top: 656px; left: 49px;">
                 <ui:Image name="HarvestImageA" class="harvest-image" style="height: 225px; top: 53px; width: 231px;"/>
                 <ui:VisualElement name="HarvestTextA" class="harvest-text" style="height: 224px; top: 54px; width: 478px; left: 270px;"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="IngredientTemplateB" class="ingredient-template template-b" style="display: flex;">
+        <ui:VisualElement name="IngredientTemplateB" class="ingredient-template template-b" style="display: none;">
             <ui:Label name="IngredientTitleB" text="Titulo" class="ingredient-title" style="font-size: 50px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBoldItalic.ttf?fileID=12800000&amp;guid=3b12dbc61be69f0478a0929475286ee8&amp;type=3#CormorantGaramond-SemiBoldItalic&quot;);"/>
-            <ui:VisualElement name="IntroductionSectionB" class="introduction-section">
-                <ui:VisualElement name="IntroductionTextB" class="introduction-text"/>
+            <ui:VisualElement name="IntroductionSectionB" class="introduction-section" style="height: 165px; top: 108px; left: 50px;">
+                <ui:VisualElement name="IntroductionTextB" class="introduction-text" style="height: 166px;"/>
             </ui:VisualElement>
-            <ui:Image name="IngredientImageB" class="ingredient-image image-horizontal"/>
-            <ui:VisualElement name="DetailSectionB" class="detail-section">
+            <ui:Image name="IngredientImageB" class="ingredient-image image-horizontal" style="top: 299px; left: 135px;"/>
+            <ui:VisualElement name="DetailSectionB" class="detail-section" style="top: 537px; left: 49px;">
                 <ui:VisualElement name="DetailTextB" class="detail-text"/>
             </ui:VisualElement>
-            <ui:Label name="HarvestTitleB" text="Como se recolecta:" class="section-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Regular.ttf?fileID=12800000&amp;guid=83fdf4e43437b5047af3fc8747253fbe&amp;type=3#CormorantGaramond-Regular&quot;); font-size: 30px;"/>
-            <ui:VisualElement name="HarvestSectionB" class="harvest-section">
+            <ui:Label name="HarvestTitleB" text="Como se recolecta:" class="section-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Regular.ttf?fileID=12800000&amp;guid=83fdf4e43437b5047af3fc8747253fbe&amp;type=3#CormorantGaramond-Regular&quot;); font-size: 30px; top: 668px; left: 51px;"/>
+            <ui:VisualElement name="HarvestSectionB" class="harvest-section" style="top: 748px; left: 50px;">
                 <ui:VisualElement name="HarvestTextB" class="harvest-text"/>
-                <ui:Image name="HarvestImageB" class="harvest-image"/>
+                <ui:Image name="HarvestImageB" class="harvest-image" style="height: 243px; top: -61px;"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="IngredientTemplateC" class="ingredient-template template-c" style="display: none;">
-            <ui:Label name="IngredientTitleC" text="Titulo" class="ingredient-title" style="font-size: 50px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBoldItalic.ttf?fileID=12800000&amp;guid=3b12dbc61be69f0478a0929475286ee8&amp;type=3#CormorantGaramond-SemiBoldItalic&quot;);"/>
+        <ui:VisualElement name="IngredientTemplateC" class="ingredient-template template-c" style="display: flex;">
+            <ui:Label name="IngredientTitleC" text="Titulo" class="ingredient-title" style="font-size: 50px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBoldItalic.ttf?fileID=12800000&amp;guid=3b12dbc61be69f0478a0929475286ee8&amp;type=3#CormorantGaramond-SemiBoldItalic&quot;); top: 2px; left: 50px;"/>
             <ui:VisualElement name="IntroductionSectionC" class="introduction-section"/>
-            <ui:VisualElement name="DetailSectionC" class="detail-section" style="top: 140px; left: 47px;">
-                <ui:Image name="IngredientImageC" class="ingredient-image"/>
-                <ui:VisualElement name="DetailTextC" class="detail-text"/>
+            <ui:VisualElement name="DetailSectionC" class="detail-section" style="top: 115px; left: 51px;">
+                <ui:Image name="IngredientImageC" class="ingredient-image" style="height: 283px; top: -36px;"/>
+                <ui:VisualElement name="DetailTextC" class="detail-text" style="height: 260px; top: -29px; width: 442px;"/>
             </ui:VisualElement>
             <ui:VisualElement name="SecondaryDetailSectionC" class="secondary-detail-section" style="top: 387px; left: 48px;">
-                <ui:VisualElement name="SecondaryDetailTextC" class="secondary-detail-text"/>
-                <ui:Image name="SecondaryDetailImageC" class="secondary-detail-image"/>
+                <ui:VisualElement name="SecondaryDetailTextC" class="secondary-detail-text" style="height: 142px; top: -1px; left: -2px; width: 467px;"/>
+                <ui:Image name="SecondaryDetailImageC" class="secondary-detail-image" style="height: 202px; top: -26px; right: -18px;"/>
             </ui:VisualElement>
-            <ui:Label name="HarvestTitleC" text="Como se recolecta:" class="section-title" style="font-size: 30px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Regular.ttf?fileID=12800000&amp;guid=83fdf4e43437b5047af3fc8747253fbe&amp;type=3#CormorantGaramond-Regular&quot;); top: 601px; left: 50px;"/>
-            <ui:VisualElement name="HarvestSectionC" class="harvest-section" style="height: 227px; top: 675px;">
-                <ui:Image name="HarvestImageC" class="harvest-image" style="height: 228px; top: -1px; left: 5px;"/>
-                <ui:VisualElement name="HarvestTextC" class="harvest-text" style="height: 219px; top: 4px; left: 318px;"/>
+            <ui:VisualElement name="ProcessedNote" style="flex-grow: 0; height: auto; margin-top: 23px; bottom: -50px; display: none;">
+                <ui:Label name="ProcessedTitle" text="Nota: " class="section-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Regular.ttf?fileID=12800000&amp;guid=83fdf4e43437b5047af3fc8747253fbe&amp;type=3#CormorantGaramond-Regular&quot;); font-size: 30px; top: 516px; left: 48px; width: 54px;"/>
+                <ui:Label name="ProcessedDetail" text="blabla" class="section-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Regular.ttf?fileID=12800000&amp;guid=83fdf4e43437b5047af3fc8747253fbe&amp;type=3#CormorantGaramond-Regular&quot;); font-size: 20px; top: 520px; left: 131px; width: 675px;"/>
+            </ui:VisualElement>
+            <ui:Label name="HarvestTitleC" text="Como se recolecta:" class="section-title" style="font-size: 30px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Regular.ttf?fileID=12800000&amp;guid=83fdf4e43437b5047af3fc8747253fbe&amp;type=3#CormorantGaramond-Regular&quot;); top: 635px; left: 47px;"/>
+            <ui:VisualElement name="HarvestSectionC" class="harvest-section" style="height: 227px; top: 707px; left: 43px; width: 778px;">
+                <ui:Image name="HarvestImageC" class="harvest-image" style="height: 237px; top: -10px; left: 5px; width: 266px;"/>
+                <ui:VisualElement name="HarvestTextC" class="harvest-text" style="height: 211px; top: 1px; left: 297px; width: 461px;"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

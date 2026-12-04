@@ -6,6 +6,9 @@ public class ItemData : GameDataAsset
     [TextArea(2, 4)]
     [SerializeField] private string description;
 
+    [TextArea(2, 4)]
+    [SerializeField] private string harvestDescription;
+
     [Header("Mesa")]
     [SerializeField] private TableType table;
     [Tooltip("Si está desactivado, el ítem solo existe crudo.")]
@@ -52,6 +55,8 @@ public class ItemData : GameDataAsset
     [SerializeField] private Sprite harvestImage;
 
     public string Description => description;
+
+    public string HarvestDescription => harvestDescription;
     public TableType Table => table;
     public bool Processable => processable;
     public bool IsKeyItem => isKeyItem;
