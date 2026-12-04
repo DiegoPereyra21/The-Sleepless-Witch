@@ -19,6 +19,9 @@ public class PauseMenu : MonoBehaviour
     private VisualElement content;
     private OptionsView options;
 
+    // Lo consulta DayTransition: si el menú está abierto, el tiempo lo suelta el menú
+    public static bool IsPaused { get; private set; }
+
     private InputAction pauseAction;
     private bool isPaused;
     private bool optionsOpen;
@@ -55,6 +58,7 @@ public class PauseMenu : MonoBehaviour
     private void OnDisable()
     {
         pauseAction.performed -= OnPausePressed;
+        IsPaused = false;
         options.Close();
     }
 
@@ -78,7 +82,10 @@ public class PauseMenu : MonoBehaviour
     private void Pause()
     {
         isPaused = true;
-        previousTimeScale = Time.timeScale;
+        IsPaused = true;
+
+        // En plena transición el 0 es de ella, no un tiempo a recordar: al terminar el juego corre normal
+        previousTimeScale = DayTransition.IsBusy ? 1f : Time.timeScale;
         Time.timeScale = 0f;
 
         UnityEngine.Cursor.lockState = CursorLockMode.None;
@@ -92,7 +99,10 @@ public class PauseMenu : MonoBehaviour
     private void Resume()
     {
         isPaused = false;
-        Time.timeScale = previousTimeScale;
+        IsPaused = false;
+
+        // Si la transición sigue en curso el tiempo queda detenido hasta que ella termine
+        Time.timeScale = DayTransition.IsBusy ? 0f : previousTimeScale;
         root.style.display = DisplayStyle.None;
 
         if (cinemachineBrain != null && cinemachineBrain.enabled)
@@ -133,6 +143,7 @@ public class PauseMenu : MonoBehaviour
 
     private void GoToMainMenu()
     {
+        IsPaused = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(mainMenuSceneName);
     }

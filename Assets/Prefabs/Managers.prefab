@@ -125,11 +125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc0c8b7ebcd59bf46a7da8a4261913da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayNightLighting
-  targetCamera: {fileID: 0}
-  nightBackgroundColor: {r: 0.05, g: 0.05, b: 0.15, a: 1}
-  dayBackgroundColor: {r: 0.6, g: 0.8, b: 1, a: 1}
-  nightAmbientColor: {r: 0.05, g: 0.05, b: 0.1, a: 1}
-  dayAmbientColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+  skyboxBlend: {fileID: 2100000, guid: 1cf6f4c6e6e0518419839d3f5448dd99, type: 2}
 --- !u!114 &7099401525845739767
 MonoBehaviour:
   m_ObjectHideFlags: 0

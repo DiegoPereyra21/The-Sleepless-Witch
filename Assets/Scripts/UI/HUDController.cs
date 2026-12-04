@@ -319,50 +319,56 @@ public class HUDController : MonoBehaviour
         ApplyIngredientListVisibility();
     }
 
-    // El listado se puede ver unificado (1) o separado por misión (2)
-    private enum IngredientView { Unified, ByMission }
+    // Cada pestaña (1, 2, 3) muestra lo que pide el pedido de ese número; una cuarta sería la poción del sueño pesado
+    private const int MaxIngredientTabs = QuestManager.MaxActiveQuests + 1;
 
-    private IngredientView ingredientView = IngredientView.Unified;
+    private int selectedOrder;
     private VisualElement[] ingredientTabs;
+    private int shownTabCount = -1;
 
     private void BuildIngredientTabs()
     {
         ingredientPanel.Q<VisualElement>("IngredientTabs")?.RemoveFromHierarchy();
 
         VisualElement strip = new VisualElement { name = "IngredientTabs" };
-        ingredientTabs = new VisualElement[2];
+        ingredientTabs = new VisualElement[MaxIngredientTabs];
 
         for (int i = 0; i < ingredientTabs.Length; i++)
         {
-            IngredientView view = (IngredientView)i;
+            int index = i;
             Label number = new Label((i + 1).ToString());
             number.pickingMode = PickingMode.Ignore;
 
             VisualElement tab = new VisualElement();
             tab.AddToClassList("ingredient-tab");
             tab.Add(number);
-            tab.RegisterCallback<ClickEvent>(_ => SetIngredientView(view));
+            tab.RegisterCallback<ClickEvent>(_ => SetSelectedOrder(index));
 
             strip.Add(tab);
             ingredientTabs[i] = tab;
         }
 
         ingredientPanel.Add(strip);
-        UpdateIngredientTabs();
+        shownTabCount = -1;
+        UpdateIngredientTabs(0);
     }
 
-    private void UpdateIngredientTabs()
+    private void UpdateIngredientTabs(int count)
     {
         if (ingredientTabs == null) return;
+
+        shownTabCount = count;
         for (int i = 0; i < ingredientTabs.Length; i++)
-            ingredientTabs[i].EnableInClassList("ingredient-tab--active", i == (int)ingredientView);
+        {
+            ingredientTabs[i].style.display = i < count ? DisplayStyle.Flex : DisplayStyle.None;
+            ingredientTabs[i].EnableInClassList("ingredient-tab--active", i == selectedOrder);
+        }
     }
 
-    private void SetIngredientView(IngredientView view)
+    private void SetSelectedOrder(int index)
     {
-        if (ingredientView == view) return;
-        ingredientView = view;
-        UpdateIngredientTabs();
+        if (selectedOrder == index) return;
+        selectedOrder = index;
         RefreshQuests();
     }
 
@@ -371,88 +377,61 @@ public class HUDController : MonoBehaviour
         if (Time.timeScale <= 0f || Keyboard.current == null) return;
         if (ingredientPanel.resolvedStyle.display == DisplayStyle.None) return;
 
-        if (Keyboard.current.digit1Key.wasPressedThisFrame || Keyboard.current.numpad1Key.wasPressedThisFrame)
-            SetIngredientView(IngredientView.Unified);
-        else if (Keyboard.current.digit2Key.wasPressedThisFrame || Keyboard.current.numpad2Key.wasPressedThisFrame)
-            SetIngredientView(IngredientView.ByMission);
+        Key[] keys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4 };
+        Key[] padKeys = { Key.Numpad1, Key.Numpad2, Key.Numpad3, Key.Numpad4 };
+
+        for (int i = 0; i < shownTabCount && i < keys.Length; i++)
+        {
+            if (Keyboard.current[keys[i]].wasPressedThisFrame || Keyboard.current[padKeys[i]].wasPressedThisFrame)
+            {
+                SetSelectedOrder(i);
+                return;
+            }
+        }
     }
 
-    // Una entrada por pedido pendiente (las misiones y, al final, la poción del sueño profundo)
+    // Los pedidos activos en el orden de la lista de pedidos y, al final, la poción del sueño profundo
     private void BuildIngredientList(List<QuestData> uncovered)
     {
         List<KeyValuePair<string, PotionData>> orders = new List<KeyValuePair<string, PotionData>>();
-        foreach (QuestData quest in uncovered)
+
+        List<bool> covered = new List<bool>();
+        foreach (QuestData quest in questManager.ActiveQuests)
+        {
+            if (quest == null || quest.Potion == null) continue;
             orders.Add(new KeyValuePair<string, PotionData>(quest.MissionName, quest.Potion));
+            covered.Add(!uncovered.Contains(quest));
+        }
 
         PotionData sleepPotion = QuestRequirements.GetSleepPotionToBrew();
         if (sleepPotion != null)
+        {
             orders.Add(new KeyValuePair<string, PotionData>(sleepPotion.DisplayName, sleepPotion));
-
-        if (ingredientView == IngredientView.ByMission)
-            BuildMissionList(orders);
-        else
-            BuildUnifiedList(orders);
-    }
-
-    // Un solo renglon por ingrediente, sumando lo que piden todas las pociones pendientes
-    private void BuildUnifiedList(List<KeyValuePair<string, PotionData>> orders)
-    {
-        List<ItemData> order = new List<ItemData>();
-        Dictionary<ItemData, int> needed = new Dictionary<ItemData, int>();
-
-        foreach (KeyValuePair<string, PotionData> entry in orders)
-        {
-            foreach (KeyValuePair<ItemData, int> pair in QuestRequirements.GetItemTotals(entry.Value))
-            {
-                if (!needed.ContainsKey(pair.Key))
-                {
-                    needed[pair.Key] = 0;
-                    order.Add(pair.Key);
-                }
-                needed[pair.Key] += pair.Value;
-            }
+            covered.Add(false);
         }
 
-        foreach (ItemData item in order)
+        if (orders.Count == 0) return;
+
+        selectedOrder = Mathf.Clamp(selectedOrder, 0, orders.Count - 1);
+        UpdateIngredientTabs(orders.Count);
+
+        Label title = new Label(orders[selectedOrder].Key);
+        title.AddToClassList("ingredient-mission");
+        ingredientItems.Add(title);
+
+        if (covered[selectedOrder])
         {
-            int total = needed[item];
-            int have = Mathf.Min(QuestRequirements.GetOwned(item, inventory), total);
-            ingredientItems.Add(BuildIngredientLine(item, have, total, false));
+            Label ready = new Label(GameText.Pick("Ya está preparado", "Already prepared"));
+            ready.AddToClassList(EntryClass);
+            ready.AddToClassList(EntryDoneClass);
+            ingredientItems.Add(ready);
+            return;
         }
-    }
 
-    // Lo que se tiene se reparte entre las misiones en orden, para no contarlo dos veces
-    private void BuildMissionList(List<KeyValuePair<string, PotionData>> orders)
-    {
-        Dictionary<ItemData, int> remaining = new Dictionary<ItemData, int>();
-        bool first = true;
-
-        foreach (KeyValuePair<string, PotionData> entry in orders)
+        foreach (KeyValuePair<ItemData, int> pair in QuestRequirements.GetItemTotals(orders[selectedOrder].Value))
         {
-            List<KeyValuePair<ItemData, int>> totals = QuestRequirements.GetItemTotals(entry.Value);
-            if (totals.Count == 0) continue;
-
-            if (!first)
-            {
-                VisualElement divider = new VisualElement();
-                divider.AddToClassList("ingredient-divider");
-                ingredientItems.Add(divider);
-            }
-            first = false;
-
-            Label title = new Label(entry.Key);
-            title.AddToClassList("ingredient-mission");
-            ingredientItems.Add(title);
-
-            foreach (KeyValuePair<ItemData, int> pair in totals)
-            {
-                if (!remaining.ContainsKey(pair.Key))
-                    remaining[pair.Key] = QuestRequirements.GetOwned(pair.Key, inventory);
-
-                int have = Mathf.Min(remaining[pair.Key], pair.Value);
-                remaining[pair.Key] -= have;
-                ingredientItems.Add(BuildIngredientLine(pair.Key, have, pair.Value, true));
-            }
+            int have = Mathf.Min(QuestRequirements.GetOwned(pair.Key, inventory), pair.Value);
+            ingredientItems.Add(BuildIngredientLine(pair.Key, have, pair.Value, true));
         }
     }
 

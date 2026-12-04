@@ -25,7 +25,7 @@
 
 .screen-title {
     font-size: 68px;
-    color: rgb(255, 214, 74);
+    color: rgb(220, 170, 120);
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
