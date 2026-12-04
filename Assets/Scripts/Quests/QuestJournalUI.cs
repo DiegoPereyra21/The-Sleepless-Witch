@@ -85,6 +85,7 @@ public class QuestJournalUI : MonoBehaviour
         List<QuestData> uncovered = QuestRequirements.GetUncoveredQuests(questManager);
         Dictionary<ItemData, int> remaining = new Dictionary<ItemData, int>();
         unassignedParcels = new List<PotionData>(HomeStorage.Instance.Packages);
+        CalculateUsable(uncovered, showSleepPotion ? sleepPotion : null);
 
         foreach (QuestData quest in questManager.ActiveQuests)
         {
@@ -102,6 +103,35 @@ public class QuestJournalUI : MonoBehaviour
 
         int totalCount = questManager.ActiveQuests.Count + (showSleepPotion ? 1 : 0);
         titleLabel.text = totalCount > 0 ? $"Diario de objetivos ({totalCount})" : "Diario de objetivos";
+    }
+
+    // Cuánto de cada ítem sirve de verdad para lo que falta preparar: lo procesado de más (ej. molido
+    // cuando iba entero) ya no cuenta, igual que en la lista del HUD
+    private readonly Dictionary<ItemData, int> usableByItem = new Dictionary<ItemData, int>();
+    private readonly List<QuestRequirements.Shortfall> shortfallBuffer = new List<QuestRequirements.Shortfall>();
+
+    private void CalculateUsable(List<QuestData> uncovered, PotionData sleepPotion)
+    {
+        usableByItem.Clear();
+
+        List<PotionData> pending = new List<PotionData>();
+        foreach (QuestData quest in uncovered)
+            pending.Add(quest.Potion);
+        if (sleepPotion != null) pending.Add(sleepPotion);
+
+        QuestRequirements.FillShortfall(pending, inventory, shortfallBuffer);
+
+        foreach (PotionData potion in pending)
+        {
+            foreach (KeyValuePair<ItemData, int> pair in QuestRequirements.GetItemTotals(potion))
+            {
+                usableByItem.TryGetValue(pair.Key, out int total);
+                usableByItem[pair.Key] = total + pair.Value;
+            }
+        }
+
+        foreach (QuestRequirements.Shortfall entry in shortfallBuffer)
+            usableByItem[entry.Item] = Mathf.Max(0, usableByItem[entry.Item] - entry.Missing);
     }
 
     // Adentro muestra la receta; afuera, lo que falta juntar, igual que en los pedidos
@@ -131,7 +161,7 @@ public class QuestJournalUI : MonoBehaviour
         return card;
     }
 
-    // Afuera: qué ir a recolectar, por ítem (sin importar si después se procesa).
+    // Afuera: qué ir a recolectar, por ítem (lo crudo puede procesarse después, lo procesado no vuelve atrás).
     // Las quests ya cubiertas (poción hecha o entregada) se muestran completas y no consumen lo recolectado.
     private VisualElement BuildGatherCard(QuestData quest, bool covered, Dictionary<ItemData, int> remaining)
     {
@@ -157,7 +187,7 @@ public class QuestJournalUI : MonoBehaviour
         if (!covered)
         {
             if (!remaining.ContainsKey(item))
-                remaining[item] = QuestRequirements.GetOwned(item, inventory);
+                remaining[item] = usableByItem.TryGetValue(item, out int usable) ? usable : QuestRequirements.GetOwned(item, inventory);
 
             allocated = Mathf.Min(remaining[item], needed);
             remaining[item] -= allocated;

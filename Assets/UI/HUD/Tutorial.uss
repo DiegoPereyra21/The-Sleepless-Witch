@@ -25,6 +25,11 @@
     -unity-text-align: middle-center;
 }
 
+/* Con un paso en curso el título lleva el índice: más grande para que se lea de un vistazo */
+.tutorial__title--step {
+    font-size: 29px;
+}
+
 .tutorial__text {
     margin: 2px 0 0 0;
     padding: 0;
@@ -47,9 +52,9 @@
     -unity-font-style: bold;
 }
 
-/* En la mesa de crafteo: más arriba (debajo va el cartel de la E), sin título y algo más ancho */
+/* En la mesa de crafteo: más arriba (debajo va el cartel de la E, que no debe quedar tapado), sin título y algo más ancho */
 .tutorial-anchor--crafting {
-    bottom: 78px;
+    bottom: 120px;
 }
 
 .tutorial-anchor--crafting .tutorial {
@@ -59,6 +64,12 @@
 
 .tutorial-anchor--crafting .tutorial__title {
     display: none;
+}
+
+/* Con un paso en curso el título sí se queda, más chico, para que el índice se vea también en la mesa */
+.tutorial-anchor--crafting .tutorial__title--step {
+    display: flex;
+    font-size: 26px;
 }
 
 .tutorial-anchor--crafting .tutorial__text {

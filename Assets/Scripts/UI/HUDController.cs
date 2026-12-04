@@ -305,6 +305,7 @@ public class HUDController : MonoBehaviour
 
         if (shownObjective != objective || shownOutside != isOutside)
         {
+            autoSelectPending = true;
             bool first = shownObjective == null;
             shownObjective = objective;
             shownOutside = isOutside;
@@ -325,6 +326,10 @@ public class HUDController : MonoBehaviour
     private int selectedOrder;
     private VisualElement[] ingredientTabs;
     private int shownTabCount = -1;
+
+    // Al terminar el pedido que se está viendo, la lista pasa sola al siguiente que falta; con 1, 2, 3 se puede volver
+    private bool autoSelectPending;
+    private readonly HashSet<string> doneOrders = new HashSet<string>();
 
     private void BuildIngredientTabs()
     {
@@ -353,7 +358,7 @@ public class HUDController : MonoBehaviour
         UpdateIngredientTabs(0);
     }
 
-    private void UpdateIngredientTabs(int count)
+    private void UpdateIngredientTabs(int count, List<bool> done = null)
     {
         if (ingredientTabs == null) return;
 
@@ -362,7 +367,23 @@ public class HUDController : MonoBehaviour
         {
             ingredientTabs[i].style.display = i < count ? DisplayStyle.Flex : DisplayStyle.None;
             ingredientTabs[i].EnableInClassList("ingredient-tab--active", i == selectedOrder);
+            ingredientTabs[i].EnableInClassList("ingredient-tab--done", done != null && i < done.Count && done[i]);
         }
+    }
+
+    // Un golpecito en la pestaña a la que pasó la lista, para que se note el cambio
+    private void PopTab(int index)
+    {
+        VisualElement tab = ingredientTabs[index];
+
+        SetTransition(tab, 0f, "scale");
+        tab.style.scale = new Scale(new Vector3(1.35f, 1.35f, 1f));
+
+        tab.schedule.Execute(() =>
+        {
+            SetTransition(tab, 0.5f, "scale");
+            tab.style.scale = new Scale(Vector3.one);
+        }).ExecuteLater(40);
     }
 
     private void SetSelectedOrder(int index)
@@ -413,7 +434,32 @@ public class HUDController : MonoBehaviour
         if (orders.Count == 0) return;
 
         selectedOrder = Mathf.Clamp(selectedOrder, 0, orders.Count - 1);
-        UpdateIngredientTabs(orders.Count);
+
+        // Terminado = ya preparado o con todos sus ingredientes en el canasto
+        List<bool> done = new List<bool>();
+        for (int i = 0; i < orders.Count; i++)
+            done.Add(covered[i] || HasAllIngredients(orders[i].Value));
+
+        bool selectedJustFinished = done[selectedOrder] && !doneOrders.Contains(orders[selectedOrder].Key);
+        int popped = -1;
+
+        if ((autoSelectPending || selectedJustFinished) && done[selectedOrder])
+        {
+            int next = done.IndexOf(false);
+            if (next >= 0)
+            {
+                selectedOrder = next;
+                popped = next;
+            }
+        }
+
+        autoSelectPending = false;
+        doneOrders.Clear();
+        for (int i = 0; i < orders.Count; i++)
+            if (done[i]) doneOrders.Add(orders[i].Key);
+
+        UpdateIngredientTabs(orders.Count, done);
+        if (popped >= 0) PopTab(popped);
 
         Label title = new Label(orders[selectedOrder].Key);
         title.AddToClassList("ingredient-mission");
@@ -425,14 +471,46 @@ public class HUDController : MonoBehaviour
             ready.AddToClassList(EntryClass);
             ready.AddToClassList(EntryDoneClass);
             ingredientItems.Add(ready);
-            return;
+        }
+        else
+        {
+            // Lo ya procesado de más (ej. molido cuando iba entero) no cuenta: hay que juntar otro
+            List<QuestRequirements.Shortfall> missing = ShortfallOf(orders[selectedOrder].Value);
+
+            foreach (KeyValuePair<ItemData, int> pair in QuestRequirements.GetItemTotals(orders[selectedOrder].Value))
+            {
+                int have = pair.Value - MissingOf(missing, pair.Key);
+                ingredientItems.Add(BuildIngredientLine(pair.Key, Mathf.Clamp(have, 0, pair.Value), pair.Value, true));
+            }
         }
 
-        foreach (KeyValuePair<ItemData, int> pair in QuestRequirements.GetItemTotals(orders[selectedOrder].Value))
+        if (orders.Count > 1)
         {
-            int have = Mathf.Min(QuestRequirements.GetOwned(pair.Key, inventory), pair.Value);
-            ingredientItems.Add(BuildIngredientLine(pair.Key, have, pair.Value, true));
+            string numbers = string.Join(" · ", System.Linq.Enumerable.Range(1, orders.Count));
+            Label hint = new Label(numbers + GameText.Pick(": cambiar de pedido", ": switch order"));
+            hint.AddToClassList("ingredient-hint");
+            ingredientItems.Add(hint);
         }
+    }
+
+    private bool HasAllIngredients(PotionData potion) => ShortfallOf(potion).Count == 0;
+
+    private readonly List<QuestRequirements.Shortfall> shortfallBuffer = new List<QuestRequirements.Shortfall>();
+
+    private List<QuestRequirements.Shortfall> ShortfallOf(PotionData potion)
+    {
+        QuestRequirements.FillShortfall(new[] { potion }, inventory, shortfallBuffer);
+        return shortfallBuffer;
+    }
+
+    private static int MissingOf(List<QuestRequirements.Shortfall> list, ItemData item)
+    {
+        foreach (QuestRequirements.Shortfall entry in list)
+        {
+            if (entry.Item == item) return entry.Missing;
+        }
+
+        return 0;
     }
 
     private static VisualElement BuildIngredientLine(ItemData item, int have, int total, bool compact)

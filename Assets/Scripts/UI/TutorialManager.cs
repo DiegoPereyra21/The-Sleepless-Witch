@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Game.Collectibles;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class TutorialManager : MonoBehaviour
@@ -27,12 +28,20 @@ public class TutorialManager : MonoBehaviour
     [Header("Guía visual")]
     [Tooltip("Radio alrededor del player en el que titilan los ingredientes que faltan juntar.")]
     [SerializeField] private float collectibleHighlightRadius = 55f;
+    [Tooltip("Segundos que late el botón del HUD cuando el mensaje nombra su tecla (TAB, K).")]
+    [SerializeField] private float hudPulseSeconds = 7f;
+    [Tooltip("Cuántos ingredientes titilan a la vez (los más cercanos que faltan).")]
+    [SerializeField] private int maxHighlightedCollectibles = 4;
     [Tooltip("Cada cuánto se recalcula qué titila y qué indicación mostrar.")]
     [SerializeField] private float guideRefreshInterval = 0.2f;
-    [Tooltip("Segundos que se queda el cartel de una zona antes de volver al objetivo.")]
-    [SerializeField] private float zoneTipDuration = 9f;
+    [Tooltip("Segundos que se queda en pantalla el aviso de una zona o una pista.")]
+    [SerializeField] private float zoneTipDuration = 8f;
     [Tooltip("Segundos sin ningún mensaje nuevo para repetir una pista más concreta.")]
     [SerializeField] private float idleHintDelay = 25f;
+    [Tooltip("Desde la segunda ronda: segundos sin avanzar en la mesa antes de mostrar el paso a paso.")]
+    [SerializeField] private float craftingIdleAssist = 30f;
+    [Tooltip("Cuánto dura el paso a paso cuando se pide con H o aparece por inactividad.")]
+    [SerializeField] private float assistDuration = 20f;
     [Tooltip("La flecha al objetivo sale si está fuera de la pantalla o más lejos que esto.")]
     [SerializeField] private float arrowMinDistance = 45f;
 
@@ -55,14 +64,28 @@ public class TutorialManager : MonoBehaviour
     private Mailbox mailbox;
     private BedInteraction bed;
     private PackingTable packingTable;
+    private PotionShowcase showcase;
     private Collectible[] collectibles;
     private TutorialZone[] zones;
     private float guideTimer;
     private string lastCraftingHint;
+    private string lastInstruction;
+    private float craftProgressTime;
+    private float assistUntil;
+    private bool markCrafting;
 
-    // Mensaje del objetivo actual, el cartel de zona que lo tapa un rato y la última vez que algo cambió
+    // Índice de pasos: el que se ve, el más alto ya festejado y si el último cambio fue volver atrás
+    private int shownStep;
+    private int highestStep;
+    private bool regressed;
+    private int shortfallTicks;
+    private bool instructionWarn;
+
+    // Mensaje del objetivo actual, el aviso secundario (zona o pista) y la última vez que algo cambió
     private string objective;
     private float tipUntil;
+    private string lastTipTitle;
+    private string lastTipText;
     private float lastMessageTime;
     private Transform guideTarget;
 
@@ -90,25 +113,37 @@ public class TutorialManager : MonoBehaviour
     {
         bed = FindFirstObjectByType<BedInteraction>();
         packingTable = FindFirstObjectByType<PackingTable>();
+        showcase = FindFirstObjectByType<PotionShowcase>();
         zones = FindObjectsByType<TutorialZone>(FindObjectsSortMode.None);
         if (mailbox != null) mailbox.OnDelivered += HandleDelivered;
 
         DialogueUI.Instance.SetCompact();
-        Show("Movete con WASD, mirá con el mouse y usá con E lo que se ilumine. Empezá bajando las escaleras.");
+        Show("WASD para moverte, E para usar lo que titila. Bajá las escaleras.");
     }
 
     private void Update()
     {
         if (currentStep == Step.CollectItems && doorInteraction != null)
         {
-            bool hasAll = HasAllQuestMaterials();
+            RefreshShortfall();
+            bool hasAll = shortfall.Count == 0;
             doorInteraction.EntryBlocked = !hasAll;
             doorInteraction.BlockedMessage = "Todavía me falta recolectar ingredientes para mi pedido.";
 
             if (hasAll && !collectedMessageShown)
             {
                 collectedMessageShown = true;
-                Show("¡Ya tenés todo! Volvé a la casa para preparar la poción.");
+                Show("¡Ya tenés todo! Volvé a la casa.");
+                TutorialUI.Instance.PulseColor(TutorialUI.GoodColor);
+                TutorialUI.Instance.Notify("¡Ingredientes completos!", TutorialUI.GoodColor);
+            }
+            else if (!hasAll && collectedMessageShown)
+            {
+                // Tiró algo del canasto que el pedido necesitaba: vuelve a faltar
+                collectedMessageShown = false;
+                Show("Te falta " + MissingNames() + ". Seguí juntando.");
+                TutorialUI.Instance.PulseColor(TutorialUI.WarnColor);
+                TutorialUI.Instance.Notify("Ya no tenés todo", TutorialUI.WarnColor);
             }
         }
 
@@ -116,7 +151,8 @@ public class TutorialManager : MonoBehaviour
         {
             bool inCraftingPhase = currentStep == Step.CraftingIntro
                 || currentStep == Step.CraftPotion
-                || currentStep == Step.Deliver;
+                || currentStep == Step.Deliver
+                || currentStep == Step.CollectItems;
 
             if (inCraftingPhase && !AllQuestsDelivered())
             {
@@ -129,7 +165,16 @@ public class TutorialManager : MonoBehaviour
             }
         }
 
-        TutorialUI.Instance.SetSuppressed(OrderScreenUI.IsOpen || ActiveOrdersUI.IsOpen || BookController.IsOpen);
+        // El tutorial se aparta también mientras se muestra la poción nueva o se empaqueta, para no tapar esas escenas
+        bool suppressed = OrderScreenUI.IsOpen || ActiveOrdersUI.IsOpen || BookController.IsOpen
+            || (showcase != null && showcase.IsPlaying)
+            || (packingTable != null && packingTable.IsBusy);
+        TutorialUI.Instance.SetSuppressed(suppressed);
+        if (BookController.IsOpen) TutorialUI.Instance.StopHudPulse("CompendiumButton");
+
+        if (!suppressed && currentStep != Step.Done
+            && Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
+            RepeatLastNotice();
 
         UpdateMessageTimers();
 
@@ -150,12 +195,62 @@ public class TutorialManager : MonoBehaviour
             return "Empaquetá la poción antes de acostarte.";
 
         if (QuestRequirements.GetUncoveredQuests(questManager).Count > 0)
-            return "Prepará la poción antes de acostarte.";
+            return shortfall.Count > 0
+                ? "Te faltan ingredientes: salí a buscarlos antes de acostarte."
+                : "Prepará la poción antes de acostarte.";
 
         return "Dejá el paquete en el buzón antes de acostarte.";
     }
 
-    private bool HasAllQuestMaterials() => QuestRequirements.HasAllMaterials(questManager, inventory);
+    // ---------------------------------------------------------------- Lo que falta para el pedido
+
+    private readonly List<QuestRequirements.Shortfall> shortfall = new List<QuestRequirements.Shortfall>();
+    private readonly List<PotionData> pendingPotions = new List<PotionData>();
+
+    // Qué falta para los pedidos sin poción, mirando también el estado de cada ingrediente
+    private void RefreshShortfall()
+    {
+        pendingPotions.Clear();
+
+        if (questManager != null && HomeStorage.Instance != null)
+        {
+            foreach (QuestData quest in QuestRequirements.GetUncoveredQuests(questManager))
+                pendingPotions.Add(quest.Potion);
+        }
+
+        QuestRequirements.FillShortfall(pendingPotions, inventory, shortfall);
+    }
+
+    private string MissingNames()
+    {
+        List<string> names = new List<string>();
+        foreach (QuestRequirements.Shortfall entry in shortfall)
+            names.Add(TutorialUI.Item(entry.Item.DisplayName) + (entry.Missing > 1 ? " x" + entry.Missing : ""));
+
+        return string.Join(", ", names);
+    }
+
+    // Algo se arruinó o se perdió estando en la casa: el pedido vuelve al paso 1 hasta juntar lo que falta
+    private void RegressToCollecting()
+    {
+        bool wasted = false;
+        foreach (QuestRequirements.Shortfall entry in shortfall)
+            wasted |= entry.Wasted;
+
+        currentStep = Step.CollectItems;
+        collectedMessageShown = false;
+        shortfallTicks = 0;
+        lastCraftingHint = null;
+        regressed = true;
+
+        bool outside = GameProgressManager.Instance != null && GameProgressManager.Instance.IsOutside;
+        string where = outside ? "Seguí juntando." : "Salí de la casa a buscarlo.";
+
+        Show(wasted
+            ? "Procesaste de más " + MissingNames() + ": tenía que ir entero. " + where
+            : "Te falta " + MissingNames() + ". " + where);
+        TutorialUI.Instance.PulseColor(TutorialUI.WarnColor);
+    }
 
     private bool AllQuestsDelivered()
     {
@@ -214,7 +309,7 @@ public class TutorialManager : MonoBehaviour
         if (currentStep != Step.Movement) return;
 
         currentStep = Step.GoOutside;
-        Show("¡Bien! Salí por la puerta: afuera están el buzón y los ingredientes.");
+        Show("Salí por la puerta: afuera está el buzón.");
     }
 
     private void HandleWentOutside()
@@ -222,7 +317,7 @@ public class TutorialManager : MonoBehaviour
         if (currentStep != Step.GoOutside) return;
 
         currentStep = Step.CheckMailbox;
-        Show("Mirá el buzón y pulsá E: hay una carta con tu primer pedido. Cada pedido es una poción para preparar.");
+        Show("Abrí el buzón con E: hay un pedido. Cada pedido es una poción.");
 
         if (playerCollector != null) playerCollector.CollectionBlocked = true;
 
@@ -245,15 +340,19 @@ public class TutorialManager : MonoBehaviour
 
         if (round == 1)
         {
-            Show("Pedido aceptado. Juntá con E la "
-                + TutorialUI.Item("fruta naranja") + " y la " + TutorialUI.Item("fruta roja")
-                + " del bosque: titilan. Con TAB abrís tu canasto.");
+            Show("Juntá con E la " + TutorialUI.Item("fruta naranja") + " y la " + TutorialUI.Item("fruta roja")
+                + ". TAB abre el canasto.");
+            TutorialUI.Instance.PulseHudButton("InventoryButton", hudPulseSeconds);
         }
         else
         {
-            Show("Este pide un ingrediente de cada zona. La flecha amarilla te lleva de una en una, empezando por la más cercana a la casa. "
-                + "Si dudás dónde está algo, pulsá K y mirá el Compendio.");
+            Show("Este pide algo de cada zona. Seguí la flecha; K abre el Compendio.");
+            TutorialUI.Instance.PulseHudButton("CompendiumButton", hudPulseSeconds);
         }
+
+        TutorialUI.Instance.PulseColor(TutorialUI.GoodColor);
+        TutorialUI.Instance.Notify("Pedido aceptado", TutorialUI.GoodColor);
+        RefreshShortfall();
 
         if (playerCollector != null) playerCollector.CollectionBlocked = false;
         if (doorInteraction != null) doorInteraction.EntryBlocked = false;
@@ -263,8 +362,9 @@ public class TutorialManager : MonoBehaviour
     {
         if (currentStep != Step.CollectItems || inventoryOpenedOnce) return;
         inventoryOpenedOnce = true;
+        TutorialUI.Instance.StopHudPulse("InventoryButton");
 
-        Show("Este es tu canasto: hacé click en lo que no sirva para tirarlo. Cerralo con TAB.");
+        Show("Tu canasto: click en lo que sobre para tirarlo. TAB para cerrar.");
     }
 
     private void HandleInventoryClosed()
@@ -272,7 +372,7 @@ public class TutorialManager : MonoBehaviour
         if (currentStep != Step.CollectItems || !inventoryOpenedOnce || inventoryClosedMessageShown) return;
         inventoryClosedMessageShown = true;
 
-        Show("Seguí juntando lo que titila. Cuando tengas todo, volvé a la casa.");
+        Show("Seguí juntando lo que titila. Con todo, volvé a la casa.");
     }
 
     // Entrar a la casa cierra la parte de afuera: la puerta solo se abre con todo lo necesario
@@ -282,8 +382,8 @@ public class TutorialManager : MonoBehaviour
 
         currentStep = Step.CraftingIntro;
         Show(round == 1
-            ? "A preparar la poción: mirá el caldero de la mesa y pulsá E."
-            : "Ahora el elixir: ya sabés cómo. Entrá al caldero de la mesa con E.");
+            ? "Usá el caldero de la mesa con E para preparar la poción."
+            : "Ahora el elixir: entrá al caldero con E.");
     }
 
     private void HandleEnteredCrafting()
@@ -292,6 +392,8 @@ public class TutorialManager : MonoBehaviour
 
         currentStep = Step.CraftPotion;
         lastCraftingHint = null;
+        lastInstruction = null;
+        craftProgressTime = Time.unscaledTime;
         guideTimer = 0f; // la guía del crafteo arranca en el próximo frame
     }
 
@@ -306,13 +408,15 @@ public class TutorialManager : MonoBehaviour
         currentStep = Step.Deliver;
         lastCraftingHint = null;
         if (doorInteraction != null) doorInteraction.EntryBlocked = false;
-        Show("¡Todo empaquetado! Salí de casa y dejá el paquete en el buzón.");
+        Show("¡Listo! Llevá el paquete al buzón.");
     }
 
     private void HandleDelivered()
     {
         if (currentStep != Step.Deliver) return;
         if (!AllQuestsDelivered()) return;
+
+        TutorialUI.Instance.Notify("¡Pedido entregado!", TutorialUI.GoodColor, 4f);
 
         if (round < TotalRounds)
         {
@@ -327,8 +431,7 @@ public class TutorialManager : MonoBehaviour
         foreach (QuestData delivered in questManager.PendingDeliveries)
             pay += delivered.MoneyReward;
 
-        Show("Ya amaneció, y solo se duerme de día. Tus pedidos te dan " + TutorialUI.Item(pay + " monedas")
-            + ", que cobrás al despertar. En la partida, juntá pronto el ingrediente especial de tu poción del sueño pesado… o ya vas a ver. Subí y andá a la cama.");
+        Show("Ya amaneció. Cobrás " + TutorialUI.Item(pay + " monedas") + " al despertar. Subí a la cama.");
     }
 
     // Llega otra carta: se vuelve a mirar el buzón, ahora con un pedido más largo
@@ -349,7 +452,7 @@ public class TutorialManager : MonoBehaviour
         }
 
         if (mailbox != null) mailbox.RefreshLetters();
-        Show("¡Entregado! Te llegó otra carta: volvé a mirar el buzón con E y aceptá el segundo pedido.");
+        Show("¡Entregado! Llegó otra carta: abrí el buzón con E.");
     }
 
     // Al despertar se ve cuánto se cobró: el tutorial termina recién con esa pantalla, no antes
@@ -395,17 +498,30 @@ public class TutorialManager : MonoBehaviour
     private void Show(string text)
     {
         objective = text;
-        tipUntil = 0f;
         lastMessageTime = Time.unscaledTime;
         TutorialUI.Instance.Show(Title, text);
     }
 
-    // Cartel de una zona: tapa el objetivo un rato y después vuelve
-    private void ShowTemporary(string title, string text, float seconds)
+    // Aviso de una zona o pista: sale como Tip en el cartelito del pedido, a la izquierda, y el objetivo sigue a la vista
+    private void ShowTip(string title, string text, float seconds)
     {
         tipUntil = Time.unscaledTime + seconds;
         lastMessageTime = Time.unscaledTime;
-        TutorialUI.Instance.Show(title, text);
+        lastTipTitle = title;
+        lastTipText = text;
+        TutorialUI.Instance.ShowTip(title, text);
+    }
+
+    // Tecla H: vuelve a marcar el objetivo y repite el último aviso de zona o pista
+    private void RepeatLastNotice()
+    {
+        lastMessageTime = Time.unscaledTime;
+        assistUntil = Time.unscaledTime + assistDuration;
+        TutorialUI.Instance.Pulse();
+
+        bool outside = GameProgressManager.Instance != null && GameProgressManager.Instance.IsOutside;
+        if (outside && !string.IsNullOrEmpty(lastTipText))
+            ShowTip(lastTipTitle, lastTipText, zoneTipDuration);
     }
 
     private void UpdateMessageTimers()
@@ -417,8 +533,7 @@ public class TutorialManager : MonoBehaviour
         if (tipUntil > 0f && now >= tipUntil)
         {
             tipUntil = 0f;
-            if (!string.IsNullOrEmpty(objective))
-                TutorialUI.Instance.Show(Title, objective);
+            TutorialUI.Instance.HideTip();
             return;
         }
 
@@ -426,7 +541,7 @@ public class TutorialManager : MonoBehaviour
 
         lastMessageTime = now;
         string hint = BuildIdleHint();
-        if (!string.IsNullOrEmpty(hint)) ShowTemporary(Title, hint, zoneTipDuration);
+        if (!string.IsNullOrEmpty(hint)) ShowTip(null, hint, zoneTipDuration);
     }
 
     // ---------------------------------------------------------------- Guía visual
@@ -435,6 +550,8 @@ public class TutorialManager : MonoBehaviour
     private void RefreshGuide()
     {
         guideTarget = null;
+        RefreshShortfall();
+        CheckForRegression();
 
         switch (currentStep)
         {
@@ -458,10 +575,16 @@ public class TutorialManager : MonoBehaviour
                     highlighter.Add(doorInteraction);
                     guideTarget = doorInteraction != null ? doorInteraction.transform : null;
                 }
+                else if (!GameProgressManager.Instance.IsOutside)
+                {
+                    // Se volvió atrás estando adentro: primero hay que soltar la mesa y salir
+                    if (craftingRoom != null && craftingRoom.IsInside) highlighter.Add(craftingRoom);
+                    else highlighter.Add(doorExit);
+                }
                 else
                 {
-                    HighlightMissingCollectibles();
                     guideTarget = NearestMissingCollectible()?.transform;
+                    HighlightMissingCollectibles();
                 }
                 break;
 
@@ -507,6 +630,27 @@ public class TutorialManager : MonoBehaviour
         RefreshChecklist();
     }
 
+    // En la casa, si lo que hay ya no alcanza para la receta (se procesó de más o se perdió algo),
+    // el pedido vuelve al paso 1. Se espera un momento para no confundir con algo que está en proceso.
+    private void CheckForRegression()
+    {
+        bool inCrafting = currentStep == Step.CraftingIntro || currentStep == Step.CraftPotion;
+        bool busy = (craftingRoom != null && craftingRoom.IsBusy)
+            || (packingTable != null && packingTable.IsBusy)
+            || (showcase != null && showcase.IsPlaying)
+            || HomeStorage.Instance.PotionToPack != null;
+
+        if (!inCrafting || busy || shortfall.Count == 0)
+        {
+            shortfallTicks = 0;
+            return;
+        }
+
+        shortfallTicks++;
+        if (shortfallTicks >= 4)
+            RegressToCollecting();
+    }
+
     // ---------------------------------------------------------------- Zonas, lista de pasos y flecha
 
     // Primera vez que el jugador pisa una minizona: el cartel cuenta qué hay ahí
@@ -524,11 +668,27 @@ public class TutorialManager : MonoBehaviour
             if (!zone.Contains(position)) continue;
 
             zone.Visited = true;
-            ShowTemporary(zone.ZoneName, zone.Tip, zoneTipDuration);
+            ShowTip(zone.ZoneName, zone.Tip + MissingHere(zone), zoneTipDuration);
             return;
         }
     }
 
+    // Qué de lo que le falta al jugador se consigue en esta zona (vacío si nada)
+    private string MissingHere(TutorialZone zone)
+    {
+        if (currentStep != Step.CollectItems || collectedMessageShown) return "";
+
+        List<string> names = new List<string>();
+        foreach (ItemData item in GetMissingItems())
+        {
+            if (zone.Hosts(item))
+                names.Add(TutorialUI.Item(item.DisplayName));
+        }
+
+        return names.Count == 0 ? "" : " Acá te falta: " + string.Join(", ", names) + ".";
+    }
+
+    // El cartelito de la izquierda lleva el pedido y el Tip; los pasos van en el título del cartel de abajo
     private void RefreshChecklist()
     {
         QuestData quest = CurrentQuest;
@@ -536,56 +696,77 @@ public class TutorialManager : MonoBehaviour
             && !(craftingRoom != null && craftingRoom.IsInside);
 
         TutorialUI.Instance.SetChecklistVisible(visible);
-        if (!visible) return;
+        if (visible)
+            TutorialUI.Instance.SetChecklistTitle($"Pedido {round} de {TotalRounds}: {quest.MissionName}");
 
-        CountIngredients(out int have, out int need);
-
-        bool covered = quest.Potion != null && !QuestRequirements.GetUncoveredQuests(questManager).Contains(quest);
-        bool packed = quest.Potion != null && HomeStorage.Instance.Packages.Contains(quest.Potion);
-        bool delivered = questManager.PendingDeliveries.Contains(quest);
-        bool afterCrafting = currentStep >= Step.Deliver;
-        bool collected = currentStep >= Step.CraftingIntro;
-
-        List<string> lines = new List<string>
-        {
-            "Aceptar el pedido en el buzón",
-            currentStep == Step.CollectItems ? $"Juntar los ingredientes ({have}/{need})" : "Juntar los ingredientes",
-            "Preparar la poción en el caldero",
-            "Empaquetarla en la mesita",
-            "Dejarla en el buzón"
-        };
-
-        List<bool> done = new List<bool>
-        {
-            currentStep > Step.CheckMailbox,
-            collected,
-            collected && (covered || afterCrafting),
-            collected && (packed || afterCrafting),
-            delivered || currentStep >= Step.WaitingToSleep
-        };
-
-        if (round == TotalRounds)
-        {
-            lines.Add("Ir a dormir a tu cama");
-            done.Add(currentStep == Step.Done);
-        }
-
-        TutorialUI.Instance.SetChecklist($"Pedido {round} de {TotalRounds}: {quest.MissionName}", lines, done);
+        RefreshStepIndex();
     }
 
-    private void CountIngredients(out int have, out int need)
+    private static readonly string[] StepNames =
     {
-        have = 0;
-        need = 0;
+        "Juntar los ingredientes",
+        "Preparar la poción",
+        "Empaquetarla",
+        "Dejarla en el buzón"
+    };
 
-        QuestData quest = CurrentQuest;
-        if (quest == null || quest.Potion == null) return;
+    // Recién con el pedido aceptado aparece el índice: 1 juntar, 2 preparar, 3 empaquetar, 4 entregar
+    private void RefreshStepIndex()
+    {
+        int step = 0;
 
-        foreach (KeyValuePair<ItemData, int> pair in QuestRequirements.GetItemTotals(quest.Potion))
+        switch (currentStep)
         {
-            need += pair.Value;
-            have += Mathf.Min(pair.Value, QuestRequirements.GetOwned(pair.Key, inventory));
+            case Step.CollectItems:
+                step = 1;
+                break;
+
+            case Step.CraftingIntro:
+                step = 2;
+                break;
+
+            case Step.CraftPotion:
+                bool packing = HomeStorage.Instance.PotionToPack != null || (packingTable != null && packingTable.IsBusy);
+                step = packing ? 3 : 2;
+                break;
+
+            case Step.Deliver:
+                step = 4;
+                break;
         }
+
+        TutorialUI.Instance.SetStep(step == 0 ? null : $"Paso {step} de {StepNames.Length} · {StepNames[step - 1]}");
+        AnnounceStepChange(step);
+    }
+
+    // Avisa con un cartel cuando se completa un paso y cuando hay que volver a uno anterior
+    private void AnnounceStepChange(int step)
+    {
+        if (step == shownStep) return;
+
+        if (step == 0)
+        {
+            highestStep = 0;
+        }
+        else if (regressed && step < shownStep)
+        {
+            TutorialUI.Instance.Notify($"Volviste al paso {step}: {StepNames[step - 1]}", TutorialUI.WarnColor, 4.5f);
+            TutorialUI.Instance.FlashStep(TutorialUI.WarnColor);
+            highestStep = step;
+        }
+        else if (shownStep > 0 && step > highestStep)
+        {
+            TutorialUI.Instance.Notify($"¡Paso {shownStep} completo!", TutorialUI.GoodColor);
+            TutorialUI.Instance.FlashStep(TutorialUI.GoodColor);
+            highestStep = step;
+        }
+        else if (shownStep == 0)
+        {
+            highestStep = step;
+        }
+
+        regressed = false;
+        shownStep = step;
     }
 
     // Flecha en el borde de la pantalla hacia el objetivo cuando está fuera de vista o lejos
@@ -638,7 +819,7 @@ public class TutorialManager : MonoBehaviour
     private string BuildIdleHint()
     {
         if (currentStep == Step.CheckMailbox)
-            return "Acercate al " + TutorialUI.Item("buzón") + " y pulsá E para leer la carta.";
+            return "Acercate al buzón y pulsá E para leer la carta.";
 
         if (currentStep != Step.CollectItems || collectedMessageShown) return null;
 
@@ -663,7 +844,7 @@ public class TutorialManager : MonoBehaviour
             ? ", " + DirectionWord(playerCollector.transform.position, target.transform.position, view)
             : "";
 
-        return "¿Te perdiste? Te falta " + TutorialUI.Item(target.Item.DisplayName) + ": buscalo" + place + direction + ". Seguí la flecha amarilla.";
+        return "Te falta " + TutorialUI.Item(target.Item.DisplayName) + ": buscalo" + place + direction + ".";
     }
 
     private static string DirectionWord(Vector3 from, Vector3 to, Camera view)
@@ -737,6 +918,7 @@ public class TutorialManager : MonoBehaviour
             collectibles = FindObjectsByType<Collectible>(FindObjectsSortMode.None);
 
         Vector3 playerPosition = playerCollector != null ? playerCollector.transform.position : Vector3.zero;
+        List<Collectible> candidates = new List<Collectible>();
 
         foreach (Collectible collectible in collectibles)
         {
@@ -744,30 +926,26 @@ public class TutorialManager : MonoBehaviour
             if (collectible.Item == null || !missing.Contains(collectible.Item)) continue;
             if (playerCollector != null && Vector3.Distance(playerPosition, collectible.transform.position) > collectibleHighlightRadius) continue;
 
-            highlighter.Add(collectible);
+            candidates.Add(collectible);
         }
+
+        // Solo titilan los más cercanos (y el de la flecha): si titila todo el bosque, no se distingue nada
+        candidates.Sort((a, b) => (a.transform.position - playerPosition).sqrMagnitude
+            .CompareTo((b.transform.position - playerPosition).sqrMagnitude));
+
+        for (int i = 0; i < candidates.Count && i < maxHighlightedCollectibles; i++)
+            highlighter.Add(candidates[i]);
+
+        if (guideTarget != null)
+            highlighter.Add(guideTarget.GetComponent<Collectible>());
     }
 
-    // Ítems que piden los pedidos todavía sin poción y que el jugador aún no juntó.
+    // Ítems que piden los pedidos todavía sin poción y que el jugador aún no juntó (ver RefreshShortfall).
     private HashSet<ItemData> GetMissingItems()
     {
-        Dictionary<ItemData, int> needed = new Dictionary<ItemData, int>();
-
-        foreach (QuestData quest in QuestRequirements.GetUncoveredQuests(questManager))
-        {
-            foreach (KeyValuePair<ItemData, int> pair in QuestRequirements.GetItemTotals(quest.Potion))
-            {
-                needed.TryGetValue(pair.Key, out int current);
-                needed[pair.Key] = current + pair.Value;
-            }
-        }
-
         HashSet<ItemData> missing = new HashSet<ItemData>();
-        foreach (KeyValuePair<ItemData, int> pair in needed)
-        {
-            if (QuestRequirements.GetOwned(pair.Key, inventory) < pair.Value)
-                missing.Add(pair.Key);
-        }
+        foreach (QuestRequirements.Shortfall entry in shortfall)
+            missing.Add(entry.Item);
 
         return missing;
     }
@@ -786,19 +964,19 @@ public class TutorialManager : MonoBehaviour
             if (craftingRoom.IsInside)
             {
                 highlighter.Add(craftingRoom);
-                ShowCraftingHint("¡Poción lista! Salí de la mesa con E: hay que empaquetarla.");
+                ShowCraftingHint("¡Lista! Salí de la mesa con E para empaquetarla.", HintKind.Good);
                 return;
             }
 
             highlighter.Add(packingTable);
-            ShowCraftingHint("Mirá la mesita de empaquetado y pulsá E.");
+            ShowCraftingHint("Empaquetala en la mesita con E.");
             return;
         }
 
         if (!craftingRoom.IsInside)
         {
             highlighter.Add(craftingRoom);
-            ShowCraftingHint("Mirá el caldero de la mesa y pulsá E para seguir preparando.");
+            ShowCraftingHint("Volvé al caldero con E para seguir.");
             return;
         }
 
@@ -812,9 +990,28 @@ public class TutorialManager : MonoBehaviour
             return;
         }
 
-        string instruction = BuildCraftingInstruction(target);
+        // Con la tarjeta del pedido a la vista, desde la segunda ronda el paso a paso queda guardado:
+        // sale con H o si el jugador lleva un rato sin avanzar
+        bool assisted = Guided;
+        markCrafting = assisted;
+        string instruction = BuildCraftingInstruction(target, out bool blocking);
+        markCrafting = false;
 
-        ShowCraftingHint(instruction);
+        float now = Time.unscaledTime;
+        if (instruction != lastInstruction)
+        {
+            lastInstruction = instruction;
+            craftProgressTime = now;
+        }
+
+        if (!assisted && now - craftProgressTime >= craftingIdleAssist)
+            assistUntil = now + assistDuration;
+
+        bool showInstruction = assisted || blocking;
+        HintKind kind = showInstruction && (instructionWarn || blocking) ? HintKind.Warn
+            : showInstruction && instruction.StartsWith("¡Está todo") ? HintKind.Good
+            : HintKind.Normal;
+        ShowCraftingHint(showInstruction ? instruction : "Armalo según el pedido de la esquina. H: pista.", kind);
     }
 
     private PotionData GetTargetPotion()
@@ -829,8 +1026,11 @@ public class TutorialManager : MonoBehaviour
     }
 
     // Indica el próximo paso para la receta y hace titilar lo que hay que tocar.
-    private string BuildCraftingInstruction(PotionData target)
+    // blocking: falta un ingrediente que ya no está en la casa; eso se avisa siempre
+    private string BuildCraftingInstruction(PotionData target, out bool blocking)
     {
+        blocking = false;
+        instructionWarn = false;
         CraftingTable table = craftingRoom.Table;
         ItemContainer pantry = table.Service.Pantry;
         ItemContainer pot = table.Service.Cauldron;
@@ -843,9 +1043,10 @@ public class TutorialManager : MonoBehaviour
             if (pair.Value <= needed) continue;
 
             foreach (InteractableOutline outline in table.Cauldron.OutlinesOf(pair.Key))
-                highlighter.Add(outline);
+                Mark(outline);
 
-            return $"Sobra {TutorialUI.Item(pair.Key.DisplayName)} en el caldero: hacé click encima para sacarlo.";
+            instructionWarn = true;
+            return $"Sobra {TutorialUI.Item(pair.Key.DisplayName)}: click encima para sacarlo.";
         }
 
         // 2) El primer ingrediente que falta, en el orden de la receta
@@ -864,25 +1065,26 @@ public class TutorialManager : MonoBehaviour
             {
                 HighlightSlot(key);
                 string extra = key.State == ItemState.Raw ? " Va sin procesar." : "";
-                return $"Hacé click en {TutorialUI.Item(key.DisplayName)} para echarlo al caldero{amount}.{extra}";
+                return $"Click en {TutorialUI.Item(key.DisplayName)} para echarlo al caldero{amount}.{extra}";
             }
 
             ItemKey raw = ItemKey.Raw(key.Item);
             if (key.State == ItemState.Processed && pantry.Count(raw) > 0)
             {
                 HighlightSlot(raw);
-                highlighter.Add(table.FindStation(key.Item.Table));
+                Mark(table.FindStation(key.Item.Table));
 
                 string where = key.Item.Table == TableType.Mortar ? "al mortero para molerlo" : "a la tabla de picar para cortarlo";
                 return $"Arrastrá {TutorialUI.Item(raw.DisplayName)} {where}{amount}.";
             }
 
+            blocking = true;
             return $"No te queda {TutorialUI.Item(key.Item.DisplayName)}: salí a recolectarlo.";
         }
 
         // 3) Está todo: a revolver
-        highlighter.Add(table.Ladle);
-        return "¡Está todo! Hacé click en el cucharón para preparar la poción.";
+        Mark(table.Ladle);
+        return "¡Está todo! Click en el cucharón para revolver.";
     }
 
     private void HighlightSlot(ItemKey key)
@@ -891,14 +1093,33 @@ public class TutorialManager : MonoBehaviour
         if (slot == null) return;
 
         foreach (InteractableOutline outline in slot.Outlines)
-            highlighter.Add(outline);
+            Mark(outline);
     }
 
-    private void ShowCraftingHint(string text)
+    // Lo que titila dentro de la mesa solo se marca mientras la ayuda está activa
+    private void Mark(InteractableOutline outline)
+    {
+        if (markCrafting) highlighter.Add(outline);
+    }
+
+    private void Mark(Component owner)
+    {
+        if (markCrafting) highlighter.Add(owner);
+    }
+
+    // La primera ronda guía todo; después, solo si el jugador lo pide con H o se traba
+    private bool Guided => round == 1 || Time.unscaledTime < assistUntil;
+
+    private enum HintKind { Normal, Good, Warn }
+
+    private void ShowCraftingHint(string text, HintKind kind = HintKind.Normal)
     {
         if (text == lastCraftingHint) return;
 
         lastCraftingHint = text;
         Show(text);
+
+        if (kind == HintKind.Good) TutorialUI.Instance.PulseColor(TutorialUI.GoodColor);
+        else if (kind == HintKind.Warn) TutorialUI.Instance.PulseColor(TutorialUI.WarnColor);
     }
 }

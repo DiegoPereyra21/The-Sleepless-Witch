@@ -80,8 +80,6 @@ public static class QuestRequirements
 
     public static bool HasAllMaterials(QuestManager questManager, PlayerInventory inventory)
     {
-        Dictionary<ItemData, int> remaining = new Dictionary<ItemData, int>();
-
         List<PotionData> potions = new List<PotionData>();
         foreach (QuestData quest in GetUncoveredQuests(questManager))
             potions.Add(quest.Potion);
@@ -89,19 +87,71 @@ public static class QuestRequirements
         PotionData sleepPotion = GetSleepPotionToBrew();
         if (sleepPotion != null) potions.Add(sleepPotion);
 
+        List<Shortfall> missing = new List<Shortfall>();
+        FillShortfall(potions, inventory, missing);
+        return missing.Count == 0;
+    }
+
+    // Lo que le falta a un ítem para las pociones pedidas. Wasted: se procesó de más algo que tenía que ir entero.
+    public struct Shortfall
+    {
+        public ItemData Item;
+        public int Missing;
+        public bool Wasted;
+    }
+
+    // Cuánto falta de cada ítem mirando también el estado: lo crudo puede molerse o cortarse,
+    // pero lo procesado no vuelve a ser crudo. Canasto, despensa y caldero cuentan.
+    public static void FillShortfall(IEnumerable<PotionData> potions, PlayerInventory inventory, List<Shortfall> result)
+    {
+        result.Clear();
+
+        HomeStorage storage = HomeStorage.Instance;
+        if (storage == null || potions == null) return;
+
+        Dictionary<ItemData, int> rawNeeded = new Dictionary<ItemData, int>();
+        Dictionary<ItemData, int> processedNeeded = new Dictionary<ItemData, int>();
+        List<ItemData> items = new List<ItemData>();
+
         foreach (PotionData potion in potions)
         {
-            foreach (KeyValuePair<ItemData, int> pair in GetItemTotals(potion))
+            if (potion == null) continue;
+
+            foreach (KeyValuePair<ItemKey, int> pair in potion.GetRequirements())
             {
-                if (!remaining.ContainsKey(pair.Key))
-                    remaining[pair.Key] = GetOwned(pair.Key, inventory);
+                ItemData item = pair.Key.Item;
+                if (item == null) continue;
 
-                if (remaining[pair.Key] < pair.Value) return false;
+                Dictionary<ItemData, int> target = pair.Key.State == ItemState.Raw ? rawNeeded : processedNeeded;
+                target.TryGetValue(item, out int current);
+                target[item] = current + pair.Value;
 
-                remaining[pair.Key] -= pair.Value;
+                if (!items.Contains(item)) items.Add(item);
             }
         }
 
-        return true;
+        foreach (ItemData item in items)
+        {
+            rawNeeded.TryGetValue(item, out int rawRequired);
+            processedNeeded.TryGetValue(item, out int processedRequired);
+
+            ItemKey rawKey = ItemKey.Raw(item);
+            ItemKey processedKey = ItemKey.Processed(item);
+            int raw = (inventory != null ? inventory.GetCount(item) : 0) + storage.Pantry.Count(rawKey) + storage.Cauldron.Count(rawKey);
+            int processed = storage.Pantry.Count(processedKey) + storage.Cauldron.Count(processedKey);
+
+            int missingRaw = System.Math.Max(0, rawRequired - raw);
+            int spareRaw = System.Math.Max(0, raw - rawRequired);
+            int missingProcessed = System.Math.Max(0, processedRequired - processed - spareRaw);
+            int missing = missingRaw + missingProcessed;
+            if (missing <= 0) continue;
+
+            result.Add(new Shortfall
+            {
+                Item = item,
+                Missing = missing,
+                Wasted = missingRaw > 0 && processed > processedRequired
+            });
+        }
     }
 }

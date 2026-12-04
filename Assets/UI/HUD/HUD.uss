@@ -224,6 +224,25 @@
     color: rgb(255, 214, 74);
 }
 
+/* Pedido terminado: el número se pone verde aunque no sea el que se está viendo */
+.ingredient-tab--done Label {
+    color: rgb(156, 240, 122);
+}
+
+.ingredient-tab--done {
+    border-color: rgba(156, 240, 122, 0.6);
+}
+
+.ingredient-tab--active.ingredient-tab--done {
+    border-color: rgb(255, 214, 74);
+}
+
+.ingredient-hint {
+    margin-top: 6px;
+    font-size: 19px;
+    color: rgba(255, 238, 200, 0.55);
+}
+
 .ingredient-mission {
     color: rgb(220, 170, 120);
     font-size: 22px;

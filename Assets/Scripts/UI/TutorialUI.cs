@@ -32,13 +32,36 @@ public class TutorialUI : MonoBehaviour
     private Button nextButton;
     private VisualElement anchor;
 
-    // Lista fija de pasos del pedido y flecha hacia el próximo objetivo
+    // Cartelito del pedido (con el Tip de la zona o la pista) y flecha hacia el próximo objetivo
     private VisualElement checklist;
     private Label checklistTitle;
-    private readonly List<VisualElement> checklistRows = new List<VisualElement>();
+    private Label checklistFooter;
     private VisualElement arrow;
     private Label arrowLabel;
     private VisualElement documentRoot;
+
+    // Tip dentro del cartelito del pedido: carteles de zona y pistas, sin tapar el objetivo
+    private VisualElement tip;
+    private Label tipTitle;
+    private Label tipText;
+
+    // Título del cartel de abajo: "Tutorial" o, con un pedido en marcha, el paso en el que se va
+    private string baseTitle = "Tutorial";
+    private string stepLabel;
+
+    // Cartel grande arriba del tutorial para los cambios: paso completo, volviste atrás, pedido entregado
+    private VisualElement banner;
+    private Label bannerLabel;
+    private float bannerElapsed = -1f;
+    private float bannerSeconds;
+
+    private float stepFlashElapsed = -1f;
+    private Color stepFlashColor;
+    private float checklistFlashElapsed = -1f;
+    private Color currentPulseColor;
+
+    public static readonly Color GoodColor = new Color32(156, 240, 122, 255);
+    public static readonly Color WarnColor = new Color32(255, 140, 66, 255);
 
     private readonly Queue<string> messageQueue = new Queue<string>();
     private float pulseElapsed = -1f;
@@ -61,7 +84,10 @@ public class TutorialUI : MonoBehaviour
         if (nextButton != null)
             nextButton.clicked += AdvanceQueue;
 
+        currentPulseColor = pulseBorderColor;
+
         BuildChecklist(uiRoot);
+        BuildBanner();
         BuildArrow(uiRoot);
 
         Hide();
@@ -69,6 +95,12 @@ public class TutorialUI : MonoBehaviour
 
     private void Update()
     {
+        UpdateHudPulses();
+        UpdateNoticeFeedOffset();
+        UpdateBanner();
+        UpdateStepFlash();
+        UpdateChecklistFlash();
+
         if (pulseElapsed < 0f) return;
 
         pulseElapsed += Time.unscaledDeltaTime;
@@ -77,12 +109,149 @@ public class TutorialUI : MonoBehaviour
         float scale = Mathf.SmoothStep(pulseScale, 1f, t);
         root.style.scale = new Scale(new Vector3(scale, scale, 1f));
 
-        Color border = pulseBorderColor;
+        Color border = currentPulseColor;
         border.a = 1f - t;
         SetBorder(borderWidth, border);
 
         if (t >= 1f)
+        {
             pulseElapsed = -1f;
+            currentPulseColor = pulseBorderColor;
+        }
+    }
+
+    // ---------------------------------------------------------------- Feedback de cambios
+
+    private void BuildBanner()
+    {
+        banner = new VisualElement { name = "TutorialBanner", pickingMode = PickingMode.Ignore };
+        banner.style.maxWidth = 780;
+        banner.style.marginBottom = 12;
+        banner.style.paddingTop = 8;
+        banner.style.paddingBottom = 10;
+        banner.style.paddingLeft = 30;
+        banner.style.paddingRight = 30;
+        banner.style.backgroundColor = ChecklistBackground;
+        banner.style.borderTopLeftRadius = 18;
+        banner.style.borderTopRightRadius = 18;
+        banner.style.borderBottomLeftRadius = 18;
+        banner.style.borderBottomRightRadius = 18;
+        banner.style.borderTopWidth = 3;
+        banner.style.borderBottomWidth = 3;
+        banner.style.borderLeftWidth = 3;
+        banner.style.borderRightWidth = 3;
+        banner.style.display = DisplayStyle.None;
+        banner.AddToClassList("tutorial-hud");
+
+        bannerLabel = new Label { pickingMode = PickingMode.Ignore, enableRichText = true };
+        bannerLabel.style.fontSize = 34;
+        bannerLabel.style.unityFontStyleAndWeight = FontStyle.Bold;
+        bannerLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
+        bannerLabel.style.whiteSpace = WhiteSpace.Normal;
+        banner.Add(bannerLabel);
+
+        anchor.Insert(0, banner);
+    }
+
+    // Cartel que aparece con un "golpe" y se desvanece solo. Verde para lo bueno, naranja para lo que hay que rehacer
+    public void Notify(string text, Color color, float seconds = 3.2f)
+    {
+        if (banner == null) return;
+
+        bannerLabel.text = text;
+        bannerLabel.style.color = color;
+        banner.style.borderTopColor = color;
+        banner.style.borderBottomColor = color;
+        banner.style.borderLeftColor = color;
+        banner.style.borderRightColor = color;
+        banner.style.display = DisplayStyle.Flex;
+        bannerElapsed = 0f;
+        bannerSeconds = seconds;
+    }
+
+    private void UpdateBanner()
+    {
+        if (bannerElapsed < 0f) return;
+
+        bannerElapsed += Time.unscaledDeltaTime;
+
+        float pop = Mathf.Clamp01(bannerElapsed / 0.25f);
+        float scale = Mathf.Lerp(1.3f, 1f, 1f - (1f - pop) * (1f - pop));
+        banner.style.scale = new Scale(new Vector3(scale, scale, 1f));
+
+        float fade = Mathf.Clamp01((bannerSeconds - bannerElapsed) / 0.5f);
+        banner.style.opacity = Mathf.Min(1f, pop * 2f) * fade;
+
+        if (bannerElapsed >= bannerSeconds)
+            HideBanner();
+    }
+
+    private void HideBanner()
+    {
+        bannerElapsed = -1f;
+        if (banner != null)
+            banner.style.display = DisplayStyle.None;
+    }
+
+    // El título del paso late con el color del cambio y vuelve al dorado
+    public void FlashStep(Color color)
+    {
+        stepFlashColor = color;
+        stepFlashElapsed = 0f;
+    }
+
+    private void UpdateStepFlash()
+    {
+        if (stepFlashElapsed < 0f) return;
+
+        stepFlashElapsed += Time.unscaledDeltaTime;
+        float t = Mathf.Clamp01(stepFlashElapsed / 1.8f);
+
+        nameLabel.style.color = Color.Lerp(stepFlashColor, ChecklistTitleColor, t);
+        float scale = Mathf.Lerp(1.18f, 1f, t);
+        nameLabel.style.scale = new Scale(new Vector3(scale, scale, 1f));
+
+        if (t >= 1f)
+        {
+            stepFlashElapsed = -1f;
+            nameLabel.style.color = StyleKeyword.Null;
+            nameLabel.style.scale = StyleKeyword.Null;
+        }
+    }
+
+    // Contorno que se apaga en el cartelito de la izquierda cuando llega un Tip nuevo
+    private void UpdateChecklistFlash()
+    {
+        if (checklistFlashElapsed < 0f || checklist == null) return;
+
+        checklistFlashElapsed += Time.unscaledDeltaTime;
+        float t = Mathf.Clamp01(checklistFlashElapsed / 1.2f);
+
+        Color border = ChecklistTitleColor;
+        border.a = 1f - t;
+        SetChecklistBorder(t >= 1f ? 0f : 3f, border);
+
+        if (t >= 1f)
+            checklistFlashElapsed = -1f;
+    }
+
+    private void SetChecklistBorder(float width, Color color)
+    {
+        checklist.style.borderTopWidth = width;
+        checklist.style.borderBottomWidth = width;
+        checklist.style.borderLeftWidth = width;
+        checklist.style.borderRightWidth = width;
+        checklist.style.borderTopColor = color;
+        checklist.style.borderBottomColor = color;
+        checklist.style.borderLeftColor = color;
+        checklist.style.borderRightColor = color;
+    }
+
+    // Vuelve a latir el cartel de abajo con el color de lo que pasó (verde: bien, naranja: hay que rehacer)
+    public void PulseColor(Color color)
+    {
+        currentPulseColor = color;
+        pulseElapsed = 0f;
     }
 
     // Un solo mensaje fijo, sin botón de avanzar
@@ -91,7 +260,7 @@ public class TutorialUI : MonoBehaviour
         messageQueue.Clear();
         SetNextButtonVisible(false);
 
-        nameLabel.text = title;
+        SetTitle(title);
         SetText(text);
         root.style.display = DisplayStyle.Flex;
     }
@@ -103,9 +272,31 @@ public class TutorialUI : MonoBehaviour
         foreach (string msg in messages)
             messageQueue.Enqueue(msg);
 
-        nameLabel.text = title;
+        SetTitle(title);
         root.style.display = DisplayStyle.Flex;
         ShowNextInQueue();
+    }
+
+    private void SetTitle(string title)
+    {
+        baseTitle = title;
+        ApplyTitle();
+    }
+
+    // Con un paso en curso, el título pasa a ser "Paso 2 de 4 · ..." (también en la mesa, donde el título común se oculta)
+    public void SetStep(string label)
+    {
+        if (stepLabel == label) return;
+
+        stepLabel = label;
+        ApplyTitle();
+    }
+
+    private void ApplyTitle()
+    {
+        bool hasStep = !string.IsNullOrEmpty(stepLabel);
+        nameLabel.text = hasStep ? stepLabel : baseTitle;
+        nameLabel.EnableInClassList("tutorial__title--step", hasStep);
     }
 
     // Mientras se lee una carta u otra pantalla grande, todo el tutorial se aparta para no tapar nada
@@ -115,19 +306,123 @@ public class TutorialUI : MonoBehaviour
             documentRoot.style.display = suppressed ? DisplayStyle.None : DisplayStyle.Flex;
     }
 
+    // Vuelve a llamar la atención sobre el mensaje actual (para releerlo)
+    public void Pulse() => pulseElapsed = 0f;
+
+    // ---------------------------------------------------------------- Avisos de ítems
+
+    private VisualElement noticeFeed;
+    private StyleLength noticeFeedLeft;
+    private bool noticeFeedShifted;
+
+    // Los avisos de ítems del HUD salen abajo a la izquierda, donde está el checklist: se corren a su derecha
+    private void UpdateNoticeFeedOffset()
+    {
+        if (noticeFeed == null)
+        {
+            noticeFeed = FindHudElement("NotificationFeed");
+            if (noticeFeed == null) return;
+
+            noticeFeedLeft = noticeFeed.style.left;
+        }
+
+        bool checklistShown = checklist != null && checklist.style.display == DisplayStyle.Flex;
+        float width = checklistShown ? checklist.resolvedStyle.width : float.NaN;
+
+        if (checklistShown && !float.IsNaN(width))
+        {
+            noticeFeed.style.left = checklist.style.left.value.value + width + 22f;
+            noticeFeedShifted = true;
+        }
+        else if (noticeFeedShifted)
+        {
+            noticeFeed.style.left = noticeFeedLeft;
+            noticeFeedShifted = false;
+        }
+    }
+
+    private static VisualElement FindHudElement(string elementName)
+    {
+        foreach (UIDocument document in FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
+        {
+            VisualElement element = document.rootVisualElement?.Q<VisualElement>(elementName);
+            if (element != null) return element;
+        }
+
+        return null;
+    }
+
+    // ---------------------------------------------------------------- Botones del HUD
+
+    private struct HudPulse
+    {
+        public VisualElement Element;
+        public float Until;
+    }
+
+    private readonly Dictionary<string, HudPulse> hudPulses = new Dictionary<string, HudPulse>();
+    private readonly List<string> expiredPulses = new List<string>();
+
+    // Hace latir un botón del HUD (con su tecla) para mostrar dónde está lo que el mensaje acaba de nombrar
+    public void PulseHudButton(string elementName, float seconds)
+    {
+        VisualElement element = FindHudElement(elementName);
+        if (element == null) return;
+
+        StopHudPulse(elementName);
+        hudPulses[elementName] = new HudPulse { Element = element, Until = Time.unscaledTime + seconds };
+    }
+
+    public void StopHudPulse(string elementName)
+    {
+        if (!hudPulses.TryGetValue(elementName, out HudPulse pulse)) return;
+
+        pulse.Element.style.scale = StyleKeyword.Null;
+        hudPulses.Remove(elementName);
+    }
+
+    private void StopAllHudPulses()
+    {
+        expiredPulses.Clear();
+        expiredPulses.AddRange(hudPulses.Keys);
+
+        foreach (string elementName in expiredPulses)
+            StopHudPulse(elementName);
+    }
+
+    private void UpdateHudPulses()
+    {
+        if (hudPulses.Count == 0) return;
+
+        float now = Time.unscaledTime;
+        float scale = 1f + 0.16f * (0.5f + 0.5f * Mathf.Sin(now * 8f));
+        expiredPulses.Clear();
+
+        foreach (KeyValuePair<string, HudPulse> pair in hudPulses)
+        {
+            if (now >= pair.Value.Until) expiredPulses.Add(pair.Key);
+            else pair.Value.Element.style.scale = new Scale(new Vector3(scale, scale, 1f));
+        }
+
+        foreach (string elementName in expiredPulses)
+            StopHudPulse(elementName);
+    }
+
     public void Hide()
     {
+        StopAllHudPulses();
         root.style.display = DisplayStyle.None;
+        HideTip();
+        HideBanner();
         SetChecklistVisible(false);
         SetArrow(false, Vector2.zero, 0f, null);
     }
 
-    // ---------------------------------------------------------------- Lista de pasos
+    // ---------------------------------------------------------------- Cartelito del pedido
 
     private static readonly Color ChecklistBackground = new Color(28f / 255f, 12f / 255f, 38f / 255f, 0.9f);
     private static readonly Color ChecklistTitleColor = new Color32(255, 213, 74, 255);
     private static readonly Color ChecklistTextColor = new Color32(244, 232, 238, 255);
-    private static readonly Color ChecklistDoneColor = new Color32(156, 240, 122, 255);
     private static readonly Color ChecklistMutedColor = new Color32(160, 148, 170, 255);
 
     private void BuildChecklist(VisualElement uiRoot)
@@ -136,11 +431,11 @@ public class TutorialUI : MonoBehaviour
         checklist.style.position = Position.Absolute;
         checklist.style.left = 22;
         checklist.style.bottom = 178;
-        checklist.style.maxWidth = 380;
-        checklist.style.paddingTop = 10;
-        checklist.style.paddingBottom = 12;
-        checklist.style.paddingLeft = 16;
-        checklist.style.paddingRight = 18;
+        checklist.style.maxWidth = 500;
+        checklist.style.paddingTop = 12;
+        checklist.style.paddingBottom = 14;
+        checklist.style.paddingLeft = 20;
+        checklist.style.paddingRight = 22;
         checklist.style.backgroundColor = ChecklistBackground;
         checklist.style.borderTopLeftRadius = 16;
         checklist.style.borderTopRightRadius = 16;
@@ -150,12 +445,41 @@ public class TutorialUI : MonoBehaviour
         checklist.AddToClassList("tutorial-hud");
 
         checklistTitle = new Label { pickingMode = PickingMode.Ignore };
-        checklistTitle.style.fontSize = 22;
+        checklistTitle.style.fontSize = 30;
         checklistTitle.style.color = ChecklistTitleColor;
         checklistTitle.style.unityFontStyleAndWeight = FontStyle.Bold;
         checklistTitle.style.whiteSpace = WhiteSpace.Normal;
         checklistTitle.style.marginBottom = 6;
         checklist.Add(checklistTitle);
+
+        // Tip de la zona o pista, donde antes estaba la lista de pasos
+        tip = new VisualElement { name = "TutorialTip", pickingMode = PickingMode.Ignore };
+        tip.style.display = DisplayStyle.None;
+        tip.style.marginTop = 2;
+        tip.style.paddingTop = 6;
+        tip.style.borderTopWidth = 1;
+        tip.style.borderTopColor = new Color(1f, 1f, 1f, 0.18f);
+
+        tipTitle = new Label { pickingMode = PickingMode.Ignore };
+        tipTitle.style.fontSize = 27;
+        tipTitle.style.color = ChecklistTitleColor;
+        tipTitle.style.unityFontStyleAndWeight = FontStyle.Bold;
+        tipTitle.style.whiteSpace = WhiteSpace.Normal;
+        tip.Add(tipTitle);
+
+        tipText = new Label { pickingMode = PickingMode.Ignore, enableRichText = true };
+        tipText.style.fontSize = 27;
+        tipText.style.color = ChecklistTextColor;
+        tipText.style.whiteSpace = WhiteSpace.Normal;
+        tipText.style.marginTop = 2;
+        tip.Add(tipText);
+        checklist.Add(tip);
+
+        checklistFooter = new Label("H: repetir el último aviso") { pickingMode = PickingMode.Ignore };
+        checklistFooter.style.fontSize = 22;
+        checklistFooter.style.color = ChecklistMutedColor;
+        checklistFooter.style.marginTop = 8;
+        checklist.Add(checklistFooter);
 
         uiRoot.Add(checklist);
     }
@@ -166,70 +490,27 @@ public class TutorialUI : MonoBehaviour
             checklist.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
     }
 
-    // Una fila por paso: cuadradito (lleno si está hecho) y texto. El primero sin hacer queda resaltado
-    public void SetChecklist(string title, IList<string> lines, IList<bool> done)
+    public void SetChecklistTitle(string title)
     {
-        if (checklist == null) return;
+        if (checklistTitle != null)
+            checklistTitle.text = title;
+    }
 
-        checklistTitle.text = title;
+    // Tip de una zona (o pista suelta si no hay zona) dentro del cartelito del pedido
+    public void ShowTip(string zone, string text)
+    {
+        if (tip == null) return;
 
-        while (checklistRows.Count < lines.Count)
-        {
-            VisualElement row = new VisualElement { pickingMode = PickingMode.Ignore };
-            row.style.flexDirection = FlexDirection.Row;
-            row.style.alignItems = Align.Center;
-            row.style.marginTop = 3;
+        tipTitle.text = string.IsNullOrEmpty(zone) ? "Tip" : "Tip · " + zone;
+        tipText.text = Highlight(text);
+        tip.style.display = DisplayStyle.Flex;
+        checklistFlashElapsed = 0f;
+    }
 
-            VisualElement box = new VisualElement { name = "Box", pickingMode = PickingMode.Ignore };
-            box.style.width = 18;
-            box.style.height = 18;
-            box.style.marginRight = 10;
-            box.style.flexShrink = 0;
-            box.style.borderTopLeftRadius = 5;
-            box.style.borderTopRightRadius = 5;
-            box.style.borderBottomLeftRadius = 5;
-            box.style.borderBottomRightRadius = 5;
-            box.style.borderTopWidth = 2;
-            box.style.borderBottomWidth = 2;
-            box.style.borderLeftWidth = 2;
-            box.style.borderRightWidth = 2;
-            row.Add(box);
-
-            Label label = new Label { name = "Text", pickingMode = PickingMode.Ignore };
-            label.style.fontSize = 21;
-            label.style.whiteSpace = WhiteSpace.Normal;
-            label.style.flexShrink = 1;
-            row.Add(label);
-
-            checklist.Add(row);
-            checklistRows.Add(row);
-        }
-
-        bool currentMarked = false;
-        for (int i = 0; i < checklistRows.Count; i++)
-        {
-            VisualElement row = checklistRows[i];
-            bool used = i < lines.Count;
-            row.style.display = used ? DisplayStyle.Flex : DisplayStyle.None;
-            if (!used) continue;
-
-            bool isDone = done[i];
-            bool isCurrent = !isDone && !currentMarked;
-            if (isCurrent) currentMarked = true;
-
-            Color accent = isDone ? ChecklistDoneColor : isCurrent ? ChecklistTitleColor : ChecklistMutedColor;
-            VisualElement box = row.Q<VisualElement>("Box");
-            box.style.backgroundColor = isDone ? ChecklistDoneColor : Color.clear;
-            box.style.borderTopColor = accent;
-            box.style.borderBottomColor = accent;
-            box.style.borderLeftColor = accent;
-            box.style.borderRightColor = accent;
-
-            Label label = row.Q<Label>("Text");
-            label.text = lines[i];
-            label.style.color = isDone ? ChecklistMutedColor : isCurrent ? ChecklistTextColor : ChecklistMutedColor;
-            label.style.unityFontStyleAndWeight = isCurrent ? FontStyle.Bold : FontStyle.Normal;
-        }
+    public void HideTip()
+    {
+        if (tip != null)
+            tip.style.display = DisplayStyle.None;
     }
 
     // ---------------------------------------------------------------- Flecha al objetivo

@@ -34,8 +34,12 @@ public class PotionShowcase : MonoBehaviour
     private Transform potionVisual;
     private Light glow;
 
+    // Mientras dura la presentación, para que otros carteles se aparten
+    public bool IsPlaying { get; private set; }
+
     public IEnumerator Play(PotionData potion)
     {
+        IsPlaying = true;
         Camera view = Camera.main;
 
         if (potion.Model != null)
@@ -91,6 +95,7 @@ public class PotionShowcase : MonoBehaviour
         }
 
         Clear();
+        IsPlaying = false;
     }
 
     // center y size en el mundo; el origen del modelo está en su base
@@ -118,7 +123,11 @@ public class PotionShowcase : MonoBehaviour
         return light;
     }
 
-    private void OnDisable() => Clear();
+    private void OnDisable()
+    {
+        Clear();
+        IsPlaying = false;
+    }
 
     private void Clear()
     {
