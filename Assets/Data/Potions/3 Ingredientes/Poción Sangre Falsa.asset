@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: "Poci\xF3n Sangre Falsa"
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_sangre_falsa
-  displayName: Potio Lus Lycopersicorum Ficticium
+  displayName: Potio Ius Lycopersicorum Ficticium
   description: "Una poci\xF3n de rojo profundo que no tiene ning\xFAn efecto. Excelente
     para combatir la anemia."
-  image: {fileID: 0}
-  model: {fileID: 0}
+  image: {fileID: 21300000, guid: e17853bc0a1fe314eb27df9f86faf5dd, type: 3}
+  spanishName: "Poci\xF3n de Sangre Falsa"
+  latinName: Potio Ius Lycopersicorum Ficticium
+  ofeliaNote: "Huele a tomate. Nadie tiene por qu\xE9 saberlo."
+  model: {fileID: 6244905504358461353, guid: 3101151aba96e9f4881a99faeb25486c, type: 3}
   ingredients:
   - item: {fileID: 11400000, guid: 20e2ca4a60d7f5f4287a10424bfc7183, type: 2}
     state: 0

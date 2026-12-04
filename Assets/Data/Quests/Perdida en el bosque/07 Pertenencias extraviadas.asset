@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: 07 Pertenencias extraviadas
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_07
+  displayName: Pertenencias extraviadas
+  client: {fileID: 11400000, guid: ebbd34b360003d04d82ea8eba66f520b, type: 2}
+  potion: {fileID: 11400000, guid: f1125af579d2f7c44b69cdfa428c9127, type: 2}
+  moneyReward: 10
+  availableDay: 2
+  summaryEs: "Deawen necesita una poci\xF3n de visi\xF3n verdadera para encontrar
+    sus cosas."
+  summaryEn: Deawen needs a true sight potion to find her belongings.
+  letterEs: "Buenos d\xEDas, bruja Ofelia:\nLe pido ayuda porque me despert\xE9 sin
+    mis cosas. Acud\xED al mercader para contactarla y pedirle una poci\xF3n de visi\xF3n
+    verdadera; seguramente eso me ayude a encontrar lo que perd\xED.\n\nMuchas gracias,
+    Deawen."
+  letterEn: 'Good morning, witch Ofelia:
+
+    I''m asking for your help because I
+    woke up without my belongings. I went to the merchant to reach you and ask for
+    a true sight potion; surely it will help me find what I lost.
+
+
+    Many thanks,
+    Deawen.'
+  brokenLetterEs: "Bruja Ofelia:\nSin la poci\xF3n no encontr\xE9 mis cosas. Me qued\xE9
+    con lo puesto, y lo puesto es una sola bota.\n\nDeawen."
+  brokenLetterEn: 'Witch Ofelia:
+
+    Without the potion I couldn''t find my things.
+    I''m left with what I''m wearing, and what I''m wearing is a single boot.
+
+
+    Deawen.'
+  endingLetterEs: 
+  endingLetterEn: 
+  requires: {fileID: 0}
+  lane: 3
+  tutorialOnly: 0

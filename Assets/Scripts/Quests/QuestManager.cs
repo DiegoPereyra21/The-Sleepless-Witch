@@ -14,6 +14,17 @@ public class QuestManager : MonoBehaviour
 
     private readonly List<QuestData> pendingDeliveries = new List<QuestData>();
     public IReadOnlyList<QuestData> PendingDeliveries => pendingDeliveries;
+
+    // Oro de los paquetes ya dejados en el buzón: se cobra al dormir
+    public int PendingReward
+    {
+        get
+        {
+            int total = 0;
+            foreach (QuestData quest in pendingDeliveries) total += quest.MoneyReward;
+            return total;
+        }
+    }
     public const int MaxActiveQuests = 3;
 
     // Quests ya entregadas: algunas cartas esperan a que otra se haya entregado

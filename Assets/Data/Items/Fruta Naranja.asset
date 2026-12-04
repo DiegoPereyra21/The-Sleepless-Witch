@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: fruta_naranja
   displayName: Fruta Naranja
-  description: La dan los arboles de frutas naranjas, bastante faciles de ubicar,
-    usualmente no se encuentran tanto cerca de zonas muertas.
+  description: "La dan los \xE1rboles de frutas naranjas, bastante f\xE1ciles de
+    ubicar. No suelen crecer cerca de zonas muertas."
   table: 1
   processable: 1
   isKeyItem: 0
@@ -33,5 +33,6 @@ MonoBehaviour:
   grimoireCutImage: {fileID: 0}
   ofeliaNote: "Si me la como entera no queda para la poci\xF3n. Ya pas\xF3. Dos veces."
   processedNote: 
-  harvestNote: 
+  harvestNote: "Se sacude el \xE1rbol frutal. Hay por todo el bosque, menos en el
+    cementerio, el pantano, las lagunas y el claro de las hadas."
   harvestImage: {fileID: 0}

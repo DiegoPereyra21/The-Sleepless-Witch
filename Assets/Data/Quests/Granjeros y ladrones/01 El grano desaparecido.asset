@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: 01 El grano desaparecido
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_01
+  displayName: El grano desaparecido
+  client: {fileID: 11400000, guid: 93f240bcdf6e7fd418d0cde3b2afceee, type: 2}
+  potion: {fileID: 11400000, guid: 4c242cf82da7203408bc81bf898560a5, type: 2}
+  moneyReward: 10
+  availableDay: 2
+  summaryEs: "Aeor quiere una poci\xF3n despertar para pasar la noche en vela."
+  summaryEn: Aeor wants an awakening potion to stay up all night.
+  letterEs: "Buenas tardes, Ofelia:\nMe han robado parte de mi cosecha. Mi vecino,
+    Moardat, me dijo que vio luces durante la noche, despu\xE9s de que me fui a dormir.\n\nNecesito
+    una poci\xF3n para quedarme despierto toda la noche y ver qui\xE9n se roba mi
+    grano. \xBFPuedes darme una poci\xF3n para mantenerme despierto?\n\nTe dar\xEDa
+    todas las gracias del mundo, Aeor."
+  letterEn: 'Good afternoon, Ofelia:
+
+    Someone stole part of my harvest. My neighbour,
+    Moardat, told me he saw lights during the night, after I went to bed.
+
+
+    I
+    need a potion to stay awake all night and see who is stealing my grain. Could
+    you give me something to keep me awake?
+
+
+    All the thanks in the world, Aeor.'
+  brokenLetterEs: "Ofelia:\nNo me lleg\xF3 la poci\xF3n. Anoche me qued\xE9 dormido
+    y se llevaron lo poco que quedaba en el granero. Este invierno va a ser largo.\n\nAeor."
+  brokenLetterEn: 'Ofelia:
+
+    The potion never came. Last night I fell asleep and
+    they took what little was left in the barn. This winter will be a long one.
+
+
+    Aeor.'
+  endingLetterEs: 
+  endingLetterEn: 
+  requires: {fileID: 11400000, guid: e13cdb22f5aeeac4e9cf976c7f13af3b, type: 2}
+  lane: 0
+  tutorialOnly: 0

@@ -25,7 +25,7 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: f6ae417d5710f0e448489672d37a404a, type: 2}
     state: 1
     amount: 1
-  - item: {fileID: 11400000, guid: 92abb7ebae28c1f4a92111fea5d0a941, type: 2}
+  - item: {fileID: 11400000, guid: ed085998d2c65804d8e1a37831b36fae, type: 2}
     state: 1
     amount: 1
   - item: {fileID: 11400000, guid: 20e2ca4a60d7f5f4287a10424bfc7183, type: 2}

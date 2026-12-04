@@ -23,7 +23,7 @@ public class SleepPotionBox : TriggerInteractable
         if (progress.Money < potionCost)
         {
             int missing = potionCost - progress.Money;
-            DialogueUI.Instance.ShowMessage("Ofelia", $"Todavía te faltan {missing} monedas, no te lo dare gratis.");
+            DialogueUI.Instance.ShowMessage("Ofelia", $"Todavía te faltan {missing} monedas, no te lo daré gratis.");
             return;
         }
 
@@ -31,7 +31,7 @@ public class SleepPotionBox : TriggerInteractable
 
         if (!inventory.TryAdd(sleepIngredient))
         {
-            DialogueUI.Instance.ShowMessage("Ofelia", "No te puedo dar el ojo, tenes el canasto lleno.");
+            DialogueUI.Instance.ShowMessage("Ofelia", "No te puedo dar el ojo, tenés el canasto lleno.");
             return;
         }
 
@@ -49,6 +49,6 @@ public class SleepPotionBox : TriggerInteractable
             quests.Save();
         }
 
-        DialogueUI.Instance.ShowMessage("Ofelia", "Toma el ingrediente espacial y crea la pocion de sueño profundo con el.");
+        DialogueUI.Instance.ShowMessage("Ofelia", "Tomá el ingrediente especial y creá la poción del sueño pesado con él.");
     }
 }

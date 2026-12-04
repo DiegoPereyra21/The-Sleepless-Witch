@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: 10 Enfoque laboral
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_10
+  displayName: Enfoque laboral
+  client: {fileID: 11400000, guid: b4354927b5cacf74c997c0c102e2c504, type: 2}
+  potion: {fileID: 11400000, guid: 40833a3db79b044459627a5ccd9b5313, type: 2}
+  moneyReward: 14
+  availableDay: 2
+  summaryEs: "Feifefiz necesita una poci\xF3n de concentraci\xF3n para ordenar la
+    bodega."
+  summaryEn: Feifefiz needs a focus potion to tidy up the cellar.
+  letterEs: "Buenos d\xEDas, bruja Ofelia:\nHoy tengo que ordenar toda la reserva
+    de la bodega y necesitar\xEDa una Potio Intentio Totalis para estar concentrado
+    y cumplir con tan largo deber.\n\nMuchas gracias, Feifefiz."
+  letterEn: 'Good morning, witch Ofelia:
+
+    Today I have to sort the whole cellar
+    stock and I''d need a Potio Intentio Totalis to stay focused through such a long
+    chore.
+
+
+    Many thanks, Feifefiz.'
+  requires: {fileID: 0}
+  lane: 0
+  tutorialOnly: 0

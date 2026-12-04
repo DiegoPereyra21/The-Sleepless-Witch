@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: 14 Medidas desesperadas
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_14
+  displayName: Medidas desesperadas
+  client: {fileID: 11400000, guid: 6d6ce2c1c3348c943a503a9b561ab5a2, type: 2}
+  potion: {fileID: 11400000, guid: 29aa132c2346ab74085940edb3c37967, type: 2}
+  moneyReward: 20
+  availableDay: 2
+  summaryEs: "Loserdar quiere una poci\xF3n de exilio para asustar a sus rivales."
+  summaryEn: Loserdar wants an exile potion to scare his rivals.
+  letterEs: "Buenos d\xEDas, o tardes, no lo s\xE9:\nNecesito ver c\xF3mo se preparan
+    mis contrincantes en esta carrera para sabotearlos. Para eso necesito una poci\xF3n
+    que me convierta en fantasma, as\xED puedo colarme en sus hogares y asustarlos
+    hasta que no participen en la carrera. Por favor, no les diga nada a los organizadores
+    y le pagar\xE9.\n\nAtentamente, Loserdar."
+  letterEn: 'Good morning, or afternoon, I don''t know:
+
+    I need to see how my
+    rivals in this race are training so I can sabotage them. For that I need a potion
+    that turns me into a ghost, so I can sneak into their homes and scare them until
+    they drop out of the race. Please, don''t tell the organisers and I''ll pay you.
+
+
+    Sincerely,
+    Loserdar.'
+  brokenLetterEs: "Bruja:\nMis rivales se prepararon tranquilos, sin fantasmas que
+    los molesten. Esto no va a quedar as\xED.\n\nLoserdar."
+  brokenLetterEn: 'Witch:
+
+    My rivals trained in peace, with no ghosts to bother
+    them. This isn''t over.
+
+
+    Loserdar.'
+  endingLetterEs: 
+  endingLetterEn: 
+  requires: {fileID: 11400000, guid: 6a4699f2b7abb1e45b00e140432acc2f, type: 2}
+  lane: 0
+  tutorialOnly: 0

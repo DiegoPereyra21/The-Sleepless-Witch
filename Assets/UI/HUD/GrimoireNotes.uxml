@@ -12,9 +12,17 @@
         <ui:VisualElement name="NotesPage" class="notes-page">
             <ui:Label text="Pociones" class="notes-subtitle"/>
             <ui:Label text="- Seguramente recordás tu entrenamiento en el Tutorial, guiño guiño, pero asegurate de moler o cortar los ingredientes antes de usarlos, ¡no hay devoluciones!" class="notes-text"/>
-            <ui:Label text="- El delivery mágico tiene límite de tiempo, así que tenés que enviar las pociones antes de que se haga de tarde o el pedido va a esperar hasta el otro día." class="notes-text"/>
+            <ui:Label text="- Cada poción de un pedido se empaqueta en la mesita y el paquete se deja en el buzón. El oro lo cobro cuando me voy a dormir." class="notes-text"/>
             <ui:Label text="Recomendación Ultra Mega Especial Solo Para Vos ♥" class="notes-subtitle"/>
             <ui:Label text="Si no encontrás un ingrediente leé el grimorio, así vas a saber dónde encontrar exactamente lo que necesitás." class="notes-text notes-highlight"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="NotesPage" class="notes-page">
+            <ui:Label text="Pedidos y oro" class="notes-subtitle"/>
+            <ui:Label text="- Cada mañana llegan cartas al buzón. Las que no contesto antes de dormir se pierden, así que mejor leerlas temprano." class="notes-text"/>
+            <ui:Label text="- Si cumplo un pedido antes de dormir, al otro día ese cliente me vuelve a escribir y su historia sigue. Si no, se corta... y me entero por carta." class="notes-text"/>
+            <ui:Label text="- Con la J veo los pedidos que acepté y qué me falta para cada uno." class="notes-text"/>
+            <ui:Label text="Lo más importante" class="notes-subtitle"/>
+            <ui:Label text="El gato me vende el Ojo de Leprechaun por 100 monedas. Con él preparo la Poción del Sueño Pesado y por fin duermo de verdad. Tengo hasta el quinto día: el último ya no hay pedidos, solo tiempo para la poción." class="notes-text notes-highlight"/>
         </ui:VisualElement>
         <ui:VisualElement name="NotesPage" class="notes-page">
             <ui:Label text="Boceto del bosque" class="notes-title"/>

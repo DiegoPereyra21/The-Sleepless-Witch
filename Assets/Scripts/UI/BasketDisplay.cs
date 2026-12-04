@@ -3,7 +3,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Administra el canasto: abrirlo, tirar cosas y acomodar cada ingrediente en su lugar.
-// Los iguales van juntos en su propia columna; no hay física, cada uno tiene un sitio fijo.
+// Los iguales forman un montoncito propio, según su forma: los largos van acostados en un haz,
+// los demás en racimo. No hay física, cada uno tiene un sitio fijo.
 [DefaultExecutionOrder(920)] // después de que el canasto se movió
 public class BasketDisplay : MonoBehaviour
 {
@@ -65,6 +66,20 @@ public class BasketDisplay : MonoBehaviour
         public float TrailTimer;
         public Vector3 Position;  // lugar actual dentro del canasto, sin el levantado
         public Vector3 Velocity;
+        public Vector3 Size;      // medidas ya ajustadas al canasto
+        public float Yaw;         // giro que le toca en su montoncito
+        public float YawNow;
+        public float YawVelocity;
+        public float Shrink = 1f; // se achica si no entran todos
+        public float ShrinkNow = 1f;
+    }
+
+    private class Cluster
+    {
+        public readonly List<Vector3> Offsets = new List<Vector3>(); // x, altura, z
+        public readonly List<float> Yaws = new List<float>();
+        public float Width;
+        public float Depth;
     }
 
     private class Leaving
@@ -77,7 +92,6 @@ public class BasketDisplay : MonoBehaviour
     private readonly List<Stored> stored = new List<Stored>(); // los iguales siempre seguidos
     private readonly List<Leaving> leaving = new List<Leaving>();
     private readonly List<Vector3> places = new List<Vector3>();
-    private readonly List<int> groups = new List<int>();
     private Stored hovered;
     private bool isAvailable;
 
@@ -166,9 +180,9 @@ public class BasketDisplay : MonoBehaviour
         Vector3 second = Vector3.Lerp(control, target, progress);
 
         entry.Holder.position = Vector3.Lerp(first, second, progress);
-        entry.Holder.localRotation = Quaternion.Euler(0f, (1f - progress) * 360f, 0f);
+        entry.Holder.localRotation = Quaternion.Euler(0f, (1f - progress) * 360f + entry.Yaw, 0f);
         // Viaja grande, para que se lo vea, y se achica recién al llegar
-        entry.Holder.localScale = Vector3.one * Mathf.Lerp(flightScale, 1f, progress * progress);
+        entry.Holder.localScale = Vector3.one * Mathf.Lerp(flightScale, entry.Shrink, progress * progress);
 
         entry.TrailTimer -= deltaTime;
         if (entry.TrailTimer <= 0f)
@@ -183,7 +197,10 @@ public class BasketDisplay : MonoBehaviour
         entry.Velocity = Vector3.zero;
         entry.Landing = LandingTime;
         entry.Holder.localPosition = place;
-        entry.Holder.localRotation = Quaternion.identity;
+        entry.YawNow = entry.Yaw;
+        entry.YawVelocity = 0f;
+        entry.ShrinkNow = entry.Shrink;
+        entry.Holder.localRotation = Quaternion.Euler(0f, entry.Yaw, 0f);
         sparkles.Burst(entry.Holder.position, 6);
     }
 
@@ -198,13 +215,16 @@ public class BasketDisplay : MonoBehaviour
         float hop = Mathf.Min(pending.magnitude, 0.5f) * 0.8f;
 
         entry.Holder.localPosition = entry.Position + Vector3.up * (hop + entry.Lift);
-        entry.Holder.localRotation = Quaternion.Euler(openLean * basket.ViewBlend, 0f, 0f);
+        entry.YawNow = Mathf.SmoothDampAngle(entry.YawNow, entry.Yaw, ref entry.YawVelocity, rearrangeTime);
+        entry.Holder.localRotation = Quaternion.Euler(openLean * basket.ViewBlend, 0f, 0f)
+            * Quaternion.Euler(0f, entry.YawNow, 0f);
 
         // Rebote al caer: se aplasta y se recupera
         entry.Landing = Mathf.Max(0f, entry.Landing - deltaTime);
         float bounce = entry.Landing / LandingTime;
         float squash = Mathf.Sin(bounce * Mathf.PI * 2f) * 0.22f * bounce;
-        entry.Holder.localScale = new Vector3(1f + squash * 0.6f, 1f - squash, 1f + squash * 0.6f);
+        entry.ShrinkNow = Mathf.MoveTowards(entry.ShrinkNow, entry.Shrink, deltaTime * 0.8f);
+        entry.Holder.localScale = new Vector3(1f + squash * 0.6f, 1f - squash, 1f + squash * 0.6f) * entry.ShrinkNow;
     }
 
     private Stored FindUnderPointer(Vector2 screenPosition)
@@ -305,10 +325,13 @@ public class BasketDisplay : MonoBehaviour
             if (stored[i].Item == item) index = i + 1; // junto a los iguales
         }
 
+        Transform holder = CreateVisual(item, model, out Vector3 size);
+
         Stored entry = new Stored
         {
             Item = item,
-            Holder = CreateVisual(item, model),
+            Holder = holder,
+            Size = size,
             From = from,
             Delay = 0.001f + waiting * flightGap
         };
@@ -318,7 +341,7 @@ public class BasketDisplay : MonoBehaviour
     }
 
     // El objeto contenedor tiene el origen en la base del modelo, así se apoya y rebota bien
-    private Transform CreateVisual(ItemData item, GameObject model)
+    private Transform CreateVisual(ItemData item, GameObject model, out Vector3 size)
     {
         Transform holder = new GameObject(item.name).transform;
 
@@ -352,6 +375,7 @@ public class BasketDisplay : MonoBehaviour
         go.transform.SetParent(holder, false);
         go.transform.localPosition = -bottom * scale;
         go.transform.localScale = model.transform.localScale * scale;
+        size = bounds.size * scale;
 
         SetLayerRecursively(holder.gameObject, GetLayerFromMask(basketItemLayer));
         go.AddComponent<ItemVisual>().Init(ItemKey.Raw(item), this);
@@ -393,58 +417,208 @@ public class BasketDisplay : MonoBehaviour
         box.size = local.size;
     }
 
-    // Calcula el lugar de cada ingrediente. Cada clase ocupa sus propias columnas, centradas;
-    // si no alcanzan, se llena todo seguido en zigzag, que igual deja juntos a los iguales
+    // Calcula el lugar de cada ingrediente. Cada clase arma su montoncito y los montoncitos
+    // se reparten en hileras de adelante hacia atrás, cada hilera centrada
     private void Arrange()
     {
         places.Clear();
-        groups.Clear();
 
-        for (int i = 0; i < stored.Count; i++)
+        List<Cluster> clusters = new List<Cluster>();
+        int start = 0;
+
+        while (start < stored.Count)
         {
-            if (i > 0 && stored[i].Item == stored[i - 1].Item) groups[groups.Count - 1]++;
-            else groups.Add(1);
+            int end = start + 1;
+            while (end < stored.Count && stored[end].Item == stored[start].Item) end++;
+
+            clusters.Add(BuildCluster(start, end));
+            start = end;
         }
 
-        int needed = 0;
-        foreach (int size in groups) needed += Mathf.CeilToInt(size / (float)rows);
+        // Hileras: se pasa a la siguiente cuando no entra otro montoncito al lado
+        List<List<Cluster>> shelves = new List<List<Cluster>>();
+        List<float> shelfWidth = new List<float>();
+        List<float> shelfDepth = new List<float>();
 
-        if (needed <= columns)
+        foreach (Cluster cluster in clusters)
         {
-            float column = (columns - needed) * 0.5f;
+            int last = shelves.Count - 1;
 
-            foreach (int size in groups)
+            if (last < 0 || shelfWidth[last] + ClusterGap + cluster.Width > area.x)
             {
-                for (int done = 0; done < size; done += rows, column++)
-                {
-                    int inColumn = Mathf.Min(rows, size - done);
+                shelves.Add(new List<Cluster>());
+                shelfWidth.Add(0f);
+                shelfDepth.Add(0f);
+                last++;
+            }
 
-                    for (int i = 0; i < inColumn; i++)
-                        places.Add(Place(column, (rows - inColumn) * 0.5f + i, 0));
+            if (shelves[last].Count > 0) shelfWidth[last] += ClusterGap;
+            shelves[last].Add(cluster);
+            shelfWidth[last] += cluster.Width;
+            shelfDepth[last] = Mathf.Max(shelfDepth[last], cluster.Depth);
+        }
+
+        float totalDepth = ClusterGap * Mathf.Max(0, shelves.Count - 1);
+        float widest = 0f;
+
+        for (int i = 0; i < shelves.Count; i++)
+        {
+            totalDepth += shelfDepth[i];
+            widest = Mathf.Max(widest, shelfWidth[i]);
+        }
+
+        // Si no entra, se achican y se acercan todos por igual
+        float squeeze = Mathf.Min(1f, area.x / Mathf.Max(widest, 0.0001f), area.y / Mathf.Max(totalDepth, 0.0001f));
+        float depthCursor = -totalDepth * 0.5f;
+        int next = 0;
+
+        for (int i = 0; i < shelves.Count; i++)
+        {
+            float cursor = -shelfWidth[i] * 0.5f;
+            float rowCenter = depthCursor + shelfDepth[i] * 0.5f;
+
+            foreach (Cluster cluster in shelves[i])
+            {
+                float centerX = cursor + cluster.Width * 0.5f;
+
+                for (int k = 0; k < cluster.Offsets.Count; k++, next++)
+                {
+                    Vector3 offset = cluster.Offsets[k];
+                    float x = (centerX + offset.x) * squeeze;
+                    float z = (rowCenter + offset.z) * squeeze;
+                    float row = z / (area.y / rows) + (rows - 1) * 0.5f;
+
+                    places.Add(new Vector3(x, Mathf.Max(0f, row) * rowStep + offset.y, z));
+                    stored[next].Yaw = cluster.Yaws[k];
+                    stored[next].Shrink = squeeze;
+                }
+
+                cursor += cluster.Width + ClusterGap;
+            }
+
+            depthCursor += shelfDepth[i] + ClusterGap;
+        }
+    }
+
+    private const float ClusterGap = 0.05f;
+
+    // Montoncito de los ingredientes iguales stored[start..end), centrado en el origen
+    private Cluster BuildCluster(int start, int end)
+    {
+        Cluster cluster = new Cluster();
+        Stored sample = stored[start];
+        int count = end - start;
+        float sizeX = Mathf.Max(sample.Size.x, 0.02f);
+        float sizeZ = Mathf.Max(sample.Size.z, 0.02f);
+
+        bool longAlongX = sizeX >= sizeZ;
+        float longSide = Mathf.Max(sizeX, sizeZ);
+        float shortSide = Mathf.Min(sizeX, sizeZ);
+
+        if (longSide > shortSide * 1.7f)
+        {
+            // Largos: acostados y parejos, como un ramo atado. Cada capa se apoya entre
+            // los huecos de la de abajo
+            float spacing = Mathf.Max(shortSide * 0.9f, 0.07f);
+            float thickness = Mathf.Max(sample.Size.y * 0.75f, 0.03f);
+            const int perLayer = 4;
+            int placed = 0;
+
+            for (int layer = 0; placed < count; layer++)
+            {
+                int inLayer = Mathf.Min(count - placed, layer % 2 == 0 ? perLayer : perLayer - 1);
+
+                for (int i = 0; i < inLayer; i++, placed++)
+                {
+                    float across = (i - (inLayer - 1) * 0.5f) * spacing;
+                    float along = (Hash(start + placed, sample.Item) - 0.5f) * longSide * 0.12f;
+                    float yaw = (Hash(start + placed + 31, sample.Item) - 0.5f) * 12f;
+
+                    cluster.Offsets.Add(longAlongX
+                        ? new Vector3(along, layer * thickness, across)
+                        : new Vector3(across, layer * thickness, along));
+                    cluster.Yaws.Add(yaw);
+                }
+            }
+        }
+        else
+        {
+            // Redondos o parados: racimo apretado, el primero al medio y los demás alrededor
+            float spacing = Mathf.Max(Mathf.Max(sizeX, sizeZ) * 0.82f, 0.08f);
+            List<Vector2> spots = new List<Vector2>();
+
+            for (int q = -3; q <= 3; q++)
+            {
+                for (int r = -3; r <= 3; r++)
+                {
+                    if (Mathf.Abs(q + r) > 3) continue;
+                    spots.Add(new Vector2(q + r * 0.5f, r * 0.866f));
                 }
             }
 
-            return;
+            spots.Sort((a, b) =>
+            {
+                int byRing = Mathf.RoundToInt(a.magnitude * 100f).CompareTo(Mathf.RoundToInt(b.magnitude * 100f));
+                if (byRing != 0) return byRing;
+                return Mathf.Atan2(a.y, a.x).CompareTo(Mathf.Atan2(b.y, b.x));
+            });
+
+            Vector2 centroid = Vector2.zero;
+            int used = Mathf.Min(count, spots.Count);
+            for (int i = 0; i < used; i++) centroid += spots[i];
+            centroid /= Mathf.Max(used, 1);
+
+            for (int i = 0; i < count; i++)
+            {
+                Vector2 spot = (i < spots.Count ? spots[i] : spots[i % spots.Count]) - centroid;
+                float lift = i < spots.Count ? 0f : sample.Size.y * 0.7f;
+                float jitterX = (Hash(start + i, sample.Item) - 0.5f) * spacing * 0.15f;
+                float jitterZ = (Hash(start + i + 17, sample.Item) - 0.5f) * spacing * 0.15f;
+
+                cluster.Offsets.Add(new Vector3(spot.x * spacing + jitterX, lift, spot.y * spacing + jitterZ));
+                cluster.Yaws.Add((Hash(start + i + 31, sample.Item) - 0.5f) * 50f);
+            }
         }
 
-        int perLayer = columns * rows;
+        float minX = float.MaxValue, maxX = float.MinValue, minZ = float.MaxValue, maxZ = float.MinValue;
 
-        for (int i = 0; i < stored.Count; i++)
+        foreach (Vector3 offset in cluster.Offsets)
         {
-            int inLayer = i % perLayer;
-            int column = inLayer / rows;
-            int row = column % 2 == 0 ? inLayer % rows : rows - 1 - inLayer % rows;
-            places.Add(Place(column, row, i / perLayer));
+            minX = Mathf.Min(minX, offset.x - sizeX * 0.5f);
+            maxX = Mathf.Max(maxX, offset.x + sizeX * 0.5f);
+            minZ = Mathf.Min(minZ, offset.z - sizeZ * 0.5f);
+            maxZ = Mathf.Max(maxZ, offset.z + sizeZ * 0.5f);
         }
+
+        // Se recentra para que Offsets quede alrededor del medio del montoncito
+        Vector2 middle = new Vector2((minX + maxX) * 0.5f, (minZ + maxZ) * 0.5f);
+
+        for (int i = 0; i < cluster.Offsets.Count; i++)
+        {
+            Vector3 offset = cluster.Offsets[i];
+            cluster.Offsets[i] = new Vector3(offset.x - middle.x, offset.y, offset.z - middle.y);
+        }
+
+        cluster.Width = maxX - minX;
+        cluster.Depth = maxZ - minZ;
+        return cluster;
+    }
+
+    // Número entre 0 y 1 siempre igual para el mismo ingrediente y posición, así no cambia al reacomodar
+    private static float Hash(int index, ItemData item)
+    {
+        float seed = index * 12.9898f + item.name.Length * 78.233f + (item.name.Length > 0 ? item.name[0] : 0) * 3.1f;
+        float value = Mathf.Sin(seed) * 43758.5453f;
+        return value - Mathf.Floor(value);
     }
 
     private float ColumnWidth => area.x / columns;
 
+    // Solo para los gizmos
     private Vector3 Place(float column, float row, int layer)
     {
         float x = (column - (columns - 1) * 0.5f) * ColumnWidth;
         float z = (row - (rows - 1) * 0.5f) * (area.y / rows);
-        // Si hubiera más que lugares, los que sobran van apilados encima
         return new Vector3(x, row * rowStep + layer * maxItemHeight * 0.8f, z);
     }
 

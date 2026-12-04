@@ -33,5 +33,6 @@ MonoBehaviour:
   ofeliaNote: "Se quejan bastante antes de cortarlas. Pedirles perd\xF3n ayuda (a
     m\xED)."
   processedNote: 
-  harvestNote: 
+  harvestNote: "Se atrapan al vuelo, de noche. Fuera de su claro casi no hay: conviene
+    ir directo ah\xED."
   harvestImage: {fileID: 0}

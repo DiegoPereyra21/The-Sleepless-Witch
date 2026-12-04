@@ -72,7 +72,10 @@ public class PauseMenu : MonoBehaviour
         }
 
         // Lo mismo con las cartas del buzón y la lista de pedidos
-        if (OrderScreenUI.CloseIfOpen() || ActiveOrdersUI.CloseIfOpen()) return;
+        if (OrderScreenUI.CloseIfOpen() || ActiveOrdersUI.CloseIfOpen() || SleepPrompt.CloseIfOpen()) return;
+
+        // Con el cartel del día, la historia o la carga en pantalla no se puede abrir la pausa
+        if (!isPaused && (DayTransition.IsBusy || LoadingScreen.IsLoading)) return;
 
         if (optionsOpen) CloseOptions();
         else if (isPaused) Resume();
@@ -145,7 +148,7 @@ public class PauseMenu : MonoBehaviour
     {
         IsPaused = false;
         Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuSceneName);
+        LoadingScreen.Load(mainMenuSceneName);
     }
 
     private void ExitGame()

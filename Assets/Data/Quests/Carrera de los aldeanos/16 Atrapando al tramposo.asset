@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: 16 Atrapando al tramposo
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_16
+  displayName: Atrapando al tramposo
+  client: {fileID: 11400000, guid: a5e3f33bca9ad1a46a9d0de2e5a2c743, type: 2}
+  potion: {fileID: 11400000, guid: ce153079c6959354c9ae224f03201e4b, type: 2}
+  moneyReward: 14
+  availableDay: 4
+  summaryEs: "Aencaldred necesita una poci\xF3n de la verdad para una confesi\xF3n."
+  summaryEn: Aencaldred needs a truth potion for a confession.
+  letterEs: "Buenas tardes, bruja del bosque:\nAcabamos de atrapar al tramposo que
+    estuvo saboteando a los competidores y que aument\xF3 su rendimiento en la carrera
+    con dopaje m\xE1gico. Necesitamos que confiese todo lo que hizo para tener m\xE1s
+    pruebas en su contra. Si tiene alguna p\xF3cima que haga decir solo la verdad,
+    le estar\xE9 eternamente agradecido.\n\nMuchas gracias de antemano, Aencaldred."
+  letterEn: 'Good afternoon, witch of the woods:
+
+    We''ve just caught the cheat
+    who was sabotaging the runners and who boosted his performance in the race with
+    magic. We need him to confess everything he did so we have more evidence against
+    him. If you have a brew that makes one speak only the truth, I''ll be forever
+    grateful.
+
+
+    Thank you in advance, Aencaldred.'
+  brokenLetterEs: "Bruja del bosque:\nEl tramposo no confes\xF3 y tuvimos que soltarlo.
+    Se llev\xF3 el trofeo y una sonrisa.\n\nAencaldred."
+  brokenLetterEn: 'Witch of the woods:
+
+    The cheat didn''t confess and we had
+    to let him go. He walked off with the trophy and a grin.
+
+
+    Aencaldred.'
+  endingLetterEs: "Bruja del bosque:\nLoserdar confes\xF3 todo, hasta lo que no le
+    preguntamos. El premio qued\xF3 para Meredil, que lleg\xF3 en segundo puesto
+    con honor.\n\nAencaldred."
+  endingLetterEn: 'Witch of the woods:
+
+    Loserdar confessed everything, even what
+    we didn''t ask. The prize went to Meredil, who came second with honour.
+
+
+    Aencaldred.'
+  requires: {fileID: 11400000, guid: 58258fc63dbd2e548978b60e5f96f81e, type: 2}
+  lane: 0
+  tutorialOnly: 0

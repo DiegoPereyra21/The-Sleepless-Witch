@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: 09 Regresando al hogar
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_09
+  displayName: Regresando al hogar
+  client: {fileID: 11400000, guid: ebbd34b360003d04d82ea8eba66f520b, type: 2}
+  potion: {fileID: 11400000, guid: 09db0339a5ef0cc44ae31445c08c16e1, type: 2}
+  moneyReward: 14
+  availableDay: 4
+  summaryEs: "Deawen quiere una poci\xF3n de anfibio para cruzar las aguas."
+  summaryEn: Deawen wants an amphibian potion to cross the water.
+  letterEs: "Buenas tardes, bruja Ofelia:\nAl fin encontr\xE9 mis cosas y mi casa.
+    El problema es que hay un lago gigantesco que me separa de ellas. Me gustar\xEDa
+    pedirle una Potio Amphibium Effrenatum para atravesar esas aguas r\xE1pidamente.\n\nMuchas
+    gracias, Deawen."
+  letterEn: 'Good afternoon, witch Ofelia:
+
+    I finally found my belongings and
+    my house. The trouble is a huge lake stands between us. I''d like to ask you
+    for a Potio Amphibium Effrenatum to cross those waters quickly.
+
+
+    Many thanks,
+    Deawen.'
+  brokenLetterEs: "Bruja Ofelia:\nEl lago sigue ah\xED y mi casa, del otro lado.
+    Todas las tardes le hago se\xF1as a la ventana.\n\nDeawen."
+  brokenLetterEn: 'Witch Ofelia:
+
+    The lake is still there and my house is on
+    the other side. Every afternoon I wave at the window.
+
+
+    Deawen.'
+  endingLetterEs: "Bruja Ofelia:\nCruc\xE9 el lago nadando como un pez y llegu\xE9
+    a casa. Todav\xEDa me gustan un poco las moscas, pero estoy feliz.\n\nDeawen."
+  endingLetterEn: 'Witch Ofelia:
+
+    I swam across the lake like a fish and made
+    it home. I still fancy flies a little, but I''m happy.
+
+
+    Deawen.'
+  requires: {fileID: 11400000, guid: e3ad5b6eb6d2a5549b2199f816b2b5b4, type: 2}
+  lane: 0
+  tutorialOnly: 0

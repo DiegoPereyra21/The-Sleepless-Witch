@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: 03 Justicia propia
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_03
+  displayName: Justicia propia
+  client: {fileID: 11400000, guid: 93f240bcdf6e7fd418d0cde3b2afceee, type: 2}
+  potion: {fileID: 11400000, guid: 89a02107a22beee4184f0a4990a1a007, type: 2}
+  moneyReward: 18
+  availableDay: 4
+  summaryEs: "Ayud\xE1 a Aeor a vengarse con una poci\xF3n laxante."
+  summaryEn: Help Aeor get his revenge with a laxative potion.
+  letterEs: "Buenas tardes, Ofelia:\nMi propio vecino, Moardat, me rob\xF3 la cosecha.
+    Necesito una poci\xF3n para vengarme del canalla que se llev\xF3 mi grano.\n\nTe
+    pido, por favor, una poci\xF3n laxante para hacer justicia.\n\nMuchas gracias,
+    Aeor."
+  letterEn: 'Good afternoon, Ofelia:
+
+    My own neighbour, Moardat, stole my harvest.
+    I need a potion to get even with the scoundrel who took my grain.
+
+
+    Please,
+    I ask you for a laxative potion so justice can be done.
+
+
+    Many thanks, Aeor.'
+  brokenLetterEs: "Ofelia:\nSin la poci\xF3n tuve que perdonar a Moardat. Ahora me
+    saluda todas las ma\xF1anas con una sonrisa que no me gusta nada.\n\nAeor."
+  brokenLetterEn: 'Ofelia:
+
+    Without the potion I had to forgive Moardat. Now
+    he greets me every morning with a smile I don''t like one bit.
+
+
+    Aeor.'
+  endingLetterEs: "Ofelia:\nMoardat pas\xF3 tres d\xEDas sin salir de la letrina.
+    Al cuarto vino a devolverme el grano, con sacos y todo, y me pidi\xF3 perd\xF3n.
+    Gracias por la justicia.\n\nAeor."
+  endingLetterEn: 'Ofelia:
+
+    Moardat spent three days without leaving the privy.
+    On the fourth he came to return my grain, sacks and all, and begged my forgiveness.
+    Thank you for the justice.
+
+
+    Aeor.'
+  requires: {fileID: 11400000, guid: 99d91e0be7890ac478cfbac77fe6f1d3, type: 2}
+  lane: 0
+  tutorialOnly: 0

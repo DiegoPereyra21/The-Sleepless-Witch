@@ -33,5 +33,5 @@ MonoBehaviour:
   grimoireCutImage: {fileID: 0}
   ofeliaNote: Los guardo en un frasco aparte. No confundir con las galletitas.
   processedNote: 
-  harvestNote: 
+  harvestNote: Se excavan en las tumbas del cementerio. Cada noche vuelve a haber.
   harvestImage: {fileID: 0}

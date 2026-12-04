@@ -14,10 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_invisibilidad
   displayName: Potio Invisibilitatis
-  description: "Una  poci\xF3n la cual evita que otras personas te vean. A menos
-    que hayan bebido Potio Omnia Circumspicere."
-  image: {fileID: 0}
-  model: {fileID: 0}
+  description: "Una poci\xF3n que evita que otras personas te vean. A menos que hayan
+    bebido Potio Omnia Circumspicere."
+  image: {fileID: 21300000, guid: 74c2f3ce8208dc54ead4908cff39196b, type: 3}
+  spanishName: "Poci\xF3n de Invisibilidad"
+  latinName: Potio Invisibilitatis
+  ofeliaNote: "La prob\xE9 para esquivar visitas. Funcion\xF3 hasta que estornud\xE9."
+  model: {fileID: 8409905227460784093, guid: ce93568f9d53f9d49848498ad5535cb4, type: 3}
   ingredients:
   - item: {fileID: 11400000, guid: 20e2ca4a60d7f5f4287a10424bfc7183, type: 2}
     state: 0

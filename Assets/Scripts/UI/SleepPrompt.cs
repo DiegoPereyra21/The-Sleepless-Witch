@@ -18,6 +18,16 @@ public class SleepPrompt : MonoBehaviour
 
     public bool IsOpen => answer != null;
 
+    private static SleepPrompt openPrompt;
+
+    // La tecla de pausa cierra el aviso como un No, en vez de abrir la pausa encima
+    public static bool CloseIfOpen()
+    {
+        if (openPrompt == null || !openPrompt.IsOpen) return false;
+        openPrompt.Close(false);
+        return true;
+    }
+
     private void Awake()
     {
         VisualElement root = GetComponent<UIDocument>().rootVisualElement;
@@ -40,6 +50,7 @@ public class SleepPrompt : MonoBehaviour
         overlay.style.display = DisplayStyle.Flex;
 
         answer = onAnswer;
+        openPrompt = this;
         timeScaleBefore = Time.timeScale;
         Time.timeScale = 0f;
 
@@ -54,7 +65,7 @@ public class SleepPrompt : MonoBehaviour
         }
     }
 
-    // Enter o S/Y aceptan, N rechaza. Esc se deja libre para el menú de pausa
+    // Enter o S/Y aceptan, N rechaza. Esc lo cierra desde el menú de pausa
     private void Update()
     {
         if (!IsOpen || Keyboard.current == null) return;
@@ -82,6 +93,7 @@ public class SleepPrompt : MonoBehaviour
 
         Action<bool> callback = answer;
         answer = null;
+        if (openPrompt == this) openPrompt = null;
         callback(accepted);
     }
 }

@@ -267,6 +267,10 @@ public class GameDatabaseValidator : IPreprocessBuildWithReport
 
             ValidateRequirement(db, quest, result);
 
+            // Partida: la primera misión de una historia necesita carril, si no el buzón la toma como suelta
+            if (!quest.TutorialOnly && quest.Requires == null && quest.Lane == 0 && db.Quests.Any(q => q != null && q.Requires == quest))
+                result.Warning($"'{quest.name}' abre una historia pero no tiene carril: sale como carta suelta y la historia puede quedar a medias.", quest);
+
             if (quest.Potion == null)
                 result.Error($"'{quest.name}' no tiene poción asignada.", quest);
             else if (!dbPotions.Contains(quest.Potion))

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: 24 Racha de mala suerte
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_24
+  displayName: Racha de mala suerte
+  client: {fileID: 11400000, guid: e33c18097a17cd446a51c1428e5beafc, type: 2}
+  potion: {fileID: 11400000, guid: 7b4b5d4673a7d86478facb632ff80182, type: 2}
+  moneyReward: 18
+  availableDay: 2
+  summaryEs: "Olvereth quiere una poci\xF3n de azar para volver a pescar algo."
+  summaryEn: Olvereth wants a luck potion so he can catch something again.
+  letterEs: "Buenas tardes, bruja:\nHace dos semanas que no saco ni un pez. Ayer
+    se me hundi\xF3 el bote en la orilla, y eso que no hab\xEDa agua. Algo me ech\xF3
+    la mala suerte encima y necesito sac\xE1rmela. \xBFTen\xE9s alg\xFAn brebaje
+    que me cambie la suerte?\n\nDesesperado, Olvereth."
+  letterEn: 'Good afternoon, witch:
+
+    I haven''t caught a single fish in two weeks.
+    Yesterday my boat sank on the shore, and there wasn''t even any water. Something
+    cursed me with bad luck and I need to shake it off. Do you have a brew that can
+    turn my luck around?
+
+
+    Desperately, Olvereth.'
+  requires: {fileID: 0}
+  lane: 0
+  tutorialOnly: 0

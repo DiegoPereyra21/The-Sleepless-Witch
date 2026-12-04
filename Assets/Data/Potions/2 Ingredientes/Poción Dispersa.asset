@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "Poci\xF3n Dispersa"
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_dispersa
-  displayName: Potio absoluta tranquillitas.
+  displayName: Potio Absoluta Tranquillitas
   description: "Este brebaje ayuda a calmar los nervios y relajarse, ideal para despu\xE9s
     de una extensa jornada de trabajo."
   image: {fileID: 21300000, guid: 62f10b21f8f25aa4b8850265b7b4f886, type: 3}

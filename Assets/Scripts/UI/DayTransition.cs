@@ -275,16 +275,28 @@ public class DayTransition : MonoBehaviour
         winLabel.style.fontSize = 56;
         winLabel.text = "";
 
-        yield return new WaitForSecondsRealtime(0.6f);
-
-        winLabel.text = GameText.Pick(
-            $"Me quedé sin el ingrediente especial. Ya lo pedí, pero llega en {GameProgressManager.TotalDays} días. Tengo que juntar {SleepPotionBox.DefaultCost} de oro para cuando llegue.",
-            $"I ran out of the special ingredient. I've already ordered it, but it arrives in {GameProgressManager.TotalDays} days. I need to save up {SleepPotionBox.DefaultCost} gold for when it comes.");
-
-        yield return new WaitForSecondsRealtime(3f);
-
-        while (PauseMenu.IsPaused || !AnyInputPressed())
+        // Mientras la pantalla de carga sigue arriba no corre la historia
+        while (LoadingScreen.IsLoading)
             yield return null;
+
+        yield return new WaitForSecondsRealtime(0.4f);
+
+        int days = GameProgressManager.TotalDays;
+        int cost = SleepPotionBox.DefaultCost;
+        string[] pages =
+        {
+            GameText.Pick(
+                "Hace noches que no puedo dormir.\nY una bruja sin dormir... empieza a perder la cabeza.",
+                "I haven't slept in nights.\nAnd a witch without sleep... starts to lose her mind."),
+            GameText.Pick(
+                $"La poción de sueño me ayudaría, pero me quedé sin el ingrediente especial.\nYa lo encargué, pero tendré que pagarle {cost} de oro al gato en {days} días o no me lo dará.",
+                $"A sleep potion would help me, but I ran out of the special ingredient.\nI've already ordered it, but I'll have to pay the cat {cost} gold in {days} days or he won't give it to me."),
+            GameText.Pick(
+                $"Hasta entonces voy a juntar ingredientes en el bosque, preparar pociones y cumplir pedidos.\nTengo {days} días para reunir el oro del gato.",
+                $"Until then I'll gather ingredients in the forest, brew potions and fill orders.\nI have {days} days to raise the cat's gold.")
+        };
+
+        yield return ShowStoryPages(pages);
 
         // El día 1 pausa por su cuenta: se suelta la pausa de acá para que no recuerde un tiempo detenido
         ResumeGame();
@@ -297,6 +309,43 @@ public class DayTransition : MonoBehaviour
             winScreen.style.display = DisplayStyle.None;
             winLabel.style.fontSize = StyleKeyword.Null;
         });
+    }
+
+    // Muestra las páginas de historia de a una sobre la pantalla negra; cada una avanza con clic o tecla
+    private IEnumerator ShowStoryPages(string[] pages)
+    {
+        Label hint = new Label(GameText.Pick("Clic o cualquier tecla para seguir", "Click or press any key to continue"));
+        hint.style.position = Position.Absolute;
+        hint.style.bottom = 40;
+        hint.style.left = 0;
+        hint.style.right = 0;
+        hint.style.unityTextAlign = TextAnchor.MiddleCenter;
+        hint.style.fontSize = 26;
+        hint.style.unityFontDefinition = winLabel.resolvedStyle.unityFontDefinition;
+        hint.style.color = new Color(1f, 1f, 1f, 0.55f);
+        hint.style.opacity = 0f;
+        hint.pickingMode = PickingMode.Ignore;
+        winScreen.Add(hint);
+
+        foreach (string page in pages)
+        {
+            winLabel.text = page;
+            winLabel.style.opacity = 0f;
+            yield return FadeElement(winLabel, 0f, 1f);
+
+            yield return new WaitForSecondsRealtime(1.2f);
+            hint.style.opacity = 1f;
+
+            while (!AnyInputPressed())
+                yield return null;
+
+            hint.style.opacity = 0f;
+            yield return FadeElement(winLabel, 1f, 0f);
+        }
+
+        hint.RemoveFromHierarchy();
+        winLabel.text = "";
+        winLabel.style.opacity = StyleKeyword.Null;
     }
 
     private static bool AnyInputPressed()
@@ -398,25 +447,27 @@ public class DayTransition : MonoBehaviour
 
         winScreen.style.display = DisplayStyle.Flex;
         winScreen.style.opacity = 0f;
+        winLabel.style.fontSize = 56;
         winLabel.text = "";
 
         yield return FadeElement(winScreen, 0f, 1f);
+        yield return new WaitForSecondsRealtime(0.4f);
 
-        winLabel.text = "AL FIN PUDISTE DESCANSAR DE VERDAD";
-
-        float elapsed = 0f;
-        const float minWait = 3f;
-        while (elapsed < minWait)
+        string[] pages =
         {
-            elapsed += Time.unscaledDeltaTime;
-            yield return null;
-        }
+            GameText.Pick(
+                "El gato cumplió su palabra.\nCon el ingrediente especial, la poción de sueño quedó lista.",
+                "The cat kept his word.\nWith the special ingredient, the sleep potion was finally ready."),
+            GameText.Pick(
+                "Un trago, y el bosque por fin se quedó en silencio.\nAl fin puedo descansar de verdad.",
+                "One sip, and the forest finally went quiet.\nAt last I can truly rest."),
+            GameText.Pick("Dulces sueños.\n\nFin", "Sweet dreams.\n\nThe End")
+        };
 
-        while (Keyboard.current == null || !Keyboard.current.anyKey.wasPressedThisFrame)
-            yield return null;
+        yield return ShowStoryPages(pages);
 
         Time.timeScale = 1f;
-        SceneManager.LoadScene("MainMenu");
+        LoadingScreen.Load("MainMenu");
     }
 
     private IEnumerator FadeElement(VisualElement element, float from, float to)
@@ -448,24 +499,30 @@ public class DayTransition : MonoBehaviour
 
         winScreen.style.display = DisplayStyle.Flex;
         winScreen.style.opacity = 0f;
+        winLabel.style.fontSize = 56;
         winLabel.text = "";
 
         yield return FadeElement(winScreen, 0f, 1f);
+        yield return new WaitForSecondsRealtime(0.4f);
 
-        winLabel.text = "LA LOCURA TE CONSUMIÓ POR NO PODER DESCANSAR...";
-
-        float elapsed = 0f;
-        const float minWait = 3f;
-        while (elapsed < minWait)
+        string[] pages =
         {
-            elapsed += Time.unscaledDeltaTime;
-            yield return null;
-        }
+            GameProgressManager.Instance != null && GameProgressManager.Instance.SleepIngredientObtained
+                ? GameText.Pick(
+                    "Tenía el ingrediente especial, pero no llegué a preparar la poción.\nEl tiempo se me escurrió entre los dedos.",
+                    "I had the special ingredient, but I never managed to brew the potion.\nTime slipped through my fingers.")
+                : GameText.Pick(
+                    "Llegó el día y no tenía el oro.\nEl gato se fue con el ingrediente especial y no volvió a mirarme.",
+                    "The day came and I didn't have the gold.\nThe cat left with the special ingredient and never looked back."),
+            GameText.Pick(
+                "Sin la poción, las noches se hicieron eternas...\ny la locura terminó de consumirme.",
+                "Without the potion, the nights became endless...\nand madness finally consumed me."),
+            GameText.Pick("Nunca más volví a dormir.\n\nFin", "I never slept again.\n\nThe End")
+        };
 
-        while (Keyboard.current == null || !Keyboard.current.anyKey.wasPressedThisFrame)
-            yield return null;
+        yield return ShowStoryPages(pages);
 
         Time.timeScale = 1f;
-        SceneManager.LoadScene("MainMenu");
+        LoadingScreen.Load("MainMenu");
     }
 }

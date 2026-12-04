@@ -492,7 +492,7 @@ public class TutorialManager : MonoBehaviour
         TutorialModeFlag.IsActive = false;
         Time.timeScale = 1f;
 
-        SceneManager.LoadScene(mainMenuSceneName);
+        LoadingScreen.Load(mainMenuSceneName);
     }
 
     private void Show(string text)

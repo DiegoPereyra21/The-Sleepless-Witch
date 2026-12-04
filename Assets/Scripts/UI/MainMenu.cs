@@ -176,7 +176,7 @@ public class MainMenu : MonoBehaviour
     private void StartTutorial()
     {
         stopMusicEvent.Post(gameObject);
-        SceneManager.LoadSceneAsync(tutorialSceneName);
+        LoadingScreen.Load(tutorialSceneName);
     }
 
     private void OpenConfirmNewGame()
@@ -222,7 +222,7 @@ public class MainMenu : MonoBehaviour
 
         stopMusicEvent.Post(gameObject);
 
-        SceneManager.LoadSceneAsync(gameSceneName);
+        LoadingScreen.Load(gameSceneName);
     }
 
     private void ContinueGame()
@@ -234,7 +234,7 @@ public class MainMenu : MonoBehaviour
         GameProgressManager.Instance.Resume();
         GameProgressManager.Instance.RequestWelcomeFade();
 
-        SceneManager.LoadSceneAsync(gameSceneName);
+        LoadingScreen.Load(gameSceneName);
     }
 
     private void OpenOptions()

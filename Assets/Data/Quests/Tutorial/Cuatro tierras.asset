@@ -18,16 +18,21 @@ MonoBehaviour:
   potion: {fileID: 11400000, guid: dd571700381de75409de9e1618ae1f40, type: 2}
   moneyReward: 50
   availableDay: 1
-  summaryEs: 'Un ingrediente de cada zona: hada, flor azul, ojo y dedo.'
-  summaryEn: 'One ingredient from each zone: fairy, blue flower, eye and finger.'
+  summaryEs: 'Un ingrediente de cada zona: hada, hongo azul, ojo y dedo.'
+  summaryEn: 'One ingredient from each zone: fairy, blue mushroom, eye and finger.'
   letterEs: "Quiero llevarme un poco de cada rinc\xF3n del bosque: un hada de su
-    claro, una flor azul de las lagunas, un ojo del pantano y un dedo del cementerio.\n\nLos
+    claro, un hongo azul de las lagunas, un ojo del pantano y un dedo del cementerio.\n\nLos
     dos \xFAltimos van enteros, sin procesar."
   letterEn: 'I want to take a little from every corner of the forest: a fairy from
-    her glade, a blue flower from the lagoons, an eye from the swamp and a finger
+    her glade, a blue mushroom from the lagoons, an eye from the swamp and a finger
     from the cemetery.
 
 
     The last two go in whole, unprocessed.'
+  brokenLetterEs: 
+  brokenLetterEn: 
+  endingLetterEs: 
+  endingLetterEn: 
   requires: {fileID: 0}
+  lane: 0
   tutorialOnly: 1

@@ -10,6 +10,7 @@ public class BedInteraction : TriggerInteractable
     private DayTransition dayTransition;
 
     private SleepPrompt prompt;
+    private bool ending; // ya empezó un final: la cama no ofrece nada más
 
     private void Awake()
     {
@@ -17,11 +18,13 @@ public class BedInteraction : TriggerInteractable
         prompt = gameObject.AddComponent<SleepPrompt>();
     }
 
-    public override string Prompt => Localized("Acostarse", "Go to bed");
+    public override string Prompt => ending ? null : Localized("Acostarse", "Go to bed");
 
     // De día se duerme directo. De noche se avisa, porque es cuando se juntan ingredientes
     public override void Interact(PlayerInteractor player)
     {
+        if (ending) return;
+
         if (!GameProgressManager.Instance.IsNightActive)
         {
             Sleep(player);
@@ -36,12 +39,15 @@ public class BedInteraction : TriggerInteractable
 
     private void Sleep(PlayerInteractor player)
     {
+        if (ending) return;
+
         PotionData sleepPotion = GameDatabase.Instance.SleepPotion;
         if (HomeStorage.Instance.RemoveCraftedPotion(sleepPotion))
         {
             questManager.ProcessPendingDeliveries();
             questManager.Save();
             HomeStorage.Instance.Save();
+            ending = true;
             StartCoroutine(WinRoutine(player, sleepPotion));
             return;
         }
@@ -50,6 +56,7 @@ public class BedInteraction : TriggerInteractable
         {
             questManager.ProcessPendingDeliveries();
             questManager.Save();
+            ending = true;
             dayTransition.PlayLoseEnding();
             return;
         }

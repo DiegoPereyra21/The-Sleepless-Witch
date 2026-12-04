@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: 17 Herraje apresurado
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_17
+  displayName: Herraje apresurado
+  client: {fileID: 11400000, guid: 7e7ff7a3ad3f8a441a37d1ef5b5ddb5f, type: 2}
+  potion: {fileID: 11400000, guid: e3cf01db7f6870346b2393e4daabacc7, type: 2}
+  moneyReward: 24
+  availableDay: 2
+  summaryEs: "Mordrir necesita una poci\xF3n de prisa para terminar su trabajo r\xE1pido."
+  summaryEn: Mordrir needs a haste potion to get his work done fast.
+  letterEs: "Hola, Ofelia:\nHace tiempo que no te escribo y, lamentablemente, ando
+    necesitando ayuda. Necesitar\xEDa una Potio Summa Celeritate para completar los
+    pedidos de mis clientes con mayor velocidad. El negocio va bien, as\xED que no
+    te preocupes por el costo: mientras pueda seguir entregando mis herramientas
+    a tiempo, el dinero no va a ser problema.\n\nGracias desde ya, Mordrir, el herrero."
+  letterEn: 'Hello, Ofelia:
+
+    It''s been a while since I last wrote and, sadly,
+    I''m in need of help. I''d need a Potio Summa Celeritate to finish my customers''
+    orders faster. Business is good, so don''t worry about the cost: as long as I
+    can keep delivering my tools on time, money won''t be a problem.
+
+
+    Thanks
+    in advance, Mordrir, the blacksmith.'
+  requires: {fileID: 0}
+  lane: 0
+  tutorialOnly: 0

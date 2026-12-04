@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_concentracion
   displayName: Potio Intentio Totalis
-  description: "Se usa para concentrarse en tareas mon\xF3tonas, util para personas
+  description: "Se usa para concentrarse en tareas mon\xF3tonas, \xFAtil para personas
     distra\xEDdas, como cierta brujita."
   image: {fileID: 21300000, guid: 00df070f98d6b4e439ef841ece0bb10f, type: 3}
   spanishName: "Poci\xF3n de Concentraci\xF3n"

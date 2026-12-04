@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: "Poci\xF3n de vision verdadera"
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_vision_verdadera
-  displayName: Potio Omnio Circumspicere
+  displayName: Potio Omnia Circumspicere
   description: "Capaz de otorgar la capacidad de ver hasta lo que no se puede captar
     a simple vista\u2026 con todo lo bueno y lo malo que eso conlleva."
   image: {fileID: 21300000, guid: 7746b3d32aea8c846bd4afafbb8bf716, type: 3}
   spanishName: "Poci\xF3n de Visi\xF3n Verdadera"
-  latinName: Potio Omnio Circumspicere
+  latinName: Potio Omnia Circumspicere
   ofeliaNote: "Vi cosas en el rinc\xF3n del s\xF3tano que prefiero no anotar."
   model: {fileID: 5736402345008831696, guid: 2e7a2b6fc4355ec46909af84f3e2a6cd, type: 3}
   ingredients:

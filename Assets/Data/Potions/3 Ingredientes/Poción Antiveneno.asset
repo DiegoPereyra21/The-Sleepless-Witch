@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: "Poci\xF3n Antiveneno"
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_antiveneno
-  displayName: Potio Doloris Stomach
+  displayName: Potio Contra Venenum
   description: "Para los que fueron lo suficientemente despistados o idiotas como
     para tomar la poci\xF3n de veneno."
-  image: {fileID: 21300000, guid: 1278b928dbee1c84384b87c1e510c7ed, type: 3}
+  image: {fileID: 21300000, guid: 6dfde54991fc8134b8475ecddbe78f7a, type: 3}
   spanishName: "Poci\xF3n Antiveneno"
-  latinName: Potio Doloris Stomach
+  latinName: Potio Contra Venenum
   ofeliaNote: Tener siempre una a mano. Siempre. Lo digo por experiencia.
-  model: {fileID: 3577460451240146545, guid: 230e2a2058e6754459d8b5ebb845a1d8, type: 3}
+  model: {fileID: 5194397245997810006, guid: 1e3082aeb32de0a47b190e2499a4df9c, type: 3}
   ingredients:
   - item: {fileID: 11400000, guid: ed085998d2c65804d8e1a37831b36fae, type: 2}
     state: 1
