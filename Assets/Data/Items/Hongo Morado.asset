@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: hongo_morado
   displayName: Hongo Morado
-  description: Crecen cerca de zonas con cuerpos en descomposicion. Son besties con
-    las flores de ojos.
+  description: "Crecen alrededor del cementerio, donde la tierra huele a descomposici\xF3n."
   table: 0
   processable: 1
   isKeyItem: 0
@@ -33,5 +32,6 @@ MonoBehaviour:
   grimoireCutImage: {fileID: 0}
   ofeliaNote: "Huele a s\xF3tano h\xFAmedo. Molerlo siempre con la ventana abierta."
   processedNote: 
-  harvestNote: 
+  harvestNote: Se arranca del suelo alrededor del cementerio, del lado de afuera
+    de las rejas.
   harvestImage: {fileID: 0}

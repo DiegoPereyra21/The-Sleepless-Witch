@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: ojo_de_leprechaun
   displayName: Ojo de Leprechaun
-  description: Solo se consigue mediante pedido magico.
+  description: "Rar\xEDsimo: no crece en ning\xFAn lado. Solo lo vende el gato, y
+    no regala nada."
   table: 0
   processable: 0
   isKeyItem: 1
@@ -32,5 +33,5 @@ MonoBehaviour:
   grimoireCutImage: {fileID: 0}
   ofeliaNote: "Me gui\xF1a cuando no lo miro. Estoy casi segura."
   processedNote: 
-  harvestNote: 
+  harvestNote: Se lo compro al gato de la casa por 100 monedas de oro.
   harvestImage: {fileID: 0}

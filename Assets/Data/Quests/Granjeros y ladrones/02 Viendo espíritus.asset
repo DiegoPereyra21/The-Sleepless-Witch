@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: "02 Viendo esp\xEDritus"
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_02
+  displayName: "Viendo esp\xEDritus"
+  client: {fileID: 11400000, guid: 93f240bcdf6e7fd418d0cde3b2afceee, type: 2}
+  potion: {fileID: 11400000, guid: f1125af579d2f7c44b69cdfa428c9127, type: 2}
+  moneyReward: 10
+  availableDay: 3
+  summaryEs: "Aeor quiere una poci\xF3n de visi\xF3n verdadera para ver qu\xE9 le
+    roba el grano."
+  summaryEn: Aeor wants a true sight potion to see what is stealing his grain.
+  letterEs: "Buenas tardes, Ofelia:\nAyer us\xE9 la poci\xF3n y pude ver qu\xE9 le
+    pasaba a mi grano. Se mov\xEDa solo, por obra de alg\xFAn esp\xEDritu maligno.
+    No s\xE9 qu\xE9 mal habr\xE9 hecho para merecer este castigo. \xBFPuedes darme
+    una Potio Omnia Circumspicere, as\xED veo cu\xE1l es el esp\xEDritu que me acosa?\n\nTe
+    doy todas las gracias del mundo, Aeor."
+  letterEn: 'Good afternoon, Ofelia:
+
+    Yesterday I used the potion and saw what
+    was happening to my grain. It moved on its own, carried off by some evil spirit.
+    I don''t know what I did to deserve this. Could you give me a Potio Omnia Circumspicere,
+    so I can see which spirit is haunting me?
+
+
+    All the thanks in the world,
+    Aeor.'
+  brokenLetterEs: "Ofelia:\nSigo sin saber qu\xE9 esp\xEDritu me roba. Mand\xE9 a
+    bendecir el granero, por las dudas. Moardat me ayud\xF3 a pagarle al cura; qu\xE9
+    buen vecino tengo.\n\nAeor."
+  brokenLetterEn: 'Ofelia:
+
+    I still don''t know which spirit is robbing me. I
+    had the barn blessed, just in case. Moardat helped me pay the priest; what a
+    good neighbour I have.
+
+
+    Aeor.'
+  endingLetterEs: 
+  endingLetterEn: 
+  requires: {fileID: 11400000, guid: 1c4eeda0e4e02a04fa5e60a9895ef0d2, type: 2}
+  lane: 0
+  tutorialOnly: 0

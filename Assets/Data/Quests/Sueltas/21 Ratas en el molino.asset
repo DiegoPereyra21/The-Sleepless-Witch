@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: 21 Ratas en el molino
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_21
+  displayName: Ratas en el molino
+  client: {fileID: 11400000, guid: 6fe91351b829b8844a9bb69935c43062, type: 2}
+  potion: {fileID: 11400000, guid: e5727bf847cadc648a1a17c8049adfeb, type: 2}
+  moneyReward: 14
+  availableDay: 2
+  summaryEs: Brannoc necesita veneno para las ratas del molino.
+  summaryEn: Brannoc needs poison for the rats in the mill.
+  letterEs: "Buenas, Ofelia:\nLas ratas se est\xE1n comiendo la harina del molino
+    y ya no s\xE9 qu\xE9 hacer. Prob\xE9 con gatos, pero se hicieron amigos. Necesito
+    un veneno. Para las ratas, lo prometo.\n\nSaludos, Brannoc, el molinero."
+  letterEn: 'Hello, Ofelia:
+
+    The rats are eating the flour in the mill and I
+    don''t know what else to do. I tried cats, but they made friends. I need a poison.
+    For the rats, I promise.
+
+
+    Regards, Brannoc, the miller.'
+  requires: {fileID: 0}
+  lane: 0
+  tutorialOnly: 0

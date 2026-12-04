@@ -33,6 +33,7 @@ public class OrderScreenUI : MonoBehaviour
     private class Card
     {
         public QuestData Letter;
+        public Mailbox.StoryNote? Note; // carta sin pedido: solo se lee
         public VisualElement Panel;
         public Button Accept;
         public Button Reject;
@@ -76,7 +77,7 @@ public class OrderScreenUI : MonoBehaviour
 
     public void Open(Mailbox source)
     {
-        if (isOpen || source.Letters.Count == 0) return;
+        if (isOpen || !source.HasMail) return;
 
         mailbox = source;
         isOpen = true;
@@ -85,8 +86,11 @@ public class OrderScreenUI : MonoBehaviour
 
         stack.Clear();
         cards.Clear();
+        // Primero las noticias de las historias, después los pedidos
+        foreach (Mailbox.StoryNote note in source.Notes)
+            cards.Add(BuildCard(note.Quest, note));
         foreach (QuestData letter in source.Letters)
-            cards.Add(BuildCard(letter));
+            cards.Add(BuildCard(letter, null));
 
         totalLetters = cards.Count;
 
@@ -110,7 +114,7 @@ public class OrderScreenUI : MonoBehaviour
         pauseScope.End();
     }
 
-    private Card BuildCard(QuestData letter)
+    private Card BuildCard(QuestData letter, Mailbox.StoryNote? note)
     {
         VisualElement panel = letterTemplate.Instantiate().Q<VisualElement>("LetterPanel");
         panel.RemoveFromHierarchy();
@@ -122,14 +126,19 @@ public class OrderScreenUI : MonoBehaviour
         panel.style.transitionDuration = new List<TimeValue> { FlyOutSeconds, FlyOutSeconds, FlyOutSeconds, FlyOutSeconds };
         panel.style.transitionTimingFunction = new List<EasingFunction> { EasingMode.EaseOut };
 
+        string text = note.HasValue ? note.Value.Text : letter.HasLetterText ? letter.LetterText : letter.MissionName;
+        SplitGreeting(text, out string greeting, out string body);
+        panel.Q<Label>("Greeting").text = greeting;
+
         Label message = panel.Q<Label>("MessageText");
-        message.text = BuildMessage(letter);
+        message.text = note.HasValue ? body : BuildMessage(letter, body);
         message.style.fontSize = FontSizeFor(message.text.Length);
         ClientData.ApplyPortrait(panel.Q<VisualElement>("PortraitImage"), letter.Client);
 
         Card card = new Card
         {
             Letter = letter,
+            Note = note,
             Panel = panel,
             Accept = panel.Q<Button>("AcceptOrderButton"),
             Reject = panel.Q<Button>("RejectOrderButton"),
@@ -149,19 +158,41 @@ public class OrderScreenUI : MonoBehaviour
         return 25f;
     }
 
-    private static string BuildMessage(QuestData letter)
+    // Si la primera línea de la carta termina en ":" es su saludo y va en el encabezado
+    private static void SplitGreeting(string text, out string greeting, out string body)
+    {
+        greeting = GameText.Pick("Querida bruja:", "Dear witch:");
+        body = text;
+
+        int lineEnd = body.IndexOf('\n');
+        if (lineEnd <= 0) return;
+
+        string firstLine = body.Substring(0, lineEnd).Trim();
+        if (!firstLine.EndsWith(":")) return;
+
+        greeting = firstLine;
+        body = body.Substring(lineEnd + 1).Trim();
+    }
+
+    private static string BuildMessage(QuestData letter, string body)
     {
         string potion = letter.Potion != null ? letter.Potion.DisplayName : "";
-        // Con texto propio la carta lo usa en lugar del nombre de la misión
-        string text = letter.HasLetterText ? letter.LetterText : letter.MissionName;
+        string request = "";
 
         if (!string.IsNullOrEmpty(potion))
-            text += "\n\n" + GameText.Pick($"Necesito: {potion}.", $"I need: {potion}.");
+            request = GameText.Pick($"Necesito: {potion}.", $"I need: {potion}.") + "\n";
 
-        text += "\n" + GameText.Pick($"Pago: {letter.MoneyReward} monedas.", $"Reward: {letter.MoneyReward} coins.");
+        request += GameText.Pick($"Pago: {letter.MoneyReward} monedas.", $"Reward: {letter.MoneyReward} coins.");
 
-        if (!string.IsNullOrEmpty(letter.ClientName))
-            text += $"\n\n— {letter.ClientName}";
+        // Si el último párrafo ya firma con el nombre del cliente, el pedido va antes de la despedida
+        string client = letter.ClientName;
+        int lastBreak = body.LastIndexOf("\n\n");
+        if (!string.IsNullOrEmpty(client) && lastBreak > 0 && body.Substring(lastBreak).Contains(client))
+            return body.Substring(0, lastBreak) + "\n\n" + request + body.Substring(lastBreak);
+
+        string text = body + "\n\n" + request;
+        if (!string.IsNullOrEmpty(client))
+            text += $"\n\n— {client}";
 
         return text;
     }
@@ -170,7 +201,11 @@ public class OrderScreenUI : MonoBehaviour
     {
         if (busy || cards.Count == 0 || cards[0] != card) return;
 
-        if (accept)
+        if (card.Note.HasValue)
+        {
+            mailbox.ReadNote(card.Note.Value);
+        }
+        else if (accept)
         {
             if (!mailbox.AcceptLetter(card.Letter)) return;
         }
@@ -237,6 +272,16 @@ public class OrderScreenUI : MonoBehaviour
         if (cards.Count == 0) return;
 
         Card top = cards[0];
+
+        // Las noticias no piden nada: se guardan y listo
+        if (top.Note.HasValue)
+        {
+            top.Accept.SetEnabled(true);
+            top.Accept.text = GameText.Pick("✓  Guardar carta", "✓  Keep letter");
+            top.Reject.style.display = DisplayStyle.None;
+            return;
+        }
+
         bool canAccept = mailbox.CanAcceptLetter;
 
         top.Accept.SetEnabled(canAccept);

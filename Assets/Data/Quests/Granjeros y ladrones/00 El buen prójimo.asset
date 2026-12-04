@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: "00 El buen pr\xF3jimo"
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_00
+  displayName: "El buen pr\xF3jimo"
+  client: {fileID: 11400000, guid: ca00aaba9573fc941b6ba83b4a5b5bbd, type: 2}
+  potion: {fileID: 11400000, guid: 1aac4414f1fb501428b2ddc810fe0062, type: 2}
+  moneyReward: 10
+  availableDay: 1
+  summaryEs: "Moardat necesita una poci\xF3n de invisibilidad para robar grano."
+  summaryEn: Moardat needs an invisibility potion to steal grain.
+  letterEs: "Buenos d\xEDas, Ofelia:\nMi vecino, Aeor, siempre cosecha m\xE1s grano
+    que yo. Es injusto. Necesito una forma de llevarme su grano sin que sospeche
+    de m\xED. Por favor, Ofelia, necesito una poci\xF3n de invisibilidad.\n\nTe lo
+    agradecer\xEDa mucho, Moardat."
+  letterEn: 'Good morning, Ofelia:
+
+    My neighbour, Aeor, always harvests more
+    grain than I do. It isn''t fair. I need a way to take his grain without him suspecting
+    me. Please, Ofelia, I need an invisibility potion.
+
+
+    I''d be very grateful,
+    Moardat.'
+  brokenLetterEs: "Ofelia:\nComo no me mandaste nada, me tendr\xE9 que conformar
+    con mi propio grano, que es poco y feo. Que conste que lo intent\xE9.\n\nMoardat."
+  brokenLetterEn: 'Ofelia:
+
+    Since you sent me nothing, I''ll have to make do
+    with my own grain, which is scarce and ugly. Let it be known that I tried.
+
+
+    Moardat.'
+  endingLetterEs: 
+  endingLetterEn: 
+  requires: {fileID: 0}
+  lane: 1
+  tutorialOnly: 0

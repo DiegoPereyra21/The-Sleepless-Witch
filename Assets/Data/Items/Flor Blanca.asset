@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: flor_blanca
   displayName: Flor Blanca
-  description: Crecen entre las tumbas del cementerio, donde les da el sol.
+  description: Crecen en las orillas de las lagunas, donde la humedad las mantiene frescas.
   table: 0
   processable: 1
   isKeyItem: 0
@@ -33,5 +33,5 @@ MonoBehaviour:
   ofeliaNote: "Molida tiene un perfume rico... hasta que te acord\xE1s de d\xF3nde
     crece."
   processedNote: 
-  harvestNote: 
+  harvestNote: Se corta adentro del cementerio, entre las tumbas.
   harvestImage: {fileID: 0}

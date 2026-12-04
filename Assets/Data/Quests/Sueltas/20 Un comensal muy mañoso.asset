@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: "20 Un comensal muy ma\xF1oso"
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_20
+  displayName: "Un comensal muy ma\xF1oso"
+  client: {fileID: 11400000, guid: 8e5bfde2a2ebd0a409343f7d64367bb6, type: 2}
+  potion: {fileID: 11400000, guid: d66f877dfea2bb2428dce39dbf0277fc, type: 2}
+  moneyReward: 18
+  availableDay: 2
+  summaryEs: "Eallis quiere una poci\xF3n podrida para que todo lo dem\xE1s le sepa
+    rico."
+  summaryEn: Eallis wants a rotten potion so everything else tastes good.
+  letterEs: "Hola, bruja Ofelia:\nMi familia dice que soy insoportable en la mesa:
+    todo est\xE1 salado, o soso, o tibio, o demasiado verde. Mi madre amenaz\xF3
+    con no cocinarme nunca m\xE1s. Me contaron que existe un brebaje tan espantoso
+    que, despu\xE9s de tomarlo, cualquier comida sabe a gloria. M\xE1ndemelo, por
+    favor, antes de que me echen de casa.\n\nCon resignaci\xF3n, Eallis."
+  letterEn: 'Hello, witch Ofelia:
+
+    My family says I''m unbearable at the table:
+    everything is too salty, or bland, or lukewarm, or too green. My mother threatened
+    never to cook for me again. I heard there is a brew so dreadful that, after drinking
+    it, any meal tastes heavenly. Please send it before they throw me out.
+
+
+    Resignedly,
+    Eallis.'
+  requires: {fileID: 0}
+  lane: 0
+  tutorialOnly: 0

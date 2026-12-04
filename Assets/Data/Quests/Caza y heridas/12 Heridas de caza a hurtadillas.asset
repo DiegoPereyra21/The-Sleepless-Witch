@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: 12 Heridas de caza a hurtadillas
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_12
+  displayName: Heridas de caza a hurtadillas
+  client: {fileID: 11400000, guid: 24d31fc279bcefb4291aa0d5ec65e990, type: 2}
+  potion: {fileID: 11400000, guid: 7754d975d3fb1ed488eba903ebab1675, type: 2}
+  moneyReward: 14
+  availableDay: 3
+  summaryEs: "Galaer quiere una poci\xF3n curativa para su amigo cercano."
+  summaryEn: Galaer wants a healing potion for his close friend.
+  letterEs: "Excelent\xEDsimas tardes, se\xF1ora Ofelia:\nHace poco fuimos de cacer\xEDa
+    con un conocido mutuo, el se\xF1or Dearfel. Lamentablemente, durante la cacer\xEDa
+    ocurri\xF3 un peque\xF1o accidente y una flecha perdida termin\xF3 hiriendo a
+    mi cercano y excelente amigo. En este estado devastador, Dearfel me dijo c\xF3mo
+    contactarla, y le pido, lo m\xE1s r\xE1pido posible, una poci\xF3n curativa simple.\n\nLe
+    agradecemos sinceramente y esperamos su pronta ayuda, Galaer y Dearfel."
+  letterEn: 'Most excellent afternoons, madam Ofelia:
+
+    We recently went hunting
+    with a mutual acquaintance, Mr. Dearfel. Sadly, a small accident happened during
+    the hunt and a stray arrow ended up wounding my close and excellent friend. In
+    this devastating state, Dearfel told me how to reach you, and I ask you, as quickly
+    as possible, for a simple healing potion.
+
+
+    We sincerely thank you and await
+    your prompt help, Galaer and Dearfel.'
+  brokenLetterEs: "Se\xF1ora Ofelia:\nDearfel se va a reponer, pero va a tardar.
+    Pasar\xE1 la temporada de caza en cama, contando las vigas del techo.\n\nGalaer."
+  brokenLetterEn: 'Madam Ofelia:
+
+    Dearfel will recover, but slowly. He''ll spend
+    the hunting season in bed, counting the ceiling beams.
+
+
+    Galaer.'
+  endingLetterEs: "Se\xF1ora Ofelia:\nDearfel ya camina y dice que la herida fue
+    lo mejor de la cacer\xEDa. Le debemos una: la pr\xF3xima presa es suya.\n\nGalaer
+    y Dearfel."
+  endingLetterEn: 'Madam Ofelia:
+
+    Dearfel is already walking and says the wound
+    was the best part of the hunt. We owe you one: the next catch is yours.
+
+
+    Galaer
+    and Dearfel.'
+  requires: {fileID: 11400000, guid: 15061a3e651c32a488a760fb53e3be15, type: 2}
+  lane: 0
+  tutorialOnly: 0

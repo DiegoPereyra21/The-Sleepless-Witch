@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: 15 Asegurando el triunfo
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_15
+  displayName: Asegurando el triunfo
+  client: {fileID: 11400000, guid: 6d6ce2c1c3348c943a503a9b561ab5a2, type: 2}
+  potion: {fileID: 11400000, guid: f3bbd8fb0c7b6f7458ab82c030ee18d0, type: 2}
+  moneyReward: 14
+  availableDay: 3
+  summaryEs: "Loserdar quiere una poci\xF3n de vigor arcano para poder terminar la
+    carrera."
+  summaryEn: Loserdar wants an arcane vigour potion to finish the race.
+  letterEs: "Buenas noches, gran bruja:\nYa sabote\xE9 a mis oponentes; ahora solo
+    queda una cosa: aumentar mi propio rendimiento con magia. Si tiene alg\xFAn brebaje
+    que me d\xE9 aguante durante la carrera para completarla sin sudar, ser\xEDa
+    genial.\n\nAtentamente, Loserdar."
+  letterEn: 'Good evening, great witch:
+
+    I''ve already sabotaged my opponents;
+    now only one thing is left: boosting my own performance with magic. If you have
+    some brew that gives me stamina to finish the race without breaking a sweat,
+    that would be great.
+
+
+    Sincerely, Loserdar.'
+  brokenLetterEs: "Bruja:\nMe qued\xE9 sin aire a mitad de carrera y me pas\xF3 un
+    anciano con bast\xF3n. Nunca m\xE1s.\n\nLoserdar."
+  brokenLetterEn: 'Witch:
+
+    I ran out of breath halfway through the race and an
+    old man with a cane overtook me. Never again.
+
+
+    Loserdar.'
+  endingLetterEs: 
+  endingLetterEn: 
+  requires: {fileID: 11400000, guid: f8ff25288a21d1649b9b70f54b7c2a18, type: 2}
+  lane: 0
+  tutorialOnly: 0

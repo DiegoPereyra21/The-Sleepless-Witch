@@ -32,5 +32,5 @@ MonoBehaviour:
   grimoireCutImage: {fileID: 0}
   ofeliaNote: "No le gusta que lo agarren. A m\xED tampoco, la verdad."
   processedNote: 
-  harvestNote: 
+  harvestNote: "Se arrancan de las flores de ojo del pantano. Solo crecen ah\xED."
   harvestImage: {fileID: 0}

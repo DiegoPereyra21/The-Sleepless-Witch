@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: 26 El anillo del lago
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_26
+  displayName: El anillo del lago
+  client: {fileID: 11400000, guid: 1446baf22ed33db4397892662ab94bff, type: 2}
+  potion: {fileID: 11400000, guid: 09db0339a5ef0cc44ae31445c08c16e1, type: 2}
+  moneyReward: 14
+  availableDay: 2
+  summaryEs: "Toradiel necesita una poci\xF3n de anfibio para buscar un anillo en
+    el lago."
+  summaryEn: Toradiel needs an amphibian potion to look for a ring in the lake.
+  letterEs: "Buenos d\xEDas, se\xF1ora Ofelia:\nIba a pedirle matrimonio a mi novia
+    en el muelle y el anillo se me cay\xF3 al lago. Ella todav\xEDa no sabe nada.
+    Necesito algo para bucear y encontrarlo antes de la fiesta del s\xE1bado.\n\nMuy
+    nervioso, Toradiel."
+  letterEn: 'Good morning, madam Ofelia:
+
+    I was going to propose to my sweetheart
+    on the pier and the ring fell into the lake. She doesn''t know anything yet.
+    I need something to dive and find it before Saturday''s party.
+
+
+    Very nervous,
+    Toradiel.'
+  requires: {fileID: 0}
+  lane: 0
+  tutorialOnly: 0

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "Poci\xF3n laxante"
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_laxante
-  displayName: ' Potio Plena Solutio'
+  displayName: Potio Plena Solutio
   description: "Para esos d\xEDas que necesitas usar toda la fuerza posible y un
     empujoncito m\xE1s."
   image: {fileID: 21300000, guid: e48aecd9890862d418f82a7e93c1dd8b, type: 3}

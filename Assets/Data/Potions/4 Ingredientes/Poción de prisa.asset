@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: "Poci\xF3n de prisa"
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_prisa
-  displayName: Potio Summa Celeritae
+  displayName: Potio Summa Celeritate
   description: "Ayuda a hacer todo m\xE1s r\xE1pido, pero con el costo de sufrir
     fatiga extrema despu\xE9s. \xA1La bruja no se hace responsable por excesos de
     consumo!"
   image: {fileID: 21300000, guid: c34b65f32350dba4bba856dcaf89fde0, type: 3}
   spanishName: "Poci\xF3n de Prisa"
-  latinName: Potio Summa Celeritae
+  latinName: Potio Summa Celeritate
   ofeliaNote: "Termin\xE9 todos los pedidos en una hora. Despu\xE9s dorm\xED... ah,
     no, no duermo."
   model: {fileID: 1196184435381183656, guid: a1d58e697cf192f4592a01ad15d84beb, type: 3}

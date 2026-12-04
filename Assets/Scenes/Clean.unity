@@ -2763,6 +2763,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Collectibles.SpawnBlocker
   radius: 3.1739776
   treesOnly: 0
+--- !u!4 &17716305 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+  m_PrefabInstance: {fileID: 1358049306}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &17903144
 GameObject:
   m_ObjectHideFlags: 0
@@ -5311,6 +5316,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1808789438798043641, guid: 8f43a073e24e0e443a3f872833ca7e82, type: 3}
   m_PrefabInstance: {fileID: 48412420}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &50989451
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800509586}
+    m_Modifications:
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -554.31616
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 146.76973
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 582.74976
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.13052613
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.9914449
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_Name
+      value: Ramo de cementerio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
 --- !u!1 &51236061
 GameObject:
   m_ObjectHideFlags: 0
@@ -8257,6 +8319,11 @@ Transform:
   - {fileID: 1067799712}
   m_Father: {fileID: 1876411664}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &73043819 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+  m_PrefabInstance: {fileID: 1388961059}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &74419992
 GameObject:
   m_ObjectHideFlags: 0
@@ -24972,6 +25039,63 @@ CapsuleCollider:
   m_Height: 8.837738
   m_Direction: 1
   m_Center: {x: 0, y: 4.418869, z: 0}
+--- !u!1001 &235373335
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800509586}
+    m_Modifications:
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -460.29404
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 146.96321
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 517.28296
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7933534
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.60876137
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_Name
+      value: Ramo de cementerio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
 --- !u!1001 &236354844
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25926,6 +26050,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 241486307}
   m_Mesh: {fileID: 3795105025142146629, guid: 7e1f4a22dd1de44408d3ea8937d64a3e, type: 3}
+--- !u!1001 &241520456
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800509586}
+    m_Modifications:
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -525.63324
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 146.91731
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 538.4666
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.86602545
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.49999997
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_Name
+      value: Ramo de cementerio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
 --- !u!1001 &241669214
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34930,6 +35111,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 316148086}
   m_Mesh: {fileID: 572144801124219675, guid: 7e1f4a22dd1de44408d3ea8937d64a3e, type: 3}
+--- !u!1001 &316254453
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800509586}
+    m_Modifications:
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -556.4575
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 147.00504
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 517.4171
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9914449
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.13052623
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_Name
+      value: Ramo de cementerio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
 --- !u!1001 &316263950
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59977,6 +60215,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Collectibles.SpawnBlocker
   radius: 1.8400002
   treesOnly: 0
+--- !u!1001 &488928989
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800509586}
+    m_Modifications:
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -497.931
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 147.18188
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 529.7186
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9659259
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.258819
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_Name
+      value: Ramo de cementerio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
 --- !u!1001 &488969508
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -88982,6 +89277,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 712759875}
   m_Mesh: {fileID: -920020098350760935, guid: bb4d7fa54c745324f994f762efe6461d, type: 3}
+--- !u!4 &713211178 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+  m_PrefabInstance: {fileID: 1725883271}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &714610029
 GameObject:
   m_ObjectHideFlags: 0
@@ -97735,6 +98035,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2636590729676246150, guid: c15515c4f0edf6e4c89b64993d6b26b5, type: 3}
   m_PrefabInstance: {fileID: 782966839}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &785616298 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+  m_PrefabInstance: {fileID: 235373335}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &785852612
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98268,6 +98573,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 789102719}
   m_Mesh: {fileID: 572144801124219675, guid: 7e1f4a22dd1de44408d3ea8937d64a3e, type: 3}
+--- !u!1001 &789137168
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800509586}
+    m_Modifications:
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -554.407
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 146.9788
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 551.9849
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.3826833
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.92387956
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_Name
+      value: Ramo de cementerio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
 --- !u!1001 &789825129
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -100351,6 +100713,51 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 800397767}
   m_Mesh: {fileID: 1347796208206724159, guid: 4ea777588ed7e174cb07a1d15948e437, type: 3}
+--- !u!1 &800509585
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 800509586}
+  m_Layer: 0
+  m_Name: RamosCementerio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &800509586
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800509585}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1054526126}
+  - {fileID: 17716305}
+  - {fileID: 2076431380}
+  - {fileID: 2093852170}
+  - {fileID: 713211178}
+  - {fileID: 1672687764}
+  - {fileID: 1978555624}
+  - {fileID: 1197617000}
+  - {fileID: 1735774646}
+  - {fileID: 923019745}
+  - {fileID: 785616298}
+  - {fileID: 1616383482}
+  - {fileID: 73043819}
+  - {fileID: 901095277}
+  m_Father: {fileID: 886094548}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &800526417
 GameObject:
   m_ObjectHideFlags: 0
@@ -119581,6 +119988,7 @@ Transform:
   - {fileID: 871291037}
   - {fileID: 1362061631}
   - {fileID: 1598883624}
+  - {fileID: 800509586}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &886826312
@@ -121121,6 +121529,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 900414393}
   m_Mesh: {fileID: 5275425080266182908, guid: 96cf37f19a3b5504ab6cb39acc1d0f4b, type: 3}
+--- !u!4 &901095277 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+  m_PrefabInstance: {fileID: 956610762}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &901464797
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -123878,6 +124291,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 922120765}
   m_Mesh: {fileID: 2715390494163740346, guid: f9fdbae747ba29e488a7e3acc445a32a, type: 3}
+--- !u!4 &923019745 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+  m_PrefabInstance: {fileID: 316254453}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &923086044
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -126243,12 +126661,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2248942204062010057, guid: 8f43a073e24e0e443a3f872833ca7e82, type: 3}
       propertyPath: entries.Array.data[0].amount
-      value: 14
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2248942204062010057, guid: 8f43a073e24e0e443a3f872833ca7e82, type: 3}
       propertyPath: entries.Array.data[0].prefab
       value: 
       objectReference: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+    - target: {fileID: 2248942204062010057, guid: 8f43a073e24e0e443a3f872833ca7e82, type: 3}
+      propertyPath: entries.Array.data[0].randomYaw
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6021663385955750840, guid: 8f43a073e24e0e443a3f872833ca7e82, type: 3}
       propertyPath: m_Name
       value: SpotCementerio
@@ -127574,6 +127996,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Collectibles.SpawnBlocker
   radius: 1.8409988
   treesOnly: 0
+--- !u!1001 &956610762
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800509586}
+    m_Modifications:
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -468.3824
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 147.06078
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 545.7326
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7933534
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.60876137
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_Name
+      value: Ramo de cementerio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
 --- !u!1 &957351126
 GameObject:
   m_ObjectHideFlags: 0
@@ -137826,6 +138305,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Collectibles.SpawnBlocker
   radius: 8.8
   treesOnly: 0
+--- !u!1001 &1025901993
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800509586}
+    m_Modifications:
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -474.44287
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 146.90085
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 519.7867
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9659259
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.258819
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_Name
+      value: Ramo de cementerio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
 --- !u!1 &1025961259
 GameObject:
   m_ObjectHideFlags: 0
@@ -141207,6 +141743,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1054088374}
   m_Mesh: {fileID: -920020098350760935, guid: bb4d7fa54c745324f994f762efe6461d, type: 3}
+--- !u!4 &1054526126 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+  m_PrefabInstance: {fileID: 1092694872}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1055856074
 GameObject:
   m_ObjectHideFlags: 0
@@ -144759,6 +145300,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1092311022}
   m_Mesh: {fileID: 572144801124219675, guid: 7e1f4a22dd1de44408d3ea8937d64a3e, type: 3}
+--- !u!1001 &1092694872
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800509586}
+    m_Modifications:
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -539.8661
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 146.96774
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 529.8205
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9659259
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.258819
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_Name
+      value: Ramo de cementerio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
 --- !u!1 &1093006280
 GameObject:
   m_ObjectHideFlags: 0
@@ -147401,6 +147999,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Collectibles.SpawnBlocker
   radius: 6.9
   treesOnly: 0
+--- !u!1001 &1113979788
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800509586}
+    m_Modifications:
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -460.1441
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 147.18628
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 541.6547
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7933533
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.6087614
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_Name
+      value: Ramo de cementerio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
 --- !u!1001 &1114671622
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -161178,6 +161833,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Collectibles.SpawnBlocker
   radius: 2.0105002
   treesOnly: 0
+--- !u!4 &1197617000 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+  m_PrefabInstance: {fileID: 789137168}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1198311165
 GameObject:
   m_ObjectHideFlags: 0
@@ -188980,6 +189640,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Collectibles.SpawnBlocker
   radius: 2.3919835
   treesOnly: 0
+--- !u!1001 &1358049306
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800509586}
+    m_Modifications:
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -469.56186
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 147.09932
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 584.6361
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6087613
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.79335344
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_Name
+      value: Ramo de cementerio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
 --- !u!1001 &1358770731
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -192667,6 +193384,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1388676377}
   m_Mesh: {fileID: 5275425080266182908, guid: 96cf37f19a3b5504ab6cb39acc1d0f4b, type: 3}
+--- !u!1001 &1388961059
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800509586}
+    m_Modifications:
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -561.80927
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 146.41454
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 569.08215
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.49999997
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.86602545
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_Name
+      value: Ramo de cementerio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
 --- !u!1 &1389336388
 GameObject:
   m_ObjectHideFlags: 0
@@ -221882,6 +222656,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1616011723}
   m_Mesh: {fileID: -5839220430877730596, guid: 8ca93bef7cb8c494f8855ad54eec3f2d, type: 3}
+--- !u!4 &1616383482 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+  m_PrefabInstance: {fileID: 2079020224}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1616814791
 GameObject:
   m_ObjectHideFlags: 0
@@ -229016,6 +229795,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1672489123}
   m_Mesh: {fileID: 3795105025142146629, guid: 7e1f4a22dd1de44408d3ea8937d64a3e, type: 3}
+--- !u!4 &1672687764 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+  m_PrefabInstance: {fileID: 1113979788}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1673201655
 GameObject:
   m_ObjectHideFlags: 0
@@ -234897,6 +235681,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1725763594}
   m_Mesh: {fileID: 7828581460410591583, guid: 3459b21607b603a4994b6c7b6e8dc31c, type: 3}
+--- !u!1001 &1725883271
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800509586}
+    m_Modifications:
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -483.11273
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 146.93242
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 550.3338
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_Name
+      value: Ramo de cementerio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
 --- !u!1 &1726339754
 GameObject:
   m_ObjectHideFlags: 0
@@ -236019,6 +236860,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8604252167033534154, guid: 8fe5ce52ea6a67845b9e1412447f8d93, type: 3}
   m_PrefabInstance: {fileID: 1735505740}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1735774646 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+  m_PrefabInstance: {fileID: 241520456}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1736421331
 PrefabInstance:
@@ -271749,6 +272595,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1977645164}
   m_Mesh: {fileID: 572144801124219675, guid: 7e1f4a22dd1de44408d3ea8937d64a3e, type: 3}
+--- !u!4 &1978555624 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+  m_PrefabInstance: {fileID: 488928989}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1978880485
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -283509,6 +284360,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2075941236}
   m_Mesh: {fileID: 3828876929441043346, guid: 7e1f4a22dd1de44408d3ea8937d64a3e, type: 3}
+--- !u!4 &2076431380 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+  m_PrefabInstance: {fileID: 1025901993}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2077547807
 GameObject:
   m_ObjectHideFlags: 0
@@ -283693,6 +284549,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Collectibles.SpawnBlocker
   radius: 8.8
   treesOnly: 0
+--- !u!1001 &2079020224
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800509586}
+    m_Modifications:
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -488.12476
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 147.14334
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 528.5835
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.13052613
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9914449
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521555679540378837, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+      propertyPath: m_Name
+      value: Ramo de cementerio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
 --- !u!1 &2080687643
 GameObject:
   m_ObjectHideFlags: 0
@@ -286101,6 +287014,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6055103353410054890, guid: f1a7f27e14d06104faca27b3b34a6258, type: 3}
   m_PrefabInstance: {fileID: 2093066960}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2093852170 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 818919434005688071, guid: ed97ddf987a07aa449fc754f8292faaf, type: 3}
+  m_PrefabInstance: {fileID: 50989451}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2094171949
 PrefabInstance:

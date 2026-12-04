@@ -41,6 +41,7 @@ public class HUDController : MonoBehaviour
     private int shownCapacity = -1;
     private int shownSanity = -1;
     private int shownMoney = -1;
+    private int shownPending = -1;
     private int shownDay = -1;
 
     private void OnEnable()
@@ -61,7 +62,7 @@ public class HUDController : MonoBehaviour
         statusNames[1].text = GameText.Pick("Sanidad", "Sanity");
         statusNames[2].text = GameText.Pick("Oro", "Gold");
 
-        shownCount = shownCapacity = shownSanity = shownMoney = shownDay = -1;
+        shownCount = shownCapacity = shownSanity = shownMoney = shownPending = shownDay = -1;
         shownObjective = null;
         BuildObjectiveDecoration();
 
@@ -165,10 +166,15 @@ public class HUDController : MonoBehaviour
             statusAmounts[1].text = shownSanity + "%";
         }
 
-        if (progress.Money != shownMoney)
+        // Lo entregado se cobra al dormir: mientras tanto se ve aparte, en verde
+        int pending = questManager != null ? questManager.PendingReward : 0;
+        if (progress.Money != shownMoney || pending != shownPending)
         {
             shownMoney = progress.Money;
-            statusAmounts[2].text = shownMoney.ToString();
+            shownPending = pending;
+            statusAmounts[2].text = pending > 0
+                ? $"{shownMoney} <size=70%><color=#8FD16A>+{pending}</color></size>"
+                : shownMoney.ToString();
         }
 
         if (progress.CurrentDay != shownDay)
@@ -214,11 +220,12 @@ public class HUDController : MonoBehaviour
 
         if (brewingSleep) return missingMaterials ? Objective.Gather : Objective.BrewSleepPotion;
 
-        if (mailbox != null && mailbox.RemainingCount > 0 && !questManager.IsAtCapacity())
-            return Objective.CheckMailbox;
-
+        // Con el oro justo, comprar el ingrediente especial va antes que buscar más pedidos
         if (!progress.SleepIngredientObtained && progress.Money >= (sleepBox != null ? sleepBox.Cost : SleepPotionBox.DefaultCost))
             return Objective.BuySpecial;
+
+        if (mailbox != null && mailbox.RemainingCount > 0 && !questManager.IsAtCapacity())
+            return Objective.CheckMailbox;
 
         return Objective.Rest;
     }

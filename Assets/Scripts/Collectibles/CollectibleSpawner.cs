@@ -12,6 +12,8 @@ namespace Game.Collectibles
         public float groundOffset = 0f;
         [Tooltip("Es un árbol: no nace donde un bloqueo es solo para árboles (el claro de las hadas)")]
         public bool isTree = false;
+        [Tooltip("Gira cada uno al azar sobre su eje vertical, para que no queden todos mirando igual")]
+        public bool randomYaw = false;
     }
 
     public class CollectibleSpawner : MonoBehaviour
@@ -33,6 +35,7 @@ namespace Game.Collectibles
             {
                 if (entry.prefab == null) continue;
 
+                int retries = 0;
                 for (int i = 0; i < entry.amount; i++)
                 {
                     if (TryGetValidPosition(entry, out Vector3 pos, out Vector3 normal))
@@ -45,10 +48,51 @@ namespace Game.Collectibles
                             ? Quaternion.FromToRotation(Vector3.up, normal)
                             : Quaternion.identity;
 
+                        if (entry.randomYaw)
+                        {
+                            Quaternion baseRotation = rotation;
+                            bool placed = false;
+                            for (int turn = 0; turn < 8 && !placed; turn++)
+                            {
+                                rotation = baseRotation * Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
+                                placed = !Overlaps(entry.prefab, spawnPos, rotation);
+                            }
+                            if (!placed)
+                            {
+                                spawnedPositions.RemoveAt(spawnedPositions.Count - 1);
+                                if (retries++ < 40) i--;
+                                continue;
+                            }
+                        }
+
+                        else if (!entry.isTree && Overlaps(entry.prefab, spawnPos, rotation))
+                        {
+                            spawnedPositions.RemoveAt(spawnedPositions.Count - 1);
+                            if (retries++ < 40) i--;
+                            continue;
+                        }
+
                         Instantiate(entry.prefab, spawnPos, rotation, transform);
                     }
                 }
             }
+        }
+
+        // Que lo recién nacido no atraviese lápidas, rejas ni muebles
+        private static bool Overlaps(GameObject prefab, Vector3 position, Quaternion rotation)
+        {
+            MeshFilter filter = prefab.GetComponentInChildren<MeshFilter>();
+            if (filter == null || filter.sharedMesh == null) return false;
+
+            Matrix4x4 world = Matrix4x4.TRS(position, rotation, Vector3.one) * filter.transform.localToWorldMatrix;
+            Bounds local = filter.sharedMesh.bounds;
+            Vector3 scale = world.lossyScale;
+            Vector3 half = new Vector3(local.extents.x * Mathf.Abs(scale.x), local.extents.y * Mathf.Abs(scale.y), local.extents.z * Mathf.Abs(scale.z)) * 1.04f;
+
+            foreach (Collider other in Physics.OverlapBox(world.MultiplyPoint3x4(local.center), half, world.rotation))
+                if (!(other is TerrainCollider)) return true;
+
+            return false;
         }
 
         private bool TryGetValidPosition(SpawnEntry entry, out Vector3 result, out Vector3 normal)

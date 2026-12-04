@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: "22 Una tarde m\xE1s larga"
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_22
+  displayName: "Una tarde m\xE1s larga"
+  client: {fileID: 11400000, guid: 42f7bf0cabde61242bb2dbaa8bb64a93, type: 2}
+  potion: {fileID: 11400000, guid: a132fff7375e45344add3dd9123bc36f, type: 2}
+  moneyReward: 14
+  availableDay: 2
+  summaryEs: "Velmira quiere una poci\xF3n de lentitud para estirar su \xFAltima
+    tarde con su hijo."
+  summaryEn: Velmira wants a slowness potion to stretch her last afternoon with her
+    son.
+  letterEs: "Querida Ofelia:\nMa\xF1ana mi hijo mayor se va a estudiar a la ciudad
+    y no s\xE9 cu\xE1ndo vuelvo a verlo. Quiero que nuestra \xFAltima tarde juntos
+    dure el doble. Ya s\xE9 que yo tambi\xE9n voy a moverme despacio; no me importa.\n\nCon
+    cari\xF1o, Velmira."
+  letterEn: 'Dear Ofelia:
+
+    Tomorrow my eldest son leaves to study in the city
+    and I don''t know when I''ll see him again. I want our last afternoon together
+    to last twice as long. I know I''ll move slowly too; I don''t mind.
+
+
+    With
+    love, Velmira.'
+  requires: {fileID: 0}
+  lane: 0
+  tutorialOnly: 0

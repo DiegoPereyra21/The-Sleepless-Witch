@@ -21,6 +21,11 @@ public class QuestDataEditor : Editor
     private SerializedProperty letterEn;
     private SerializedProperty requires;
     private SerializedProperty tutorialOnly;
+    private SerializedProperty lane;
+    private SerializedProperty brokenLetterEs;
+    private SerializedProperty brokenLetterEn;
+    private SerializedProperty endingLetterEs;
+    private SerializedProperty endingLetterEn;
 
     private void OnEnable()
     {
@@ -36,6 +41,11 @@ public class QuestDataEditor : Editor
         letterEn = serializedObject.FindProperty("letterEn");
         requires = serializedObject.FindProperty("requires");
         tutorialOnly = serializedObject.FindProperty("tutorialOnly");
+        lane = serializedObject.FindProperty("lane");
+        brokenLetterEs = serializedObject.FindProperty("brokenLetterEs");
+        brokenLetterEn = serializedObject.FindProperty("brokenLetterEn");
+        endingLetterEs = serializedObject.FindProperty("endingLetterEs");
+        endingLetterEn = serializedObject.FindProperty("endingLetterEn");
     }
 
     public override void OnInspectorGUI()
@@ -62,7 +72,7 @@ public class QuestDataEditor : Editor
             EditorGUILayout.HelpBox("Vacía: en la lista de pedidos se ve \"Falta prepararlo\" / \"Poción lista\".", MessageType.None);
 
         EditorGUILayout.Space(4);
-        EditorGUILayout.LabelField(new GUIContent("Carta completa", "Se ve en la carta que sale del buzón, después de \"Querida bruja:\". No hace falta repetir el saludo ni la poción ni la paga: la carta ya los muestra."), EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(new GUIContent("Carta completa", "Se ve en la carta que sale del buzón. Si la primera línea termina en \":\" (\"Buenos días, Ofelia:\") es el saludo; si no, la carta empieza con \"Querida bruja:\". Si el último párrafo firma con el nombre del cliente, la poción y la paga se agregan antes de la firma; si no, al final con el nombre."), EditorStyles.boldLabel);
         EditorGUILayout.PropertyField(letterEs, GUIContent.none);
         if (!letterEs.hasMultipleDifferentValues && string.IsNullOrWhiteSpace(letterEs.stringValue) && string.IsNullOrWhiteSpace(letterEn.stringValue))
             EditorGUILayout.HelpBox("Vacía: la carta muestra solo el título del pedido.", MessageType.None);
@@ -76,8 +86,30 @@ public class QuestDataEditor : Editor
             EditorGUILayout.PropertyField(letterEn, GUIContent.none);
         }
 
+        if (!tutorialOnly.boolValue)
+        {
+            EditorGUILayout.Space(4);
+            EditorGUILayout.LabelField(new GUIContent("Carta si la historia se corta acá", "Opcional. Llega a la mañana siguiente si esta misión no se entregó antes de dormir (rechazada, sin contestar o sin terminar). Sin pedido: solo se lee."), EditorStyles.boldLabel);
+            EditorGUILayout.PropertyField(brokenLetterEs, GUIContent.none);
+            EditorGUILayout.LabelField(new GUIContent("Carta si la historia termina acá", "Opcional, para la última misión de una historia. Llega a la mañana siguiente de entregarla. Si se entrega el último día, no llega a verse."), EditorStyles.boldLabel);
+            EditorGUILayout.PropertyField(endingLetterEs, GUIContent.none);
+
+            if (showEnglish)
+            {
+                EditorGUILayout.LabelField("Carta si se corta (inglés)", EditorStyles.miniBoldLabel);
+                EditorGUILayout.PropertyField(brokenLetterEn, GUIContent.none);
+                EditorGUILayout.LabelField("Carta si termina (inglés)", EditorStyles.miniBoldLabel);
+                EditorGUILayout.PropertyField(endingLetterEn, GUIContent.none);
+            }
+        }
+
         Section("4. Opciones");
-        EditorGUILayout.PropertyField(requires, new GUIContent("Llega después de", "Opcional. La carta no llega al buzón hasta que se haya entregado esta otra quest."));
+        EditorGUILayout.PropertyField(requires, new GUIContent("Llega después de", "Misión anterior de la historia. Llega al día siguiente de entregarla; si no se entregó antes de dormir, la historia se corta."));
+        if (requires.objectReferenceValue == null)
+        {
+            EditorGUILayout.PropertyField(lane, new GUIContent("Carril", "0 = carta suelta (rellena carriles libres). 1 a 3 = primera misión de una historia: arranca en ese carril desde el día \"Llega el día\", si quedan días para terminarla."));
+            EditorGUILayout.HelpBox("Cada día llegan 3 cartas (2 el primero), una por carril. Las que no se contestan se pierden al dormir.", MessageType.None);
+        }
         EditorGUILayout.PropertyField(tutorialOnly, new GUIContent("Es del tutorial", "Las del tutorial solo salen en la escena del tutorial; las demás, solo en la partida."));
 
         EditorGUILayout.Space(8);

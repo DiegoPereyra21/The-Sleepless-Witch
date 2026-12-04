@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb8d145e2e103174d9c8ee5cfe4c4746, type: 3}
+  m_Name: "Poci\xF3n Curativa Simple"
+  m_EditorClassIdentifier: Assembly-CSharp::PotionData
+  id: pocion_curativa_simple
+  displayName: Potio Sanatio Simplex
+  description: "Una poci\xF3n rosada que cierra heridas leves en pocos minutos. No
+    hace milagros, pero casi."
+  image: {fileID: 21300000, guid: d68bf03355afba54793e3bb3443571b4, type: 3}
+  spanishName: "Poci\xF3n Curativa Simple"
+  latinName: Potio Sanatio Simplex
+  ofeliaNote: "Cierra cortes y raspones. Para flechazos, rezar un poco tambi\xE9n."
+  model: {fileID: 2773675541687345034, guid: 47585ab67bc8f06418cf97138def3bc3, type: 3}
+  ingredients:
+  - item: {fileID: 11400000, guid: c9be85a1e97fb7048984aa2f5849034f, type: 2}
+    state: 1
+    amount: 2
+  - item: {fileID: 11400000, guid: 6fdfb97b68293be43a68816a6544a3ee, type: 2}
+    state: 0
+    amount: 2
+  - item: {fileID: 11400000, guid: 3ddc0b359b13e7c43b560c21fe3b528c, type: 2}
+    state: 0
+    amount: 1

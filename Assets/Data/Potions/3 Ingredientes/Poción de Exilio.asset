@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: "Poci\xF3n de Exilio"
   m_EditorClassIdentifier: Assembly-CSharp::PotionData
   id: pocion_exilio
-  displayName: 'Potio Exilium '
-  description: "Aquel que beba esta poci\xF3n se vuelve un fantasma durante una noche. "
-  image: {fileID: 0}
-  model: {fileID: 0}
+  displayName: Potio Exilium
+  description: "Aquel que beba esta poci\xF3n se vuelve un fantasma durante una noche."
+  image: {fileID: 21300000, guid: b9f595ba65ad3cd4bbf772b3ded611c1, type: 3}
+  spanishName: "Poci\xF3n de Exilio"
+  latinName: Potio Exilium
+  ofeliaNote: "Atravesar paredes es lindo. Volver a tener cuerpo, m\xE1s."
+  model: {fileID: 4934367283631050906, guid: 7cccfbe143a34c34fa755980f3465330, type: 3}
   ingredients:
   - item: {fileID: 11400000, guid: c9be85a1e97fb7048984aa2f5849034f, type: 2}
     state: 1

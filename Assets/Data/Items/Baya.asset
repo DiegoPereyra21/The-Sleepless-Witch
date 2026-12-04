@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: baya
   displayName: Baya
-  description: "Se recolectan de los peque\xF1os arbustos que pueblan el bosque,
-    practicamente estan por todos lados."
+  description: "Se recolectan de los peque\xF1os arbustos que pueblan el bosque;
+    pr\xE1cticamente est\xE1n por todos lados."
   table: 1
   processable: 1
   isKeyItem: 0
@@ -33,5 +33,6 @@ MonoBehaviour:
   grimoireCutImage: {fileID: 0}
   ofeliaNote: Al cortarla salpica todo. El delantal ya es violeta.
   processedNote: 
-  harvestNote: 
+  harvestNote: "Se arrancan de los arbustos chicos, por todo el bosque. En el claro
+    de las hadas hay m\xE1s."
   harvestImage: {fileID: 0}

@@ -15,7 +15,14 @@ public class QuestData : GameDataAsset
     [SerializeField, TextArea(5, 12)] private string letterEs;
     [SerializeField, TextArea(5, 12)] private string letterEn;
 
+    // Cartas sin pedido que llegan a la mañana siguiente: si la historia se corta en esta misión, o si termina con ella
+    [SerializeField, TextArea(3, 8)] private string brokenLetterEs;
+    [SerializeField, TextArea(3, 8)] private string brokenLetterEn;
+    [SerializeField, TextArea(3, 8)] private string endingLetterEs;
+    [SerializeField, TextArea(3, 8)] private string endingLetterEn;
+
     [SerializeField] private QuestData requires;
+    [SerializeField, Range(0, Mailbox.LaneCount)] private int lane;
     [SerializeField] private bool tutorialOnly;
 
     public ClientData Client => client;
@@ -27,11 +34,20 @@ public class QuestData : GameDataAsset
     public QuestData Requires => requires;
     public bool TutorialOnly => tutorialOnly;
 
+    // Carril del buzón en el que arranca la historia (solo cuenta en la primera misión); 0 = carta suelta
+    public int Lane => lane;
+    public bool IsStandalone => lane == 0 && requires == null;
+
     public bool HasSummary => !string.IsNullOrWhiteSpace(summaryEs) || !string.IsNullOrWhiteSpace(summaryEn);
     public bool HasLetterText => !string.IsNullOrWhiteSpace(letterEs) || !string.IsNullOrWhiteSpace(letterEn);
 
     public string Summary => PickText(summaryEs, summaryEn);
     public string LetterText => PickText(letterEs, letterEn);
+
+    public bool HasBrokenLetter => !string.IsNullOrWhiteSpace(brokenLetterEs) || !string.IsNullOrWhiteSpace(brokenLetterEn);
+    public bool HasEndingLetter => !string.IsNullOrWhiteSpace(endingLetterEs) || !string.IsNullOrWhiteSpace(endingLetterEn);
+    public string BrokenLetter => PickText(brokenLetterEs, brokenLetterEn);
+    public string EndingLetter => PickText(endingLetterEs, endingLetterEn);
 
     // Texto en el idioma elegido; si falta ese, se usa el otro
     private static string PickText(string spanish, string english)

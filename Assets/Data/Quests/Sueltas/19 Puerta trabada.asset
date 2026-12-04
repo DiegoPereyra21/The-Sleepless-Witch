@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0942caeb98a52344c987158e4b2a9752, type: 3}
+  m_Name: 19 Puerta trabada
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: quest_19
+  displayName: Puerta trabada
+  client: {fileID: 11400000, guid: f5279cc19a122074da639c6657916c54, type: 2}
+  potion: {fileID: 11400000, guid: d4937d4aa15197546aaa060ca2f8a92c, type: 2}
+  moneyReward: 14
+  availableDay: 2
+  summaryEs: "Cearindril necesita una poci\xF3n de \xE1cido para entrar a su casa."
+  summaryEn: Cearindril needs an acid potion to get back into the house.
+  letterEs: "Hola, Ofelia:\nMe qued\xE9 fuera de mi propia casa con la puerta trabada.
+    \xBFPodr\xEDas darme una poci\xF3n que derrita la traba de la puerta? Quiero
+    poder entrar a mi casa y dormir en mi propia cama.\n\nMuchas gracias, Cearindril."
+  letterEn: 'Hello, Ofelia:
+
+    I got locked out of my own house with the door jammed.
+    Could you give me a potion that melts the latch? I want to get back in and sleep
+    in my own bed.
+
+
+    Many thanks, Cearindril.'
+  requires: {fileID: 0}
+  lane: 0
+  tutorialOnly: 0

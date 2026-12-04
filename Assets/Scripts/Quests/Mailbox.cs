@@ -5,10 +5,14 @@ using UnityEngine;
 public class Mailbox : Interactable
 {
     private const string SaveKey = "Mailbox_Data";
-    private const int SaveVersion = 1;
+    private const int SaveVersion = 2;
 
-    // Cartas que el buzón guarda sin leer; las que se dejan sin decidir se acumulan hasta este tope
+    // Tutorial: cartas que el buzón guarda sin leer, hasta este tope
     public const int MaxStoredLetters = 6;
+
+    // Partida: cada día llega una carta por carril (el primer día, solo los dos primeros)
+    public const int LaneCount = 3;
+    private const int FirstDayLanes = 2;
 
     [SerializeField] private QuestManager questManager;
     [SerializeField] private float interactRadius = 2f;
@@ -18,6 +22,29 @@ public class Mailbox : Interactable
 
     // Pedidos ya aceptados o rechazados: no vuelven a llegar
     private readonly HashSet<string> resolvedIds = new HashSet<string>();
+
+    // Carriles: última carta que llegó por cada uno y último día ya repartido
+    private string[] laneQuestIds = new string[LaneCount];
+    private int dealtDay;
+    private int seed;
+
+    // Cartas sin pedido (una historia que se cortó o que terminó): se leen y se guardan
+    public readonly struct StoryNote
+    {
+        public readonly QuestData Quest;
+        public readonly bool Ending;
+
+        public StoryNote(QuestData quest, bool ending)
+        {
+            Quest = quest;
+            Ending = ending;
+        }
+
+        public string Text => Ending ? Quest.EndingLetter : Quest.BrokenLetter;
+        public string SaveId => (Ending ? "fin:" : "corte:") + Quest.Id;
+    }
+
+    private readonly List<StoryNote> notes = new List<StoryNote>();
 
     // El catálogo sale del GameDatabase: partida y tutorial usan cada una sus propias quests, ordenadas por día
     private static List<QuestData> BuildCatalog()
@@ -42,8 +69,10 @@ public class Mailbox : Interactable
     public int DeliverableCount => FindDeliverable().Count;
 
     public IReadOnlyList<QuestData> Letters => inbox;
+    public IReadOnlyList<StoryNote> Notes => notes;
+    public bool HasMail => inbox.Count > 0 || notes.Count > 0;
 
-    public int RemainingCount => GameProgressManager.Instance.SleepIngredientObtained ? 0 : inbox.Count;
+    public int RemainingCount => GameProgressManager.Instance.SleepIngredientObtained ? notes.Count : inbox.Count + notes.Count;
 
     private void Awake() => Load();
 
@@ -63,8 +92,118 @@ public class Mailbox : Interactable
         GameProgressManager.Instance.OnDayStarted -= ReceiveNewLetters;
     }
 
-    // Cada día llegan los pedidos que ya corresponden, hasta llenar el buzón
     private void ReceiveNewLetters()
+    {
+        if (TutorialModeFlag.IsActive) ReceiveTutorialLetters();
+        else DealDailyLetters();
+    }
+
+    // Partida: al empezar cada día llega una carta por carril. Si la historia del carril sigue
+    // (la misión anterior se entregó antes de dormir) llega la siguiente; si no, arranca otra
+    // historia de ese carril que alcance a terminarse, y si no hay, una carta suelta
+    private void DealDailyLetters()
+    {
+        int day = GameProgressManager.Instance.CurrentDay;
+        if (day <= dealtDay) return;
+
+        // Lo que no se contestó ayer se pierde
+        foreach (QuestData letter in inbox)
+            resolvedIds.Add(letter.Id);
+        inbox.Clear();
+
+        if (seed == 0) seed = Random.Range(1, int.MaxValue);
+        System.Random random = new System.Random(seed + day * 7919);
+
+        List<QuestData> catalog = BuildCatalog();
+        // El último día no llegan pedidos (se cobrarían recién al dormir, y esa noche termina todo):
+        // solo las cartas de las historias. Por eso las historias tienen que terminar el día anterior
+        int lastOrderDay = GameProgressManager.TotalDays - 1;
+        int lanes = day > lastOrderDay ? 0 : day == 1 ? FirstDayLanes : LaneCount;
+        int daysLeft = lastOrderDay - day + 1;
+
+        for (int lane = 0; lane < LaneCount; lane++)
+        {
+            QuestData next = null;
+            QuestData previous = catalog.Find(q => q.Id == laneQuestIds[lane]);
+
+            if (lane < lanes && previous != null && questManager.HasCompleted(previous))
+                next = catalog.Find(q => q.Requires == previous && IsUnused(q));
+
+            AddStoryNote(previous, next, catalog);
+
+            if (lane < lanes)
+            {
+                if (next == null)
+                    next = PickStoryStart(catalog, lane + 1, day, daysLeft, random);
+
+                if (next == null)
+                    next = PickRandom(catalog.Where(q => q.IsStandalone && q.AvailableDay <= day && IsUnused(q)).ToList(), random);
+            }
+
+            laneQuestIds[lane] = next != null ? next.Id : "";
+            if (next != null) inbox.Add(next);
+        }
+
+        dealtDay = day;
+        Save();
+    }
+
+    // La historia del carril se cortó (la carta de ayer no se entregó) o terminó (no hay misión siguiente)
+    private void AddStoryNote(QuestData previous, QuestData next, List<QuestData> catalog)
+    {
+        if (previous == null || previous.IsStandalone || next != null) return;
+
+        bool completed = questManager.HasCompleted(previous);
+        if (completed && previous.HasEndingLetter && !catalog.Any(q => q.Requires == previous))
+            notes.Add(new StoryNote(previous, true));
+        else if (!completed && previous.HasBrokenLetter)
+            notes.Add(new StoryNote(previous, false));
+    }
+
+    // Se leyó: no vuelve a salir
+    public void ReadNote(StoryNote note)
+    {
+        int index = notes.FindIndex(n => n.SaveId == note.SaveId);
+        if (index < 0) return;
+
+        notes.RemoveAt(index);
+        Save();
+    }
+
+    // Primeras misiones del carril que ya pueden salir y llegan a terminarse; entre las más tempranas, una al azar
+    private QuestData PickStoryStart(List<QuestData> catalog, int lane, int day, int daysLeft, System.Random random)
+    {
+        List<QuestData> fitting = catalog
+            .Where(q => q.Lane > 0 && q.Requires == null && q.AvailableDay <= day && IsUnused(q))
+            .Where(q => StoryLength(q, catalog) <= daysLeft)
+            .ToList();
+
+        // Primero las historias de este carril; si no queda ninguna, cualquier otra que todavía no salió
+        List<QuestData> starts = fitting.Where(q => q.Lane == lane).ToList();
+        if (starts.Count == 0) starts = fitting;
+
+        if (starts.Count == 0) return null;
+
+        int earliest = starts.Min(q => q.AvailableDay);
+        return PickRandom(starts.Where(q => q.AvailableDay == earliest).ToList(), random);
+    }
+
+    private static int StoryLength(QuestData first, List<QuestData> catalog)
+    {
+        int length = 0;
+        for (QuestData step = first; step != null && length < 32; step = catalog.Find(q => q.Requires == step))
+            length++;
+        return length;
+    }
+
+    private bool IsUnused(QuestData quest) =>
+        !resolvedIds.Contains(quest.Id) && !inbox.Contains(quest) && !laneQuestIds.Contains(quest.Id);
+
+    private static QuestData PickRandom(List<QuestData> options, System.Random random) =>
+        options.Count == 0 ? null : options[random.Next(options.Count)];
+
+    // Tutorial: llegan los pedidos que ya corresponden, hasta llenar el buzón
+    private void ReceiveTutorialLetters()
     {
         int currentDay = GameProgressManager.Instance.CurrentDay;
         bool changed = false;
@@ -133,19 +272,29 @@ public class Mailbox : Interactable
             return;
         }
 
-        if (GameProgressManager.Instance.SleepIngredientObtained)
-        {
-            DialogueUI.Instance.ShowMessage("Ofelia", "Ya no tengo cabeza para más pedidos. Ahora solo importa la poción de sueño profundo.");
-            return;
-        }
-
         ReceiveNewLetters();
 
-        if (inbox.Count == 0)
+        // Con el ingrediente especial ya no se toman pedidos, pero las cartas de las historias se pueden leer igual
+        if (GameProgressManager.Instance.SleepIngredientObtained && inbox.Count > 0)
         {
-            DialogueUI.Instance.ShowMessage("Ofelia", HomeStorage.Instance.Packages.Count > 0
-                ? "No hay cartas, y ningún paquete mío coincide con un pedido."
-                : "No tengo más cartas por ahora.");
+            foreach (QuestData letter in inbox) resolvedIds.Add(letter.Id);
+            inbox.Clear();
+            Save();
+        }
+
+        if (!HasMail)
+        {
+            string message;
+            if (GameProgressManager.Instance.SleepIngredientObtained)
+                message = "Ya no tengo cabeza para más pedidos. Ahora solo importa la poción del sueño pesado.";
+            else if (!TutorialModeFlag.IsActive && GameProgressManager.Instance.CurrentDay >= GameProgressManager.TotalDays)
+                message = "Hoy no espero pedidos: lo que entregue ya no lo cobraría a tiempo. Lo único que importa es la poción del sueño pesado.";
+            else
+                message = HomeStorage.Instance.Packages.Count > 0
+                    ? "No hay cartas, y ningún paquete mío coincide con un pedido."
+                    : "No tengo más cartas por ahora.";
+
+            DialogueUI.Instance.ShowMessage("Ofelia", message);
             return;
         }
 
@@ -183,9 +332,12 @@ public class Mailbox : Interactable
 
         GameSaveSystem.SaveAll(questManager);
 
+        int reward = 0;
+        foreach (QuestData quest in quests) reward += quest.MoneyReward;
+
         DialogueUI.Instance.ShowMessage("Ofelia", quests.Count == 1
-            ? "Dejé el paquete en el buzón. La paga llega cuando duerma."
-            : $"Dejé {quests.Count} paquetes en el buzón. La paga llega cuando duerma.");
+            ? $"Dejé el paquete en el buzón. +{reward} de oro por cobrar cuando duerma."
+            : $"Dejé {quests.Count} paquetes en el buzón. +{reward} de oro por cobrar cuando duerma.");
 
         OnDelivered?.Invoke();
     }
@@ -198,6 +350,11 @@ public class Mailbox : Interactable
         foreach (QuestData letter in inbox)
             data.inboxIds.Add(letter.Id);
         data.resolvedIds.AddRange(resolvedIds);
+        data.laneQuestIds.AddRange(laneQuestIds);
+        data.dealtDay = dealtDay;
+        foreach (StoryNote note in notes)
+            data.noteIds.Add(note.SaveId);
+        data.seed = seed;
 
         PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(data));
         PlayerPrefs.Save();
@@ -207,14 +364,18 @@ public class Mailbox : Interactable
     {
         inbox = new List<QuestData>();
         resolvedIds.Clear();
+        laneQuestIds = new string[LaneCount];
+        dealtDay = 0;
+        seed = 0;
+        notes.Clear();
 
         if (TutorialModeFlag.IsActive || !PlayerPrefs.HasKey(SaveKey)) return;
 
         SaveData data = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(SaveKey));
         List<QuestData> catalog = BuildCatalog();
 
-        // Guardado anterior: guardaba las cartas sin tomar; todo lo que falta ya se había aceptado
-        if (data.version < SaveVersion)
+        // Primer formato: guardaba las cartas sin tomar; todo lo que falta ya se había aceptado
+        if (data.version < 1)
         {
             foreach (QuestData quest in catalog)
                 if (!data.letterIds.Contains(quest.Id)) resolvedIds.Add(quest.Id);
@@ -227,6 +388,23 @@ public class Mailbox : Interactable
             QuestData letter = catalog.Find(q => q.Id == id);
             if (letter != null && !resolvedIds.Contains(id)) inbox.Add(letter);
         }
+
+        // Antes de los carriles no había reparto diario: el día actual se reparte de nuevo
+        if (data.version < 2) return;
+
+        dealtDay = data.dealtDay;
+        seed = data.seed;
+        for (int i = 0; i < LaneCount && i < data.laneQuestIds.Count; i++)
+            laneQuestIds[i] = data.laneQuestIds[i];
+
+        foreach (string noteId in data.noteIds)
+        {
+            int colon = noteId.IndexOf(':');
+            if (colon < 0) continue;
+
+            QuestData quest = catalog.Find(q => q.Id == noteId.Substring(colon + 1));
+            if (quest != null) notes.Add(new StoryNote(quest, noteId.StartsWith("fin:")));
+        }
     }
 
     [System.Serializable]
@@ -236,5 +414,9 @@ public class Mailbox : Interactable
         public List<string> letterIds = new List<string>(); // formato anterior
         public List<string> inboxIds = new List<string>();
         public List<string> resolvedIds = new List<string>();
+        public List<string> laneQuestIds = new List<string>();
+        public int dealtDay;
+        public List<string> noteIds = new List<string>();
+        public int seed;
     }
 }

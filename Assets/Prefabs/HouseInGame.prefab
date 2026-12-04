@@ -2016,7 +2016,7 @@ GameObject:
   - component: {fileID: 4120311181113050146}
   - component: {fileID: 2797938100767476127}
   m_Layer: 10
-  m_Name: Flor Azul
+  m_Name: Ramo de Cementerio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12354,7 +12354,7 @@ GameObject:
   - component: {fileID: 1239041894028757801}
   - component: {fileID: 4441039045043071811}
   m_Layer: 10
-  m_Name: Flor Azul Polvo
+  m_Name: "P\xE9talos secos molidos"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

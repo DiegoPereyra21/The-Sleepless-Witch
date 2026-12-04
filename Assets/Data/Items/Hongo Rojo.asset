@@ -32,5 +32,6 @@ MonoBehaviour:
   grimoireCutImage: {fileID: 0}
   ofeliaNote: "Lindo y peligroso, como yo. No chuparse los dedos despu\xE9s de molerlo."
   processedNote: 
-  harvestNote: 
+  harvestNote: Se arranca del suelo. Hay por todo el bosque, menos en el cementerio,
+    el pantano, las lagunas y el claro de las hadas.
   harvestImage: {fileID: 0}

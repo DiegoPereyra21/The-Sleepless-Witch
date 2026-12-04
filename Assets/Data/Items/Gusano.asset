@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: gusano
   displayName: Gusano
-  description: Se recolectan de troncos de madera que podes encontrar en el bosque,
-    suelen haber mas cerca de zonas de agua.
+  description: "Viven dentro de los troncos ca\xEDdos y con musgo que hay por el
+    bosque."
   table: 1
   processable: 1
   isKeyItem: 0
@@ -33,5 +33,6 @@ MonoBehaviour:
   grimoireCutImage: {fileID: 0}
   ofeliaNote: "Sigue movi\xE9ndose un rato despu\xE9s de cortarlo. No pensar en eso."
   processedNote: 
-  harvestNote: 
+  harvestNote: "Se sacan de los troncos ca\xEDdos, por todo el bosque menos el claro
+    de las hadas."
   harvestImage: {fileID: 0}
