@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Grimoire/Pages/GrimoireCover.uss?fileID=7433441132597879392&amp;guid=7ee3b1d8a044d7e4b817f9de14589594&amp;type=3#GrimoireCover"/>
+    <ui:VisualElement name="GrimoireCover" class="grimoire-cover">
+        <ui:VisualElement name="CoverLeftPage" class="cover-left-page"/>
+        <ui:VisualElement name="CoverRightPage" class="cover-right-page">
+            <ui:VisualElement name="CoverContent" class="cover-content">
+                <ui:Label name="GrimoireTitle" text="GRIMORIO" class="cover-title"/>
+                <ui:VisualElement name="CoverImage" class="cover-image"/>
+                <ui:Label name="CoverNote" text="A collection of forgotten knowledge, strange ingredients and ancient recipes. Handle with care." class="cover-note"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

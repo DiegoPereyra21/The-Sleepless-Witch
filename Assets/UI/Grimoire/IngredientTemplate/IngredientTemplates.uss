@@ -1,0 +1,267 @@
+
+.ingredient-templates {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.ingredient-template {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.ingredient-template.active-template {
+    display: flex;
+}
+
+.ingredient-title {
+    position: absolute;
+    top: 3%;
+    left: 8%;
+    width: 84%;
+    height: 8%;
+    font-size: 28px;
+    color: rgb(75, 54, 42);
+    -unity-text-align: middle-center;
+}
+
+.introduction-section {
+    position: absolute;
+    top: 13%;
+    left: 6%;
+    width: 88%;
+    height: 12%;
+}
+
+.introduction-text {
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    background-color: rgba(130, 105, 70, 0.07);
+}
+
+.ingredient-image {
+    position: absolute;
+    background-color: rgba(130, 105, 70, 0.12);
+    border-width: 1px;
+    border-color: rgb(130, 105, 70);
+}
+
+.detail-section {
+    position: absolute;
+}
+
+.detail-text {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    background-color: rgba(130, 105, 70, 0.07);
+}
+
+.detail-image {
+    position: absolute;
+    background-color: rgba(130, 105, 70, 0.12);
+    border-width: 1px;
+    border-color: rgb(130, 105, 70);
+}
+
+.section-title {
+    position: absolute;
+    left: 6%;
+    width: 88%;
+    height: 6%;
+    font-size: 19px;
+    color: rgb(91, 64, 52);
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+.harvest-section {
+    position: absolute;
+    left: 6%;
+    width: 88%;
+}
+
+.harvest-image {
+    position: absolute;
+    background-color: rgba(130, 105, 70, 0.12);
+    border-width: 1px;
+    border-color: rgb(130, 105, 70);
+}
+
+.harvest-text {
+    position: absolute;
+    padding: 8px;
+    background-color: rgba(130, 105, 70, 0.07);
+}
+
+/* Template A */
+
+.template-a .ingredient-image {
+    left: 6%;
+    top: 28%;
+    width: 32%;
+    height: 24%;
+}
+
+.template-a .detail-section {
+    left: 42%;
+    top: 28%;
+    width: 52%;
+    height: 24%;
+}
+
+.template-a .detail-text {
+    width: 49%;
+}
+
+.template-a .detail-image {
+    right: 0;
+    top: 0;
+    width: 45%;
+    height: 100%;
+}
+
+.template-a .section-title {
+    top: 56%;
+}
+
+.template-a .harvest-section {
+    top: 64%;
+    height: 29%;
+}
+
+.template-a .harvest-image {
+    left: 0;
+    top: 0;
+    width: 37%;
+    height: 100%;
+}
+
+.template-a .harvest-text {
+    left: 42%;
+    top: 0;
+    width: 58%;
+    height: 100%;
+}
+
+/* Template B */
+
+.template-b .ingredient-image {
+    left: 17%;
+    top: 28%;
+    width: 66%;
+    height: 23%;
+}
+
+.template-b .detail-section {
+    left: 6%;
+    top: 53%;
+    width: 88%;
+    height: 12%;
+}
+
+.template-b .section-title {
+    top: 67%;
+}
+
+.template-b .harvest-section {
+    top: 75%;
+    height: 19%;
+}
+
+.template-b .harvest-text {
+    left: 0;
+    top: 0;
+    width: 54%;
+    height: 100%;
+}
+
+.template-b .harvest-image {
+    right: 0;
+    top: 0;
+    width: 40%;
+    height: 100%;
+}
+
+/* Template C */
+
+.template-c .detail-section {
+    left: 6%;
+    top: 28%;
+    width: 88%;
+    height: 22%;
+}
+
+.template-c .ingredient-image {
+    left: 0;
+    top: 0;
+    width: 38%;
+    height: 100%;
+}
+
+.template-c .detail-text {
+    left: 43%;
+    top: 0;
+    width: 57%;
+    height: 100%;
+}
+
+.template-c .secondary-detail-section {
+    position: absolute;
+    left: 6%;
+    top: 52%;
+    width: 88%;
+    height: 17%;
+}
+
+.template-c .secondary-detail-text {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 57%;
+    height: 100%;
+    padding: 8px;
+    background-color: rgba(130, 105, 70, 0.07);
+}
+
+.template-c .secondary-detail-image {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 38%;
+    height: 100%;
+    background-color: rgba(130, 105, 70, 0.12);
+    border-width: 1px;
+    border-color: rgb(130, 105, 70);
+}
+
+.template-c .section-title {
+    top: 71%;
+}
+
+.template-c .harvest-section {
+    top: 79%;
+    height: 15%;
+}
+
+.template-c .harvest-image {
+    left: 0;
+    top: 0;
+    width: 38%;
+    height: 100%;
+}
+
+.template-c .harvest-text {
+    left: 43%;
+    top: 0;
+    width: 57%;
+    height: 100%;
+}

@@ -1,0 +1,52 @@
+
+.grimoire-index {
+    width: 100%;
+    height: 100%;
+    flex-direction: row;
+}
+
+.index-page {
+    width: 50%;
+    height: 100%;
+    padding: 6%;
+    flex-direction: column;
+}
+
+.index-title {
+    width: 100%;
+    height: 15%;
+    font-size: 28px;
+    color: rgb(75, 54, 42);
+    -unity-text-align: middle-center;
+}
+
+.index-content {
+    width: 100%;
+    height: 85%;
+    padding-top: 5%;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+
+.index-entry {
+    width: 100%;
+    height: 10%;
+    margin-bottom: 3%;
+    padding: 4px 2px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    color: rgb(91, 64, 52);
+    font-size: 16px;
+    -unity-text-align: middle-left;
+    white-space: normal;
+}
+
+.index-entry:hover {
+    color: rgb(137, 102, 65);
+    background-color: rgba(130, 105, 70, 0.08);
+}
+
+.index-entry:focus {
+    background-color: rgba(130, 105, 70, 0.12);
+}

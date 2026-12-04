@@ -1,0 +1,56 @@
+.grimoire-cover {
+    width: 100%;
+    height: 100%;
+    flex-direction: row;
+}
+
+.cover-left-page,
+.cover-right-page {
+    width: 50%;
+    height: 100%;
+    padding: 5%;
+}
+
+.cover-left-page {
+    justify-content: center;
+    align-items: center;
+}
+
+.cover-right-page {
+    justify-content: center;
+    align-items: center;
+}
+
+.cover-content {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.cover-title {
+    width: 100%;
+    height: 15%;
+    font-size: 30px;
+    color: rgb(75, 54, 42);
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.cover-image {
+    width: 65%;
+    height: 42%;
+    background-color: rgba(130, 105, 70, 0.12);
+    border-width: 1px;
+    border-color: rgb(130, 105, 70);
+}
+
+.cover-note {
+    width: 85%;
+    height: 20%;
+    padding: 8px;
+    color: rgb(91, 64, 52);
+    font-size: 16px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}

@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Grimoire/Pages/GrimoireIndex.uss?fileID=7433441132597879392&amp;guid=ee6135aa4416d614a87bf04f705a0a94&amp;type=3#GrimoireIndex"/>
+    <ui:VisualElement name="GrimoireIndex" class="grimoire-index">
+        <ui:VisualElement name="IngredientIndexPage" class="index-page ingredient-index-page" style="padding-top: 3%; padding-right: 3%; padding-bottom: 3%; padding-left: 3%;">
+            <ui:Label text="Indice | Ingredientes" name="GeneralIntexTitle" style="font-size: 50px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBoldItalic.ttf?fileID=12800000&amp;guid=3b12dbc61be69f0478a0929475286ee8&amp;type=3#CormorantGaramond-SemiBoldItalic&quot;);"/>
+            <ui:VisualElement name="IngredientIndexContent" class="index-content" style="padding-top: 0%;">
+                <ui:Button name="IngredientEntry01" text="Ingredient Name ........ 05" class="index-entry"/>
+                <ui:Button name="IngredientEntry02" text="Ingredient Name ........ 06" class="index-entry"/>
+                <ui:Button name="IngredientEntry03" text="Ingredient Name ........ 07" class="index-entry"/>
+                <ui:Button name="IngredientEntry04" text="Ingredient Name ........ 08" class="index-entry"/>
+                <ui:Button name="IngredientEntry05" text="Ingredient Name ........ 09" class="index-entry"/>
+                <ui:Button name="IngredientEntry06" text="Ingredient Name ........ 10" class="index-entry"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="PotionIndexPage" class="index-page potion-index-page" style="padding-top: 3%; padding-right: 3%; padding-bottom: 3%; padding-left: 3%;">
+            <ui:Label text="Indice | Pociones" name="GeneralIntexTitle" style="font-size: 50px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBoldItalic.ttf?fileID=12800000&amp;guid=3b12dbc61be69f0478a0929475286ee8&amp;type=3#CormorantGaramond-SemiBoldItalic&quot;);"/>
+            <ui:VisualElement name="PotionIndexContent" class="index-content">
+                <ui:Button name="PotionEntry01" text="Potion Name ........ 11" class="index-entry"/>
+                <ui:Button name="PotionEntry02" text="Potion Name ........ 12" class="index-entry"/>
+                <ui:Button name="PotionEntry03" text="Potion Name ........ 13" class="index-entry"/>
+                <ui:Button name="PotionEntry04" text="Potion Name ........ 14" class="index-entry"/>
+                <ui:Button name="PotionEntry05" text="Potion Name ........ 15" class="index-entry"/>
+                <ui:Button name="PotionEntry06" text="Potion Name ........ 16" class="index-entry"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

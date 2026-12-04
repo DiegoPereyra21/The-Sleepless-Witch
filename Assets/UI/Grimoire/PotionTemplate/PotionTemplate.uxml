@@ -1,0 +1,33 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Grimoire/PotionTemplate/PotionTemplate.uss?fileID=7433441132597879392&amp;guid=46596bb9ccd5b22418506c603af991e2&amp;type=3#PotionTemplate"/>
+    <ui:VisualElement name="PotionTemplate" class="potion-template">
+        <ui:Label name="PotionTitle" text="Titulo" class="potion-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBoldItalic.ttf?fileID=12800000&amp;guid=3b12dbc61be69f0478a0929475286ee8&amp;type=3#CormorantGaramond-SemiBoldItalic&quot;); font-size: 50px; top: -14px; left: 61px;"/>
+        <ui:Label name="PotionSubTitle" text="SubTitulo (latin)" class="potion-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-SemiBoldItalic.ttf?fileID=12800000&amp;guid=3b12dbc61be69f0478a0929475286ee8&amp;type=3#CormorantGaramond-SemiBoldItalic&quot;); font-size: 35px; top: 33px; left: 58px;"/>
+        <ui:VisualElement name="PotionIntroduction" class="potion-introduction">
+            <ui:Image name="PotionImage" class="potion-image"/>
+            <ui:VisualElement name="PotionDescription" class="potion-description"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="OfeliaNoteSection" class="ofelia-note-section">
+            <ui:Label name="OfeliaNoteTitle" text="Notas" class="section-title" style="font-size: 30px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Regular.ttf?fileID=12800000&amp;guid=83fdf4e43437b5047af3fc8747253fbe&amp;type=3#CormorantGaramond-Regular&quot;);"/>
+            <ui:VisualElement name="OfeliaNoteText" class="ofelia-note-text"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="RecipeSection" class="recipe-section">
+            <ui:Label name="RecipeTitle" text="Receta" class="recipe-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Cormorant_Garamond/static/CormorantGaramond-Regular.ttf?fileID=12800000&amp;guid=83fdf4e43437b5047af3fc8747253fbe&amp;type=3#CormorantGaramond-Regular&quot;); font-size: 30px;"/>
+            <ui:VisualElement name="RecipeContent" class="recipe-content">
+                <ui:VisualElement name="RecipeIngredients" class="recipe-ingredients" style="width: 559px;">
+                    <ui:VisualElement name="RecipeIngredientRow1" class="recipe-ingredient-row" style="width: 547px;">
+                        <ui:Image name="RecipeIngredientImage1" class="recipe-ingredient-image"/>
+                        <ui:VisualElement name="RecipeProcessed" style="flex-grow: 1; flex-direction: row; height: 100%; width: 100%; align-self: center; align-items: center;">
+                            <ui:Label name="RecipePlus1" text="+" class="recipe-operator"/>
+                            <ui:Image name="RecipeProcessIcon1" class="recipe-process-icon" style="-unity-background-scale-mode: stretch-to-fill; width: 139px;"/>
+                        </ui:VisualElement>
+                        <ui:Image name="RecipeArrow" class="recipe-arrow" style="height: 38px; left: -57px; width: 50%;"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="RecipeResult" class="recipe-result">
+                    <ui:Image name="RecipePotionImage" class="recipe-potion-image"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,155 @@
+
+.potion-template {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.potion-title {
+    position: absolute;
+    top: 3%;
+    left: 8%;
+    width: 84%;
+    height: 8%;
+    font-size: 28px;
+    color: rgb(75, 54, 42);
+    -unity-text-align: middle-center;
+}
+
+.potion-introduction {
+    position: absolute;
+    top: 14%;
+    left: 6%;
+    width: 88%;
+    height: 25%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
+.potion-image {
+    width: 34%;
+    height: 100%;
+    background-color: rgba(130, 105, 70, 0.12);
+    border-width: 1px;
+    border-color: rgb(130, 105, 70);
+}
+
+.potion-description {
+    width: 61%;
+    height: 100%;
+    padding: 8px;
+    background-color: rgba(130, 105, 70, 0.07);
+}
+
+.ofelia-note-section {
+    position: absolute;
+    top: 42%;
+    left: 6%;
+    width: 88%;
+    height: 16%;
+}
+
+.section-title {
+    position: relative;
+    width: 100%;
+    height: 28%;
+    font-size: 18px;
+    color: rgb(91, 64, 52);
+    -unity-font-style: bold;
+}
+
+.ofelia-note-text {
+    width: 100%;
+    height: 72%;
+    padding: 8px;
+    background-color: rgba(130, 105, 70, 0.07);
+}
+
+.recipe-section {
+    position: absolute;
+    top: 61%;
+    left: 5%;
+    width: 90%;
+    height: 35%;
+}
+
+.recipe-title {
+    width: 100%;
+    height: 20%;
+    font-size: 21px;
+    color: rgb(91, 64, 52);
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+.recipe-content {
+    width: 100%;
+    height: 80%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.recipe-ingredients {
+    width: 57%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: stretch;
+}
+
+.recipe-ingredient-row {
+    width: 100%;
+    height: 29%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.recipe-ingredient-image {
+    width: 32%;
+    height: 90%;
+    background-color: rgba(130, 105, 70, 0.12);
+    border-width: 1px;
+    border-color: rgb(130, 105, 70);
+}
+
+.recipe-operator {
+    width: 12%;
+    height: 100%;
+    font-size: 24px;
+    color: rgb(91, 64, 52);
+    -unity-text-align: middle-center;
+}
+
+.recipe-process-icon {
+    width: 32%;
+    height: 90%;
+    background-color: rgba(130, 105, 70, 0.12);
+    border-width: 1px;
+    border-color: rgb(130, 105, 70);
+}
+
+.recipe-arrow {
+    width: 13%;
+    height: 22%;
+    background-color: rgba(130, 105, 70, 0.12);
+    border-width: 1px;
+    border-color: rgb(130, 105, 70);
+}
+
+.recipe-result {
+    width: 27%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.recipe-potion-image {
+    width: 100%;
+    height: 85%;
+    background-color: rgba(130, 105, 70, 0.12);
+    border-width: 1px;
+    border-color: rgb(130, 105, 70);
+}

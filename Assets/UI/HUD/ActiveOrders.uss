@@ -1,5 +1,3 @@
-/* Mismo lenguaje que el HUD: fondo violeta oscuro, marco borde_2, títulos dorados, texto crema y botones color arena */
-
 .orders-screen {
     width: 100%;
     height: 100%;
@@ -10,8 +8,8 @@
 }
 
 .main-container {
-    width: 1500px;
-    max-width: 94%;
+    width: 1600px;
+    max-width: 100%;
     height: 86%;
     flex-direction: column;
     padding: 24px 40px 28px 40px;

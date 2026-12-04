@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Grimoire/Grimoire.uss?fileID=7433441132597879392&amp;guid=5554ec0bfe576cd42a3a5492c445645b&amp;type=3#Grimoire"/>
+    <ui:VisualElement name="Grimoire" class="grimoire">
+        <ui:VisualElement name="BookContainer" class="book-container">
+            <ui:VisualElement name="BookBackground" class="book-background"/>
+            <ui:VisualElement name="LeftPage" class="book-page left-page">
+                <ui:VisualElement name="LeftPageContent" class="page-content"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="BookSpine" class="book-spine" style="height: 873px;"/>
+            <ui:VisualElement name="RightPage" class="book-page right-page">
+                <ui:VisualElement name="RightPageContent" class="page-content"/>
+                <ui:Button name="NextPageButton" text="›" class="page-button next-page" style="bottom: 7px; right: 7px;"/>
+            </ui:VisualElement>
+            <ui:Button name="PreviousPageButton" text="‹" class="page-button previous-page" style="bottom: 60px; left: 72px;"/>
+            <ui:VisualElement name="PageIndicator" class="page-indicator" style="display: none; bottom: 13px; left: 840px;">
+                <ui:Label name="CurrentPage" text="1"/>
+                <ui:Label name="PageSeparator" text="/"/>
+                <ui:Label name="TotalPages" text="12"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="QuickAccessTabs" class="quick-access-tabs">
+            <ui:Button name="IngredientsTab" text="Ingredientes" class="quick-tab ingredients-tab"/>
+            <ui:Button name="PotionsTab" text="Pociones" class="quick-tab potions-tab"/>
+            <ui:Button name="NotesTab" text="Notas" class="quick-tab notes-tab"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
