@@ -366,7 +366,7 @@ public class GrimoireController : MonoBehaviour
         SetLabel(root, "IngredientTitle" + suffix, item.DisplayName);
         SetImage(root.Q<Image>("IngredientImage" + suffix), item.GrimoireImage, missingIngredientImage);
         SetImage(root.Q<Image>("HarvestImage" + suffix), item.HarvestImage, missingHarvestImage);
-        SetBoxText(root.Q<VisualElement>("HarvestText" + suffix), item.HarvestNote);
+        SetBoxText(root.Q<VisualElement>("HarvestText" + suffix), item.HarvestDescription);
 
         switch (item.GrimoireTemplate)
         {

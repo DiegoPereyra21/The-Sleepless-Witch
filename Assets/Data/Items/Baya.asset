@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: baya
   displayName: Baya
-  description: "Se recolectan de los peque\xF1os arbustos que pueblan el bosque;
-    pr\xE1cticamente est\xE1n por todos lados."
+  description: "Peque\xF1as bayas de un rojo intenso que crecen en racimos. Su piel
+    brillante esconde una pulpa jugosa de sabor agridulce, apreciada tanto por su
+    frescura como por sus m\xFAltiples usos en la cocina y la preparaci\xF3n de brebajes."
+  harvestDescription: "Se recolectan de los peque\xF1os arbustos que pueblan el bosque,
+    practicamente estan por todos lados."
   table: 1
   processable: 1
   isKeyItem: 0
@@ -33,6 +36,5 @@ MonoBehaviour:
   grimoireCutImage: {fileID: 0}
   ofeliaNote: Al cortarla salpica todo. El delantal ya es violeta.
   processedNote: 
-  harvestNote: "Se arrancan de los arbustos chicos, por todo el bosque. En el claro
-    de las hadas hay m\xE1s."
-  harvestImage: {fileID: 0}
+  harvestNote: 
+  harvestImage: {fileID: 1938582413166158329, guid: 20d06e24512390a45bf9e94678b85ea5, type: 3}
