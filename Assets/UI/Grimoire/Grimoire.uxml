@@ -18,10 +18,11 @@
                 <ui:Label name="TotalPages" text="12"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="QuickAccessTabs" class="quick-access-tabs">
-            <ui:Button name="IngredientsTab" text="Ingredientes" class="quick-tab ingredients-tab"/>
-            <ui:Button name="PotionsTab" text="Pociones" class="quick-tab potions-tab"/>
-            <ui:Button name="NotesTab" text="Notas" class="quick-tab notes-tab"/>
+        <ui:VisualElement name="QuickAccessTabs" class="quick-access-tabs" style="-unity-text-align: upper-left; justify-content: flex-start; align-items: auto; flex-shrink: 1; flex-grow: 0; top: 108px; right: 38px;">
+            <ui:Button name="StartTab" text="Inicio" class="quick-tab start-tab" style="background-color: rgb(244, 230, 202); background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); -unity-background-scale-mode: scale-and-crop; background-size: 501% 107%; background-position-x: right 0; border-bottom-right-radius: 48px; border-top-right-radius: 45px; margin-bottom: 20px; color: rgb(0, 0, 0);"/>
+            <ui:Button name="IngredientsTab" text="Ingredientes" class="quick-tab ingredients-tab" style="margin-bottom: 20px; background-color: rgb(244, 230, 202); color: rgb(0, 0, 0); border-top-right-radius: 45px; border-bottom-right-radius: 48px; background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); -unity-background-scale-mode: scale-and-crop; background-size: 501% 107%; background-position-x: right 0;"/>
+            <ui:Button name="PotionsTab" text="Pociones" class="quick-tab potions-tab" style="margin-bottom: 20px; background-color: rgb(244, 230, 202); color: rgb(0, 0, 0); background-size: 501% 107%; -unity-background-scale-mode: scale-and-crop; background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); background-position-x: right 0; border-top-right-radius: 45px; border-bottom-right-radius: 48px;"/>
+            <ui:Button name="NotesTab" text="Notas" class="quick-tab notes-tab" style="color: rgb(0, 0, 0); background-color: rgb(244, 230, 202); background-image: url(&quot;project://database/Assets/Art/UI/borde_2.png?fileID=21300000&amp;guid=ebf8a66e20d44364abe5ccb040cbeb46&amp;type=3#borde_2&quot;); -unity-background-scale-mode: scale-and-crop; background-size: 501% 107%; background-position-x: right 0; border-top-right-radius: 45px; border-bottom-right-radius: 48px;"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

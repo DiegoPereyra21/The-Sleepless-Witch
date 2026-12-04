@@ -41,6 +41,7 @@ public class GrimoireController : MonoBehaviour
     [SerializeField] private Sprite cutIcon;
 
     [Header("Dibujos de las pestañas (vacío = queda el texto)")]
+    [SerializeField] private Sprite startTabImage;
     [SerializeField] private Sprite ingredientsTabImage;
     [SerializeField] private Sprite potionsTabImage;
     [SerializeField] private Sprite notesTabImage;
@@ -62,6 +63,7 @@ public class GrimoireController : MonoBehaviour
     private VisualElement cover;
     private Button nextButton;
     private Button previousButton;
+    private Button startTab;
     private Button ingredientsTab;
     private Button potionsTab;
     private Button notesTab;
@@ -98,6 +100,7 @@ public class GrimoireController : MonoBehaviour
         rightContent = root.Q<VisualElement>("RightPageContent");
         nextButton = root.Q<Button>("NextPageButton");
         previousButton = root.Q<Button>("PreviousPageButton");
+        startTab = root.Q<Button>("StartTab");
         ingredientsTab = root.Q<Button>("IngredientsTab");
         potionsTab = root.Q<Button>("PotionsTab");
         notesTab = root.Q<Button>("NotesTab");
@@ -110,6 +113,7 @@ public class GrimoireController : MonoBehaviour
         potionsTab?.RegisterCallback<ClickEvent>(OnPotionsClicked);
         notesTab?.RegisterCallback<ClickEvent>(OnNotesClicked);
 
+        SetTabImage(startTab, startTabImage);
         SetTabImage(ingredientsTab, ingredientsTabImage);
         SetTabImage(potionsTab, potionsTabImage);
         SetTabImage(notesTab, notesTabImage);
