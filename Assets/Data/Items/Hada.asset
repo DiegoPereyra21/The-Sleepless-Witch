@@ -14,8 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: hada
   displayName: Hada
-  description: Viven en su claro, al sudeste del bosque. Afuera casi no se las ve.
-  harvestDescription: 
+  description: "Son en su mayor\xEDa seres que no se preocupan por otras criaturas,
+    mantienen orden y limpieza en su tierra natal. Son pocos valientes las hadas
+    que se alejan de su tierra natal buscando aventuras."
+  harvestDescription: "Estas criaturas rondan por todo el bosque, pero son m\xE1s
+    abundantes en su tierra, el Valle de Las Hadas. Siempre huir\xE1n al verte, as\xED
+    que debes arrinconarlas, o perseguirlas hasta cansarlas, si es que quieres atraparlas."
   table: 1
   processable: 1
   isKeyItem: 0
@@ -33,7 +37,9 @@ MonoBehaviour:
   grimoireCutImage: {fileID: 0}
   ofeliaNote: "Se quejan bastante antes de cortarlas. Pedirles perd\xF3n ayuda (a
     m\xED)."
-  processedNote: 
-  harvestNote: "Se atrapan al vuelo, de noche. Fuera de su claro casi no hay: conviene
-    ir directo ah\xED."
+  processedNote: Se les corta las alas para usar en variedad de pociones para luego
+    dejarlas ir. Las alas crecen de vuelta.
+  harvestNote: "Estas criaturas rondan por todo el bosque, pero son m\xE1s abundantes
+    en su tierra, el Valle de Las Hadas. Siempre huir\xE1n al verte, as\xED que debes
+    arrinconarlas, o perseguirlas hasta cansarlas, si es que quieres atraparlas."
   harvestImage: {fileID: 21300000, guid: 29ddda0df1e4c114bbeaeee61c9da25e, type: 3}

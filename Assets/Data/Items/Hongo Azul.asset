@@ -33,5 +33,6 @@ MonoBehaviour:
   grimoireCutImage: {fileID: 0}
   ofeliaNote: "Brilla un poquito en el mortero. Me qued\xE9 media hora mir\xE1ndolo."
   processedNote: 
-  harvestNote: Se arranca en las orillas de las lagunas y sus alrededores.
+  harvestNote: "Este hongo aparecer\xE1 cerca de la Laguna Lunar, al igual que las
+    flores blancas; aunque su brillo es menor que el de ellas."
   harvestImage: {fileID: 21300000, guid: 5c516e2685ed13140b34c5f16a7e3f57, type: 3}

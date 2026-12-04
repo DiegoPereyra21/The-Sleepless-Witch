@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: fruta_roja
   displayName: Fruta Roja
-  description: "La dan los \xE1rboles de frutas rojas, bastante f\xE1ciles de ubicar.
-    No suelen crecer cerca de zonas muertas."
-  harvestDescription: 
+  description: "Una manzana que crece en la copa de arboles, jugosa y muy nutritiva
+    pero dura. Se puede usar para hacer un pur\xE9 muy rico."
+  harvestDescription: "Se obtiene de arboles manzanos que est\xE1n en gran parte
+    del bosque. Util para pociones y para arrojar."
   table: 1
   processable: 1
   isKeyItem: 0
@@ -32,8 +33,11 @@ MonoBehaviour:
   grimoireTemplate: 0
   grimoireImage: {fileID: 0}
   grimoireCutImage: {fileID: 0}
-  ofeliaNote: 'Muy jugosa al cortarla: la tabla queda pegajosa una semana.'
-  processedNote: 
-  harvestNote: "Se sacude el \xE1rbol frutal. Hay por todo el bosque, menos en el
-    cementerio, el pantano, las lagunas y el claro de las hadas."
+  ofeliaNote: "Sorprendentemente no sabe como una manzana normal, sino mucho m\xE1s
+    dulce."
+  processedNote: "Cuesta mucho esfuerzo cortarla  y por dentro tiene un color extremadamente
+    p\xE1lido."
+  harvestNote: "Se obtiene sacudiendo el \xE1rbol de manzanas. Hay por todo el bosque,
+    menos en el cementerio, el pantano, las lagunas y el claro de las hadas. Util
+    para pociones y para arrojar."
   harvestImage: {fileID: 21300000, guid: 1c0eea9f5c717e3449a1928e1eb641ac, type: 3}

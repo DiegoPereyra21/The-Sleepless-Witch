@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: hongo_morado
   displayName: Hongo Morado
-  description: "Crecen alrededor del cementerio, donde la tierra huele a descomposici\xF3n."
-  harvestDescription: 
+  description: "Un hongo morado, huele a descomposici\xF3n. Se usa como emulcionante
+    para unir ingredientes"
+  harvestDescription: Se consigue cerca del cementerio.
   table: 0
   processable: 1
   isKeyItem: 0

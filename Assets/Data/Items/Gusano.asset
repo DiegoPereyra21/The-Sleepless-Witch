@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: gusano
   displayName: Gusano
-  description: "Viven dentro de los troncos ca\xEDdos y con musgo que hay por el
-    bosque."
-  harvestDescription: 
+  description: "Es un gusano an\xE9lidos com\xFAn en el bosque y se alimenta de materia
+    vegetal en descomposici\xF3n. Todav\xEDa se mueve e intenta enterrarse de nuevo."
+  harvestDescription: Un gusano que se obtiene de troncos a medio pudrir que se encuentran
+    desperdigados por el piso del bosque.
   table: 1
   processable: 1
   isKeyItem: 0

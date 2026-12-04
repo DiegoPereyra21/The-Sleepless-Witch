@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: flor_blanca
   displayName: Flor Blanca
-  description: Crecen en las orillas de las lagunas, donde la humedad las mantiene
-    frescas.
+  description: "Una flor lunar que dice la leyenda representa  a un h\xE9roe que
+    dio su vida defendiendo la luna. Toda persona que ve la flor puede escuchar susurros
+    dirigidos a alguien m\xE1s."
   harvestDescription: 
   table: 0
   processable: 1
@@ -32,8 +33,9 @@ MonoBehaviour:
   grimoireTemplate: 0
   grimoireImage: {fileID: 0}
   grimoireCutImage: {fileID: 0}
-  ofeliaNote: "Molida tiene un perfume rico... hasta que te acord\xE1s de d\xF3nde
-    crece."
+  ofeliaNote: Al molerla da un olor fuerte y punzante y puede usarse para destruir
+    metal o aislar a alguien de los elementos.
   processedNote: 
-  harvestNote: Se corta adentro del cementerio, entre las tumbas.
+  harvestNote: "Estas flores se pueden encontrar alrededor de la Laguna de Luna,
+    aunque no son comunes entre m\xE1s uno se aleja."
   harvestImage: {fileID: 21300000, guid: c3cb864c1d1b209409f0c0e9ac8156bf, type: 3}

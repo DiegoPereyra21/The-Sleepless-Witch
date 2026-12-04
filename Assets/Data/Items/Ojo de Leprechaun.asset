@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: ojo_de_leprechaun
   displayName: Ojo de Leprechaun
-  description: "Rar\xEDsimo: no crece en ning\xFAn lado. Solo lo vende el gato, y
-    no regala nada."
+  description: "Un ojo m\xE1gico con propiedades \xFAnicas se usa para las pociones
+    m\xE1s fuertes. Usado en la preparaci\xF3n de la poci\xF3n de Sue\xF1o Potente."
+  harvestDescription: 
   table: 0
   processable: 0
   isKeyItem: 1
@@ -33,5 +34,6 @@ MonoBehaviour:
   grimoireCutImage: {fileID: 0}
   ofeliaNote: "Me gui\xF1a cuando no lo miro. Estoy casi segura."
   processedNote: 
-  harvestNote: Se lo compro al gato de la casa por 100 monedas de oro.
+  harvestNote: "No crece en este bosque, solo se puede obtener mediante intercambio
+    m\xE1gico pagando 100 monedas a Dadelin."
   harvestImage: {fileID: 0}
