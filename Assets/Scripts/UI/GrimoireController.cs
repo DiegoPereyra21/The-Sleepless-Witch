@@ -70,6 +70,7 @@ public class GrimoireController : MonoBehaviour
     private int ingredientsSpread;
     private int potionsSpread;
     private int notesSpread;
+    private const bool showNotes = false;
     private int currentSpread;
     private bool isOpen;
 
@@ -100,6 +101,8 @@ public class GrimoireController : MonoBehaviour
         ingredientsTab = root.Q<Button>("IngredientsTab");
         potionsTab = root.Q<Button>("PotionsTab");
         notesTab = root.Q<Button>("NotesTab");
+        if (notesTab != null)
+            notesTab.style.display = DisplayStyle.None;
 
         nextButton?.RegisterCallback<ClickEvent>(OnNextClicked);
         previousButton?.RegisterCallback<ClickEvent>(OnPreviousClicked);
@@ -299,8 +302,9 @@ public class GrimoireController : MonoBehaviour
         }
         PadToSpread();
 
+        // Las notas están ocultas por ahora: no se arman sus hojas.
         notesSpread = SpreadOf(pages.Count);
-        if (notesTemplate != null)
+        if (showNotes && notesTemplate != null)
         {
             int noteCount = notesTemplate.Instantiate().Query<VisualElement>("NotesPage").ToList().Count;
             for (int i = 0; i < noteCount; i++)

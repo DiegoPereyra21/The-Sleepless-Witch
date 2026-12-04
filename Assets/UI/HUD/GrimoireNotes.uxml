@@ -24,11 +24,5 @@
             <ui:Label text="Lo más importante" class="notes-subtitle"/>
             <ui:Label text="El gato me vende el Ojo de Leprechaun por 100 monedas. Con él preparo la Poción del Sueño Pesado y por fin duermo de verdad. Tengo hasta el quinto día: el último ya no hay pedidos, solo tiempo para la poción." class="notes-text notes-highlight"/>
         </ui:VisualElement>
-        <ui:VisualElement name="NotesPage" class="notes-page">
-            <ui:Label text="Boceto del bosque" class="notes-title"/>
-            <ui:VisualElement name="NotesMap" class="notes-map"/>
-            <ui:Label text="Esta zona del bosque no es demasiado extensa, así que no hay mucho que dibujar (por ahora). Solo no vayas por el camino de la cruz roja: ese sendero va hacia el pueblo. La gente nos compra pociones, pero es mejor mantener distancia." class="notes-text"/>
-            <ui:Label text="Igualmente puse un hechizo de barrera por si lo olvidás ♥" class="notes-text notes-intro"/>
-        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
