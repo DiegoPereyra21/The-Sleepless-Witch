@@ -139,3 +139,24 @@
     color: rgb(91, 64, 52);
     font-size: 14px;
 }
+
+.close-button {
+    position: absolute;
+    top: 2.5%;
+    right: 3%;
+    padding: 5px 22px;
+    font-size: 24px;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Alegreya,Jim_Nightshade,Noto_Serif/Alegreya/static/Alegreya-Regular.ttf?fileID=12800000&guid=949d24c53b475394db78c3a8f5b3a66b&type=3#Alegreya-Regular");
+    -unity-font-style: bold;
+    color: rgb(52, 30, 20);
+    background-color: rgb(244, 230, 202);
+    background-image: none;
+    border-width: 3px;
+    border-color: rgb(168, 104, 52);
+    border-radius: 18px;
+}
+
+.close-button:hover {
+    background-color: rgb(255, 242, 214);
+    border-color: rgb(200, 130, 70);
+}

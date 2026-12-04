@@ -24,5 +24,6 @@
             <ui:Button name="PotionsTab" text="Pociones" class="quick-tab potions-tab"/>
             <ui:Button name="NotesTab" text="Notas" class="quick-tab notes-tab" style="display: none;"/>
         </ui:VisualElement>
+        <ui:Button name="CloseButton" text="Cerrar  ·  K / Esc" class="close-button"/>
     </ui:VisualElement>
 </ui:UXML>

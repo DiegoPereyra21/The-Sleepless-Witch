@@ -8,6 +8,8 @@ public class SleepPotionBox : TriggerInteractable
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private BasketDisplay basketDisplay;
 
+    private static string Seller => GameText.Pick("El gato", "The cat");
+
     public int Cost => potionCost;
 
     public override string Prompt => Localized("Comerciar", "Trade");
@@ -23,7 +25,7 @@ public class SleepPotionBox : TriggerInteractable
         if (progress.Money < potionCost)
         {
             int missing = potionCost - progress.Money;
-            DialogueUI.Instance.ShowMessage("Ofelia", $"Todavía te faltan {missing} monedas, no te lo daré gratis.");
+            DialogueUI.Instance.ShowMessage(Seller, $"Todavía te faltan {missing} monedas, no te lo daré gratis.");
             return;
         }
 
@@ -31,7 +33,7 @@ public class SleepPotionBox : TriggerInteractable
 
         if (!inventory.TryAdd(sleepIngredient))
         {
-            DialogueUI.Instance.ShowMessage("Ofelia", "No te puedo dar el ojo, tenés el canasto lleno.");
+            DialogueUI.Instance.ShowMessage(Seller, "No te puedo dar el ojo, tenés el canasto lleno.");
             return;
         }
 
@@ -49,6 +51,6 @@ public class SleepPotionBox : TriggerInteractable
             quests.Save();
         }
 
-        DialogueUI.Instance.ShowMessage("Ofelia", "Tomá el ingrediente especial y creá la poción del sueño pesado con él.");
+        DialogueUI.Instance.ShowMessage(Seller, "Tomá el ingrediente especial y creá la poción del sueño pesado con él.");
     }
 }

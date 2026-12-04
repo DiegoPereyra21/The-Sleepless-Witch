@@ -52,6 +52,8 @@ public class GrimoireController : MonoBehaviour
     [SerializeField] private Sprite missingHarvestImage;
     [SerializeField] private Sprite missingPotionImage;
 
+    private Button closeButton;
+
     public static GrimoireController Instance { get; private set; }
     public static bool IsOpen => Instance != null && Instance.isOpen;
 
@@ -104,6 +106,12 @@ public class GrimoireController : MonoBehaviour
         ingredientsTab = root.Q<Button>("IngredientsTab");
         potionsTab = root.Q<Button>("PotionsTab");
         notesTab = root.Q<Button>("NotesTab");
+        closeButton = root.Q<Button>("CloseButton");
+        if (closeButton != null)
+        {
+            closeButton.text = GameText.Pick("Cerrar  ·  K / Esc", "Close  ·  K / Esc");
+            closeButton.clicked += CloseBook;
+        }
         if (notesTab != null)
             notesTab.style.display = DisplayStyle.None;
 
@@ -149,6 +157,7 @@ public class GrimoireController : MonoBehaviour
         ingredientsTab?.UnregisterCallback<ClickEvent>(OnIngredientsClicked);
         potionsTab?.UnregisterCallback<ClickEvent>(OnPotionsClicked);
         notesTab?.UnregisterCallback<ClickEvent>(OnNotesClicked);
+        if (closeButton != null) closeButton.clicked -= CloseBook;
         leftContent?.UnregisterCallback<GeometryChangedEvent>(OnPageGeometryChanged);
         rightContent?.UnregisterCallback<GeometryChangedEvent>(OnPageGeometryChanged);
 
@@ -551,11 +560,10 @@ public class GrimoireController : MonoBehaviour
         if (ingredient.Amount > 1)
         {
             Label amount = CreateText("x" + ingredient.Amount);
-            amount.style.position = Position.Absolute;
-            amount.style.right = 4;
-            amount.style.bottom = 0;
+            amount.pickingMode = PickingMode.Ignore;
             amount.style.unityFontStyleAndWeight = FontStyle.Bold;
-            icon.Add(amount);
+            amount.style.unityTextAlign = TextAnchor.MiddleCenter;
+            cell.Add(amount);
             slot.amount = amount;
         }
 
@@ -601,7 +609,12 @@ public class GrimoireController : MonoBehaviour
             }
         }
 
-        float size = Mathf.Clamp(best - 12f, 40f, 190f);
+        // La cantidad va debajo del dibujo: se le reserva su alto para que no se corte
+        bool anyAmount = slots.Exists(slot => slot.amount != null);
+        float amountSize = Mathf.Max(textSize, 20f);
+        float amountHeight = anyAmount ? amountSize * 1.4f : 0f;
+
+        float size = Mathf.Clamp(best - 12f - amountHeight, 40f, 190f);
         foreach (RecipeSlot slot in slots)
         {
             slot.cell.style.width = Length.Percent(100f / columns);
@@ -610,7 +623,10 @@ public class GrimoireController : MonoBehaviour
             slot.icon.style.height = size;
 
             if (slot.amount != null)
-                slot.amount.style.fontSize = Mathf.Max(textSize, size * 0.3f);
+            {
+                slot.amount.style.fontSize = amountSize;
+                slot.amount.style.height = amountHeight;
+            }
 
             if (slot.process != null)
             {
