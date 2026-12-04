@@ -88,6 +88,8 @@ public class TutorialManager : MonoBehaviour
     private string lastTipText;
     private float lastMessageTime;
     private Transform guideTarget;
+    private TutorialZone tipZone; // zona cuyo aviso está en pantalla
+    private int lastMissingUnits = -1;
 
     private int TotalRounds => roundQuests != null && roundQuests.Length > 0 ? roundQuests.Length : 1;
 
@@ -192,14 +194,14 @@ public class TutorialManager : MonoBehaviour
     private string PendingTaskMessage()
     {
         if (HomeStorage.Instance.PotionToPack != null)
-            return "Empaquetá la poción antes de acostarte.";
+            return "Empaquetá la poción antes de intentar descansar.";
 
         if (QuestRequirements.GetUncoveredQuests(questManager).Count > 0)
             return shortfall.Count > 0
-                ? "Te faltan ingredientes: salí a buscarlos antes de acostarte."
-                : "Prepará la poción antes de acostarte.";
+                ? "Te faltan ingredientes: salí a buscarlos antes de intentar descansar."
+                : "Prepará la poción antes de intentar descansar.";
 
-        return "Dejá el paquete en el buzón antes de acostarte.";
+        return "Dejá el paquete en el buzón antes de intentar descansar.";
     }
 
     // ---------------------------------------------------------------- Lo que falta para el pedido
@@ -240,6 +242,7 @@ public class TutorialManager : MonoBehaviour
         currentStep = Step.CollectItems;
         collectedMessageShown = false;
         shortfallTicks = 0;
+        lastMissingUnits = -1;
         lastCraftingHint = null;
         regressed = true;
 
@@ -268,6 +271,7 @@ public class TutorialManager : MonoBehaviour
         if (downstairs != null) downstairs.OnUsed += HandleWentDownstairs;
         if (doorExit != null) doorExit.OnUsed += HandleWentOutside;
         if (questManager != null) questManager.OnQuestsChanged += HandleQuestsChanged;
+        if (inventory != null) inventory.OnInventoryChanged += HandleInventoryChanged;
         if (basketDisplay != null) basketDisplay.OnOpened += HandleInventoryOpened;
         if (basketDisplay != null) basketDisplay.OnClosed += HandleInventoryClosed;
 
@@ -283,6 +287,7 @@ public class TutorialManager : MonoBehaviour
         if (downstairs != null) downstairs.OnUsed -= HandleWentDownstairs;
         if (doorExit != null) doorExit.OnUsed -= HandleWentOutside;
         if (questManager != null) questManager.OnQuestsChanged -= HandleQuestsChanged;
+        if (inventory != null) inventory.OnInventoryChanged -= HandleInventoryChanged;
         if (basketDisplay != null) basketDisplay.OnOpened -= HandleInventoryOpened;
         if (basketDisplay != null) basketDisplay.OnClosed -= HandleInventoryClosed;
 
@@ -337,6 +342,7 @@ public class TutorialManager : MonoBehaviour
 
         currentStep = Step.CollectItems;
         collectedMessageShown = false;
+        lastMissingUnits = -1;
 
         if (round == 1)
         {
@@ -356,6 +362,41 @@ public class TutorialManager : MonoBehaviour
 
         if (playerCollector != null) playerCollector.CollectionBlocked = false;
         if (doorInteraction != null) doorInteraction.EntryBlocked = false;
+    }
+
+    // Al juntar o tirar algo, el paso, el aviso de la zona y la guía se ponen al día en el momento
+    private void HandleInventoryChanged()
+    {
+        if (currentStep != Step.CollectItems)
+        {
+            lastMissingUnits = -1;
+            return;
+        }
+
+        RefreshShortfall();
+        int missingUnits = 0;
+        foreach (QuestRequirements.Shortfall entry in shortfall)
+            missingUnits += Mathf.Max(1, entry.Missing);
+
+        bool gotOne = lastMissingUnits >= 0 && missingUnits < lastMissingUnits;
+        lastMissingUnits = missingUnits;
+
+        if (gotOne && shortfall.Count > 0 && inventoryClosedMessageShown)
+        {
+            Show("Te falta " + MissingNames() + ". Seguí la flecha.");
+            TutorialUI.Instance.PulseColor(TutorialUI.GoodColor);
+        }
+
+        if (tipZone != null && tipUntil > 0f)
+        {
+            TutorialZone zone = tipZone;
+            string here = MissingHere(zone);
+            ShowTip(zone.ZoneName, zone.Tip + (here.Length > 0 ? here : " Ya juntaste lo de esta zona."),
+                Mathf.Max(2f, tipUntil - Time.unscaledTime));
+            tipZone = zone;
+        }
+
+        guideTimer = 0f;
     }
 
     private void HandleInventoryOpened()
@@ -490,6 +531,7 @@ public class TutorialManager : MonoBehaviour
         highlighter.Clear();
         TutorialUI.Instance.Hide();
         TutorialModeFlag.IsActive = false;
+        GameSettings.TutorialCompleted = true;
         Time.timeScale = 1f;
 
         LoadingScreen.Load(mainMenuSceneName);
@@ -505,6 +547,7 @@ public class TutorialManager : MonoBehaviour
     // Aviso de una zona o pista: sale como Tip en el cartelito del pedido, a la izquierda, y el objetivo sigue a la vista
     private void ShowTip(string title, string text, float seconds)
     {
+        tipZone = null;
         tipUntil = Time.unscaledTime + seconds;
         lastMessageTime = Time.unscaledTime;
         lastTipTitle = title;
@@ -533,6 +576,7 @@ public class TutorialManager : MonoBehaviour
         if (tipUntil > 0f && now >= tipUntil)
         {
             tipUntil = 0f;
+            tipZone = null;
             TutorialUI.Instance.HideTip();
             return;
         }
@@ -669,6 +713,7 @@ public class TutorialManager : MonoBehaviour
 
             zone.Visited = true;
             ShowTip(zone.ZoneName, zone.Tip + MissingHere(zone), zoneTipDuration);
+            tipZone = zone;
             return;
         }
     }

@@ -27,6 +27,18 @@ public static class GameSettings
         "GeneralVolume", "MenuVolume", "MusicVolume", "SFXVolume", "AmbientVolume"
     };
     private const string LanguageKey = "Language";
+    private const string TutorialCompletedKey = "TutorialCompleted";
+
+    // Una vez terminado el tutorial no se vuelve a ofrecer, ni siquiera con una partida nueva
+    public static bool TutorialCompleted
+    {
+        get => PlayerPrefs.GetInt(TutorialCompletedKey, 0) == 1;
+        set
+        {
+            PlayerPrefs.SetInt(TutorialCompletedKey, value ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+    }
 
     public static event Action Changed;
 
@@ -92,6 +104,7 @@ public static class GameSettings
             if (PlayerPrefs.HasKey(FloatKeys[i])) floats[i] = PlayerPrefs.GetFloat(FloatKeys[i]);
 
         string language = PlayerPrefs.GetString(LanguageKey, null);
+        bool tutorialCompleted = TutorialCompleted;
 
         PlayerPrefs.DeleteAll();
 
@@ -99,6 +112,7 @@ public static class GameSettings
             if (floats[i].HasValue) PlayerPrefs.SetFloat(FloatKeys[i], floats[i].Value);
 
         if (!string.IsNullOrEmpty(language)) PlayerPrefs.SetString(LanguageKey, language);
+        if (tutorialCompleted) PlayerPrefs.SetInt(TutorialCompletedKey, 1);
 
         PlayerPrefs.Save();
     }

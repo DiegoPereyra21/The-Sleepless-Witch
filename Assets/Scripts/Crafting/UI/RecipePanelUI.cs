@@ -195,17 +195,6 @@ public class RecipePanelUI : MonoBehaviour, ICraftingPart
         row.Q<Label>("RowMark").text = mark;
         row.Q<Label>("RowText").text = text;
 
-        Sprite icon = key.Item != null ? key.Item.GetIcon(key.State) ?? key.Item.GetIcon(ItemState.Raw) : null;
-        if (icon != null)
-        {
-            Image image = new Image { sprite = icon, scaleMode = ScaleMode.ScaleToFit };
-            image.style.width = 28;
-            image.style.height = 28;
-            image.style.flexShrink = 0;
-            image.style.marginRight = 6;
-            row.Insert(1, image);
-        }
-
         rows.Add(row);
     }
 }

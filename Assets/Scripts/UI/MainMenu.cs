@@ -183,6 +183,13 @@ public class MainMenu : MonoBehaviour
     {
         if (!GameProgressManager.HasSaveData)
         {
+            // Quien ya terminó el tutorial no vuelve a verlo ofrecido
+            if (GameSettings.TutorialCompleted)
+            {
+                StartNewGame();
+                return;
+            }
+
             content.style.display = DisplayStyle.None;
             askTutorialPanel.style.display = DisplayStyle.Flex;
             return;

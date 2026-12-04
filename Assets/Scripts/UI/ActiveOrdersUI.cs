@@ -187,7 +187,7 @@ public class ActiveOrdersUI : MonoBehaviour
         // La descripción de la misión reemplaza al estado; lo entregado sigue avisando que la paga llega al dormir
         string status;
         if (delivered)
-            status = GameText.Pick("Entregado: la paga llega al dormir", "Delivered: payment arrives when you sleep");
+            status = GameText.Pick("Entregado: la paga llega al intentar descansar", "Delivered: payment arrives when you try to rest");
         else if (quest.HasSummary)
             status = quest.Summary;
         else if (QuestRequirements.GetUncoveredQuests(questManager).Contains(quest))

@@ -18,7 +18,7 @@ public class BedInteraction : TriggerInteractable
         prompt = gameObject.AddComponent<SleepPrompt>();
     }
 
-    public override string Prompt => ending ? null : Localized("Acostarse", "Go to bed");
+    public override string Prompt => ending ? null : Localized("Intentar descansar", "Try to rest");
 
     // De día se duerme directo. De noche se avisa, porque es cuando se juntan ingredientes
     public override void Interact(PlayerInteractor player)
@@ -32,8 +32,8 @@ public class BedInteraction : TriggerInteractable
         }
 
         prompt.Ask(Localized(
-            "Todavía puedes aprovechar la noche para juntar ingredientes.\n¿Quieres ir a dormir igual?",
-            "You can still use the night to gather ingredients.\nDo you want to go to sleep anyway?"),
+            "Todavía puedes aprovechar la noche para juntar ingredientes.\n¿Quieres intentar descansar igual?",
+            "You can still use the night to gather ingredients.\nDo you want to try to rest anyway?"),
             accepted => { if (accepted) Sleep(player); });
     }
 

@@ -795,6 +795,9 @@ GameObject:
   - component: {fileID: 2625775212727611687}
   - component: {fileID: 3257346155795494893}
   - component: {fileID: 3420557705813029213}
+  - component: {fileID: 5422584779674494188}
+  - component: {fileID: 7701994371958618415}
+  - component: {fileID: 5047195701232645846}
   m_Layer: 0
   m_Name: Ropero
   m_TagString: Untagged
@@ -895,6 +898,58 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &5422584779674494188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 211143344648006315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24a02ce7e0751584f9df445e3740e21d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityURP.Outline::UnityURP.Outline.OutlineRenderer
+  _outlineMaterial: {fileID: 11400000, guid: 412e063c445e6f344a2a89a103547f7a, type: 2}
+  _outlineRenderers:
+  - {fileID: 3420557705813029213}
+--- !u!114 &7701994371958618415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 211143344648006315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fa61338ba781ad4492280de55501980, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableOutline
+  outlineRenderer: {fileID: 5422584779674494188}
+--- !u!114 &5047195701232645846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 211143344648006315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c48d0e3b5557114aa3ecc24d4f650d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HouseObjectInteraction
+  outline: {fileID: 7701994371958618415}
+  lookRadius: 0
+  lookOffset: {x: 0, y: 0, z: 0}
+  lookMargin: 0
+  speakerName: Ofelia
+  promptEs: Mirar el placar
+  promptEn: Look at the wardrobe
+  messageEs: "A\xFAn tengo que comprarme m\xE1s ropa."
+  messageEn: I still need to buy more clothes.
+  messageDuration: 3
+  opensGrimoire: 0
+  interactRadius: 2.5
 --- !u!1 &370280460735777580
 GameObject:
   m_ObjectHideFlags: 0
@@ -7595,6 +7650,9 @@ GameObject:
   - component: {fileID: 4945636015017444112}
   - component: {fileID: 6785102344129905622}
   - component: {fileID: 6706742933516750171}
+  - component: {fileID: 4476287608234598128}
+  - component: {fileID: 2177347086311622581}
+  - component: {fileID: 6431046247476741748}
   m_Layer: 0
   m_Name: Silla
   m_TagString: Untagged
@@ -7678,6 +7736,58 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4476287608234598128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816440519014984522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24a02ce7e0751584f9df445e3740e21d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityURP.Outline::UnityURP.Outline.OutlineRenderer
+  _outlineMaterial: {fileID: 11400000, guid: 412e063c445e6f344a2a89a103547f7a, type: 2}
+  _outlineRenderers:
+  - {fileID: 6706742933516750171}
+--- !u!114 &2177347086311622581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816440519014984522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fa61338ba781ad4492280de55501980, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableOutline
+  outlineRenderer: {fileID: 4476287608234598128}
+--- !u!114 &6431046247476741748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816440519014984522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c48d0e3b5557114aa3ecc24d4f650d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HouseObjectInteraction
+  outline: {fileID: 2177347086311622581}
+  lookRadius: 0
+  lookOffset: {x: 0, y: 0, z: 0}
+  lookMargin: 0
+  speakerName: Ofelia
+  promptEs: Mirar la silla
+  promptEn: Look at the chair
+  messageEs: "Si me siento, quiz\xE1s no me levanto m\xE1s."
+  messageEn: If I sit down, I might never get up.
+  messageDuration: 3
+  opensGrimoire: 0
+  interactRadius: 2.5
 --- !u!1 &4849868637257913205
 GameObject:
   m_ObjectHideFlags: 0
@@ -15118,6 +15228,9 @@ GameObject:
   - component: {fileID: 3746154111502044494}
   - component: {fileID: 6540035779030717393}
   - component: {fileID: 2901691882755834271}
+  - component: {fileID: 1764891872668285742}
+  - component: {fileID: 3159338210569172610}
+  - component: {fileID: 9178938375950312347}
   m_Layer: 0
   m_Name: Escritorio
   m_TagString: Untagged
@@ -15215,6 +15328,58 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1764891872668285742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8801205657797829694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24a02ce7e0751584f9df445e3740e21d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityURP.Outline::UnityURP.Outline.OutlineRenderer
+  _outlineMaterial: {fileID: 11400000, guid: 412e063c445e6f344a2a89a103547f7a, type: 2}
+  _outlineRenderers:
+  - {fileID: 2901691882755834271}
+--- !u!114 &3159338210569172610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8801205657797829694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fa61338ba781ad4492280de55501980, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableOutline
+  outlineRenderer: {fileID: 1764891872668285742}
+--- !u!114 &9178938375950312347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8801205657797829694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c48d0e3b5557114aa3ecc24d4f650d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HouseObjectInteraction
+  outline: {fileID: 3159338210569172610}
+  lookRadius: 0
+  lookOffset: {x: 0, y: 0, z: 0}
+  lookMargin: 0
+  speakerName: Ofelia
+  promptEs: Mirar el escritorio
+  promptEn: Look at the desk
+  messageEs: No tengo nada que escribir por ahora.
+  messageEn: I have nothing to write for now.
+  messageDuration: 3
+  opensGrimoire: 0
+  interactRadius: 2.5
 --- !u!1 &8946614719199660839
 GameObject:
   m_ObjectHideFlags: 0
@@ -19692,8 +19857,80 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5e079b4b65ae0e64aba18731e0836cb6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1083816014182988055}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5e079b4b65ae0e64aba18731e0836cb6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 831356959822914467}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5e079b4b65ae0e64aba18731e0836cb6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6015352981314163155}
   m_SourcePrefab: {fileID: 100100000, guid: 5e079b4b65ae0e64aba18731e0836cb6, type: 3}
+--- !u!23 &3373961618216702891 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5e079b4b65ae0e64aba18731e0836cb6, type: 3}
+  m_PrefabInstance: {fileID: 4112681010900586287}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3878237301074326142 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 5e079b4b65ae0e64aba18731e0836cb6, type: 3}
+  m_PrefabInstance: {fileID: 4112681010900586287}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1083816014182988055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3878237301074326142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24a02ce7e0751584f9df445e3740e21d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityURP.Outline::UnityURP.Outline.OutlineRenderer
+  _outlineMaterial: {fileID: 11400000, guid: 412e063c445e6f344a2a89a103547f7a, type: 2}
+  _outlineRenderers:
+  - {fileID: 3373961618216702891}
+  - {fileID: 8959165052814476619}
+--- !u!114 &831356959822914467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3878237301074326142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fa61338ba781ad4492280de55501980, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableOutline
+  outlineRenderer: {fileID: 1083816014182988055}
+--- !u!114 &6015352981314163155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3878237301074326142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c48d0e3b5557114aa3ecc24d4f650d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HouseObjectInteraction
+  outline: {fileID: 831356959822914467}
+  lookRadius: 0
+  lookOffset: {x: 0, y: 0, z: 0}
+  lookMargin: 0
+  speakerName: Ofelia
+  promptEs: Abrir el grimorio
+  promptEn: Open the grimoire
+  messageEs: 
+  messageEn: 
+  messageDuration: 3
+  opensGrimoire: 1
+  interactRadius: 2.5
 --- !u!4 &4510800241368508612 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5e079b4b65ae0e64aba18731e0836cb6, type: 3}
@@ -22279,6 +22516,11 @@ PrefabInstance:
 --- !u!4 &7790794119668186660 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1f7f8647301fa4447b6419e43d2b09da, type: 3}
+  m_PrefabInstance: {fileID: 7752045726116043215}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8959165052814476619 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 1f7f8647301fa4447b6419e43d2b09da, type: 3}
   m_PrefabInstance: {fileID: 7752045726116043215}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7757136464228312802

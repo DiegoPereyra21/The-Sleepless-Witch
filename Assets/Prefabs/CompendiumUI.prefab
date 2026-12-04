@@ -82,8 +82,8 @@ MonoBehaviour:
   recipeCauldron: {fileID: 21300000, guid: 15c9389c081f42048a151fb3bda5af2b, type: 3}
   grindIcon: {fileID: 21300000, guid: acf5c6e3a157aa9419308fb29d5621e5, type: 3}
   cutIcon: {fileID: 21300000, guid: c8dc5520e0fcad341951623db1099310, type: 3}
-  ingredientsTabImage: {fileID: 0}
-  potionsTabImage: {fileID: 0}
+  ingredientsTabImage: {fileID: 5695924411393404771, guid: 4178d437c525d8943b40fe2a1e1fa8a7, type: 3}
+  potionsTabImage: {fileID: 7476441958173166104, guid: 36a1b34b04c27354ab715ab3bdc1c317, type: 3}
   notesTabImage: {fileID: 0}
   missingIngredientImage: {fileID: 21300000, guid: ec547f5ac4919b549947c4493525c3bb, type: 3}
   missingCutImage: {fileID: 21300000, guid: 6967d8098e34bfc4e9e0f28238ed39c1, type: 3}

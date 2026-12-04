@@ -9,12 +9,13 @@
 
 .recipe {
     position: absolute;
-    right: 20px;
-    top: 20px;
-    width: 340px;
-    padding: 10px 14px 12px 14px;
-    background-color: rgba(28, 12, 38, 0.93);
-    border-radius: 18px;
+    right: 12px;
+    top: 12px;
+    width: 280px;
+    max-width: 34%;
+    padding: 6px 10px 8px 10px;
+    background-color: rgba(28, 12, 38, 0.8);
+    border-radius: 14px;
 }
 
 .recipe__bar {
@@ -48,9 +49,9 @@
 }
 
 .recipe__title {
-    margin-top: 4px;
-    margin-bottom: 6px;
-    font-size: 27px;
+    margin-top: 2px;
+    margin-bottom: 4px;
+    font-size: 22px;
     color: rgb(255, 214, 74);
     white-space: normal;
     -unity-text-align: middle-center;
@@ -63,15 +64,15 @@
 }
 
 .row__mark {
-    width: 32px;
-    font-size: 20px;
+    width: 28px;
+    font-size: 16px;
     color: rgb(255, 255, 255);
 }
 
 .row__text {
     flex-grow: 1;
     flex-shrink: 1;
-    font-size: 20px;
+    font-size: 16px;
     white-space: normal;
     color: rgb(255, 255, 255);
 }

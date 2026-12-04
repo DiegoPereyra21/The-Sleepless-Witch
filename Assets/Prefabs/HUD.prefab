@@ -127,7 +127,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DayWarningNotifier
   speakerName: Ofelia
   message: "Ya amaneci\xF3: lo del bosque se marchit\xF3 hasta la pr\xF3xima noche.
-    Cuando quiera puedo ir a dormir."
+    Cuando quiera puedo intentar descansar."
   displayDuration: 4
 --- !u!114 &7305118264902255303
 MonoBehaviour:
