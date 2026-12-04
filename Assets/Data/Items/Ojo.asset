@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: ojo
   displayName: Ojo
-  description: Se recolectan de las flores de ojo que crecen en el pantano.
-  harvestDescription: 
+  description: "Un ojo de origen vegetal crece como fruto en plantas  que a\xFAn
+    parpadea se usa en pociones de ilusi\xF3n que afectan la vision de otros."
+  harvestDescription: Se recolectan de las flores de ojo que crecen en el pantano.
   table: 1
   processable: 0
   isKeyItem: 0

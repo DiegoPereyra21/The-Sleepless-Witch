@@ -17,8 +17,7 @@ MonoBehaviour:
   description: "Peque\xF1as bayas de un rojo intenso que crecen en racimos. Su piel
     brillante esconde una pulpa jugosa de sabor agridulce, apreciada tanto por su
     frescura como por sus m\xFAltiples usos en la cocina y la preparaci\xF3n de brebajes."
-  harvestDescription: "Se recolectan de los peque\xF1os arbustos que pueblan el bosque,
-    practicamente estan por todos lados."
+  harvestDescription: 
   table: 1
   processable: 1
   isKeyItem: 0
@@ -36,5 +35,6 @@ MonoBehaviour:
   grimoireCutImage: {fileID: 0}
   ofeliaNote: Al cortarla salpica todo. El delantal ya es violeta.
   processedNote: 
-  harvestNote: 
+  harvestNote: "Se recolectan de los peque\xF1os arbustos que pueblan el bosque,
+    practicamente estan por todos lados."
   harvestImage: {fileID: 21300000, guid: 61e4f927c0ae1444fa9ffe90d0444743, type: 3}

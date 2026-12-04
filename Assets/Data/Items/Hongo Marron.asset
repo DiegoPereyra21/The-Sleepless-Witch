@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: hongo_marron
   displayName: "Hongo Marr\xF3n"
-  description: Crecen en casi todo el bosque, lejos del agua y de los muertos.
-  harvestDescription: 
+  description: "Un hongo marr\xF3n que en dosis demasiado grandes act\xFAa como veneno,
+    pudiendo causar, malestar, ceguera e incluso la muerte.  Manejar con cuidado."
+  harvestDescription: Crecen en casi todo el bosque, lejos del agua y de los muertos.
   table: 0
   processable: 1
   isKeyItem: 0

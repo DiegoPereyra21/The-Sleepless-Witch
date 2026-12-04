@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: hongo_rojo
   displayName: Hongo Rojo
-  description: Crecen en medio del bosque, pero no cerca del agua ni de los muertos.
-  harvestDescription: 
+  description: "Un hongo rojo con un color intenso y se usa para neutralizar ac\xEDdos."
+  harvestDescription: Crecen en medio del bosque, pero no cerca del agua ni de los
+    muertos.
   table: 0
   processable: 1
   isKeyItem: 0

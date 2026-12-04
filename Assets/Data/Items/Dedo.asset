@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: dedo
   displayName: Dedo
-  description: "Se consigue excavando las tumbas del cementerio. Raros de localizar,
-    pero f\xE1ciles de mantener."
+  description: "Un pulgar humano que aun est\xE1 sangrando, robado de una tumba se
+    usa como catalizador para pociones. Quiz\xE1 haya que tirar un poco fuerte para
+    sacar d\xEDgitos, pero no lo necesitan en este momento."
   harvestDescription: 
   table: 1
   processable: 0
@@ -34,5 +35,6 @@ MonoBehaviour:
   grimoireCutImage: {fileID: 0}
   ofeliaNote: Los guardo en un frasco aparte. No confundir con las galletitas.
   processedNote: 
-  harvestNote: Se excavan en las tumbas del cementerio. Cada noche vuelve a haber.
+  harvestNote: 'Se pueden encontrar en el cementerio que limita con el bosque al
+    Noreste de la casa, en tumbas humanas. '
   harvestImage: {fileID: 21300000, guid: 616b97cda919ea249b67473673193290, type: 3}
