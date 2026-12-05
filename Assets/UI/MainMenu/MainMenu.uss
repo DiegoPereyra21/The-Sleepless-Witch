@@ -132,6 +132,38 @@
     margin-bottom: 40px;
 }
 
+.credits-corner-button {
+    position: absolute;
+    right: 50px;
+    bottom: 40px;
+    width: 280px;
+    height: 80px;
+    margin: 0;
+    font-size: 48px;
+}
+
+.credits-panel {
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    translate: 0 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    border-width: 0;
+    padding: 24px 40px;
+    justify-content: space-between;
+    background-color: rgba(18, 12, 30, 0.96);
+}
+
+.credits-body {
+    flex-grow: 1;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
 .confirm-buttons-row {
     flex-direction: row;
     justify-content: center;

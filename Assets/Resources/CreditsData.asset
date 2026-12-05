@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e782992b991f24599d93bdd59a680f, type: 3}
+  m_Name: CreditsData
+  m_EditorClassIdentifier: Assembly-CSharp::CreditsData
+  portraits:
+  - key: diego
+    sprite: {fileID: 21300000, guid: 1e0472823b744c747ae2406e58db0120, type: 3}
+  - key: furia
+    sprite: {fileID: 21300000, guid: 60ce4fb7502a8ce4b9259a42276ff14f, type: 3}
+  - key: key
+    sprite: {fileID: 21300000, guid: 84439879eb54b214e9f5bf54137f7bd7, type: 3}
+  - key: sebas
+    sprite: {fileID: 21300000, guid: 2caf23916e205054f97778a18da156d8, type: 3}
+  - key: cafecito
+    sprite: {fileID: 21300000, guid: cb98eb254804f6d429a7d6cd53995974, type: 3}
+  - key: crujis
+    sprite: {fileID: 21300000, guid: 71196851e149e8a45abf9c626cbc3f71, type: 3}
+  background: {fileID: 2800000, guid: 93512d09e92e9aa428402b100e14f14b, type: 3}

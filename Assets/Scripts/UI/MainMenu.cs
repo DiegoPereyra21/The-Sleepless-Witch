@@ -40,6 +40,11 @@ public class MainMenu : MonoBehaviour
     private Button askTutorialYesButton;
     private Button askTutorialNoButton;
 
+    private VisualElement creditsPanel;
+    private VisualElement creditsBackground;
+    private Button creditsButton;
+    private Button creditsBackButton;
+
     private VisualElement confirmNewGamePanel;
     private Button confirmNewGameButton;
     private Button cancelNewGameButton;
@@ -119,8 +124,47 @@ public class MainMenu : MonoBehaviour
         if (askTutorialNoButton != null)
             askTutorialNoButton.clicked += AskTutorialNo;
 
+        creditsPanel = root.Q<VisualElement>("CreditsPanel");
+        creditsButton = root.Q<Button>("CreditsButton");
+        creditsBackButton = root.Q<Button>("CreditsBackButton");
+
+        if (creditsButton != null)
+        {
+            creditsButton.text = GameText.Pick("Créditos", "Credits");
+            creditsButton.clicked += OpenCredits;
+        }
+
+        if (creditsBackButton != null)
+        {
+            creditsBackButton.text = GameText.Pick("Volver", "Back");
+            creditsBackButton.clicked += CloseCredits;
+        }
+
+        creditsPanel.style.display = DisplayStyle.None;
         askTutorialPanel.style.display = DisplayStyle.None;
         confirmNewGamePanel.style.display = DisplayStyle.None;
+    }
+
+    private void OpenCredits()
+    {
+        content.style.display = DisplayStyle.None;
+
+        // El fondo es el mismo que el de los créditos de los finales
+        if (creditsBackground != null) creditsBackground.RemoveFromHierarchy();
+        creditsBackground = GameCredits.BuildBackground();
+        creditsPanel.Insert(0, creditsBackground);
+
+        VisualElement body = creditsPanel.Q<VisualElement>("CreditsBody");
+        body.Clear();
+        body.Add(GameCredits.Build(new StyleFontDefinition(creditsBackButton.resolvedStyle.unityFontDefinition)));
+
+        creditsPanel.style.display = DisplayStyle.Flex;
+    }
+
+    private void CloseCredits()
+    {
+        creditsPanel.style.display = DisplayStyle.None;
+        content.style.display = DisplayStyle.Flex;
     }
 
     private void OnDisable()
@@ -158,6 +202,12 @@ public class MainMenu : MonoBehaviour
 
         if (tutorialButton != null)
             tutorialButton.clicked -= StartTutorial;
+
+        if (creditsButton != null)
+            creditsButton.clicked -= OpenCredits;
+
+        if (creditsBackButton != null)
+            creditsBackButton.clicked -= CloseCredits;
 
         if (askTutorialYesButton != null)
             askTutorialYesButton.clicked -= AskTutorialYes;

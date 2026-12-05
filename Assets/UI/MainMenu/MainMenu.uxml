@@ -24,6 +24,9 @@
                     <ui:VisualElement name="Sparkles" picking-mode="Ignore" class="sparkles" style="flex-grow: 1;"/>
                 </ui:Button>
             </ui:VisualElement>
+            <ui:Button text="Créditos" name="CreditsButton" class="menu-button credits-corner-button">
+                <ui:VisualElement name="Sparkles" picking-mode="Ignore" class="sparkles" style="flex-grow: 1;"/>
+            </ui:Button>
         </ui:VisualElement>
         <ui:Instance template="OptionsPanel" name="OptionsPanel" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: none;"/>
         <ui:VisualElement name="ConfirmNewGamePanel" focusable="false" class="confirm-panel" style="display: none;">
@@ -36,6 +39,12 @@
                     <ui:VisualElement name="Sparkles" picking-mode="Ignore" class="sparkles" style="flex-grow: 1;"/>
                 </ui:Button>
             </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="CreditsPanel" focusable="false" class="confirm-panel credits-panel" style="display: none;">
+            <ui:VisualElement name="CreditsBody" class="credits-body"/>
+            <ui:Button text="Volver" name="CreditsBackButton" class="menu-button confirm-button">
+                <ui:VisualElement name="Sparkles" picking-mode="Ignore" class="sparkles" style="flex-grow: 1;"/>
+            </ui:Button>
         </ui:VisualElement>
         <ui:VisualElement name="AskTutorialPanel" focusable="false" class="confirm-panel" style="display: none;">
             <ui:Label text="¿Querés hacer el tutorial antes de empezar?" name="AskTutorialLabel" class="confirm-label"/>

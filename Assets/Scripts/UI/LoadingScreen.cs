@@ -78,7 +78,7 @@ public class LoadingScreen : MonoBehaviour
     private void Update()
     {
         if (icon != null)
-            icon.Rotate(0f, 0f, -SpinSpeed * Mathf.Min(Time.unscaledDeltaTime, 0.033f));
+            icon.Rotate(0f, 0f, SpinSpeed * Mathf.Min(Time.unscaledDeltaTime, 0.033f));
     }
 
     private IEnumerator LoadRoutine(string sceneName)
