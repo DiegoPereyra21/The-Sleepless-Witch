@@ -145,6 +145,15 @@ public class IntroSequence : MonoBehaviour
             {
                 timer -= secondsPerChar;
                 shown++;
+
+                // Las etiquetas de color no se escriben de a letra: se saltan enteras
+                while (shown < fullText.Length && fullText[shown - 1] == '<')
+                {
+                    int close = fullText.IndexOf('>', shown);
+                    if (close < 0) break;
+                    shown = close + 1;
+                }
+
                 textLabel.text = fullText.Substring(0, shown);
             }
 

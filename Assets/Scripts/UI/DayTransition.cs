@@ -212,22 +212,22 @@ public class DayTransition : MonoBehaviour
         if (day >= total)
         {
             return GameText.Pick(
-                "Si Ofelia no prepara la poción hoy, su cuerpo colapsará\n\ny cambiará lo que es para siempre.",
-                "If Ofelia doesn't prepare the potion today, her body will collapse\n\nand change what she is forever.");
+                $"Si Ofelia no prepara la {Hl("poción")} hoy, su cuerpo {Hl("colapsará")} y cambiará como es para siempre.",
+                $"If Ofelia doesn't prepare the {Hl("potion")} today, her body will {Hl("collapse")} and change what she is forever.");
         }
 
         if (day == 2)
         {
             return GameText.Pick(
-                "Ofelia se despertó aún más cansada que antes.\n\n" + (missing > 0 ? $"Necesita conseguir {missing} monedas para pagarme." : "Ya tiene el oro para pagarme."),
-                "Ofelia woke up even more tired than before.\n\n" + (missing > 0 ? $"She needs to get {missing} more coins to pay me." : "She already has the gold to pay me."));
+                "Ofelia se despertó aun más cansada que antes.\n\n" + (missing > 0 ? $"Necesita conseguir {Hl(missing + " monedas")} para pagar el {Hl("Ojo de Leprechaun")}." : $"Ya tiene el oro para pagar el {Hl("Ojo de Leprechaun")}."),
+                "Ofelia woke up even more tired than before.\n\n" + (missing > 0 ? $"She needs to get {Hl(missing + " more coins")} to pay for the {Hl("Leprechaun's Eye")}." : $"She already has the gold to pay for the {Hl("Leprechaun's Eye")}."));
         }
 
         if (day == total - 1)
         {
             return GameText.Pick(
-                "Ofelia está extremadamente cansada y al borde de la locura.\n\n" + (missing > 0 ? $"Necesita solo {missing} monedas más." : "Ya tiene el oro, solo falta esperar."),
-                "Ofelia is extremely tired and on the edge of madness.\n\n" + (missing > 0 ? $"She only needs {missing} more coins." : "She already has the gold, now she only has to wait."));
+                "Ofelia está extremadamente cansada y al borde de la locura.\n\n" + (missing > 0 ? $"Necesita solo {Hl(missing + " monedas")}." : "Ya tiene el oro, solo falta esperar."),
+                "Ofelia is extremely tired and on the edge of madness.\n\n" + (missing > 0 ? $"She only needs {Hl(missing + " more coins")}." : "She already has the gold, now she only has to wait."));
         }
 
         return GameText.Pick(
@@ -307,6 +307,9 @@ public class DayTransition : MonoBehaviour
         transitionCoroutine = null;
     }
 
+    // Resalta en naranja lo importante de la historia
+    private static string Hl(string text) => $"<color=#F2A33A>{text}</color>";
+
     // Partida nueva: pantalla negra con lo que le pasó a Ofelia, y recién ahí el día 1
     public void PlayNewGameIntro(int day)
     {
@@ -336,20 +339,20 @@ public class DayTransition : MonoBehaviour
         string[] pages =
         {
             GameText.Pick(
-                "En las profundidades del bosque encantado, vivía una bruja muy despistada. Sin embargo, sus dificultades para dormir eran lo que ahora más le preocupaba.",
-                "In the depths of the enchanted forest lived a very absent-minded witch. Yet her trouble sleeping was what worried her most now."),
+                $"Había una vez, en las profundidades del {Hl("bosque encantado")}, una bruja muy {Hl("despistada")}. Ahora sus dificultades para dormir eran lo que más le preocupaba.",
+                $"Once upon a time, in the depths of the {Hl("enchanted forest")}, there lived a very {Hl("absent-minded")} witch. Now her trouble sleeping was what worried her most."),
             GameText.Pick(
-                "Anoche tomó su última Poción del Sueño Pesado. Ella sufría de insomnio y no podía dormir, ya que su receta especial era lo único que la ayudaba.",
-                "Last night she drank her last Deep Sleep Potion. She suffered from insomnia and could not sleep, since her special recipe was the only thing that helped her."),
+                $"\"Anoche tomé mi última {Hl("poción de sueño pesado")}.\" Exclamaba ella frustrada, ya que su receta especial era lo único que la ayudaba a dormir.",
+                $"\"Last night I drank my last {Hl("Deep Sleep Potion")}.\" she cried, frustrated, since her special recipe was the only thing that helped her sleep."),
             GameText.Pick(
-                $"Ella ya me pidió a mí, Faelim el gato negro, el ingrediente que le falta, pero llega en {days - 1} días.",
-                $"She already asked me, Faelim the black cat, for the ingredient she's missing, but it arrives in {days - 1} days."),
+                $"\"Ya envié a {Hl("Faelim")} a encargar el ingrediente que faltaba, pero llegará en {Hl(days + " días")}. Debería ponerme a preparar pedidos para ganar oro\", pensó cansada mientras se acostaba.",
+                $"\"I already sent {Hl("Faelim")} to order the missing ingredient, but it will arrive in {Hl(days + " days")}. I should start preparing orders to earn gold,\" she thought wearily as she lay down."),
             GameText.Pick(
-                $"Ofelia pensó cansada para sí misma: \"Si no tengo {cost} monedas a tiempo, no voy a poder abrir el sello mágico del paquete... Malditos mercaderes avaros, ¡¿qué tan difícil puede ser conseguir el ojo de leprechaun?! ¡Qué descaro!\"",
-                $"Ofelia thought wearily to herself: \"If I don't have {cost} coins in time, I won't be able to break the package's magic seal... Damn greedy merchants, how hard can it be to get a leprechaun's eye?! The nerve!\""),
+                $"\"Si no tengo {Hl(cost + " monedas")} a tiempo, no voy a poder abrir el {Hl("sello mágico")}.\"\n\nEl ingrediente que faltaba era el {Hl("ojo de Leprechaun")}. Qué trágico.",
+                $"\"If I don't have {Hl(cost + " coins")} in time, I won't be able to break the {Hl("magic seal")}.\"\n\nThe missing ingredient was the {Hl("Leprechaun's eye")}. How tragic."),
             GameText.Pick(
-                $"El cuerpo de Ofelia existe arraigado al mundo mortal, por lo que no puede estar más de {days} días sin dormir. Los entes de su naturaleza colapsan de formas retorcidas que ella quisiera no experimentar.",
-                $"Ofelia's body exists rooted in the mortal world, so she can't go more than {days} days without sleep. Beings of her nature collapse in twisted ways she would rather not experience.")
+                $"Mientras la mente se le anudaba, ella pensaba: \"No puedo estar más de {Hl(days + " días")} sin dormir.\" Solo pensar en ello la aterrorizaba.",
+                $"As her mind tangled itself in knots, she thought: \"I can't go more than {Hl(days + " days")} without sleep.\" Just thinking about it terrified her.")
         };
 
         yield return ShowStoryPages(pages);
