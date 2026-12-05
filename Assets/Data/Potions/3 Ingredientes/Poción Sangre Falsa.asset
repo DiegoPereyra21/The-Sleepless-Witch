@@ -22,12 +22,12 @@ MonoBehaviour:
   ofeliaNote: "Huele a tomate. Nadie tiene por qu\xE9 saberlo."
   model: {fileID: 6244905504358461353, guid: 3101151aba96e9f4881a99faeb25486c, type: 3}
   ingredients:
-  - item: {fileID: 11400000, guid: 20e2ca4a60d7f5f4287a10424bfc7183, type: 2}
-    state: 0
+  - item: {fileID: 11400000, guid: a1b53aafc693db4418bdbd86d418e289, type: 2}
+    state: 1
     amount: 2
-  - item: {fileID: 11400000, guid: 4fc1050208336f54781f3543f3583c2a, type: 2}
+  - item: {fileID: 11400000, guid: 6fdfb97b68293be43a68816a6544a3ee, type: 2}
     state: 0
     amount: 1
-  - item: {fileID: 11400000, guid: f6ae417d5710f0e448489672d37a404a, type: 2}
+  - item: {fileID: 11400000, guid: f80b318ae5282834ab04b0f725614fc9, type: 2}
     state: 0
     amount: 1

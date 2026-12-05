@@ -39,7 +39,7 @@ public class PackingShow : MonoBehaviour
 
     [Header("Tiempos")]
     [Tooltip("Multiplica la duración de todo el armado")]
-    [SerializeField, Min(0.1f)] private float pace = 0.65f;
+    [SerializeField, Min(0.1f)] private float pace = 0.42f;
     [SerializeField, Min(0.1f)] private float flightDuration = 1f;
 
     private readonly List<Prop> props = new List<Prop>();

@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "Una tarde m\xE1s larga"
   client: {fileID: 11400000, guid: 42f7bf0cabde61242bb2dbaa8bb64a93, type: 2}
   potion: {fileID: 11400000, guid: a132fff7375e45344add3dd9123bc36f, type: 2}
-  moneyReward: 14
+  moneyReward: 11
   availableDay: 2
   summaryEs: "Velmira quiere una poci\xF3n de lentitud para estirar su \xFAltima
     tarde con su hijo."

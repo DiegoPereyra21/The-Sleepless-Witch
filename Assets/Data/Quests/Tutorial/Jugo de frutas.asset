@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Jugo de frutas
   client: {fileID: 0}
   potion: {fileID: 11400000, guid: afaa90087d668ec4db2af9110726bc0b, type: 2}
-  moneyReward: 50
+  moneyReward: 8
   availableDay: 1
   summaryEs: Una naranja cortada y una fruta roja entera. Crecen en el bosque, cerca
     de tu puerta.

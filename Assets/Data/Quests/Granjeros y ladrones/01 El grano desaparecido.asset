@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: El grano desaparecido
   client: {fileID: 11400000, guid: 93f240bcdf6e7fd418d0cde3b2afceee, type: 2}
   potion: {fileID: 11400000, guid: 4c242cf82da7203408bc81bf898560a5, type: 2}
-  moneyReward: 10
+  moneyReward: 11
   availableDay: 2
   summaryEs: "Aeor quiere una poci\xF3n despertar para pasar la noche en vela."
   summaryEn: Aeor wants an awakening potion to stay up all night.

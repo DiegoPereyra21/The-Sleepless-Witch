@@ -15,7 +15,7 @@ public static class QuestRequirements
         foreach (QuestData quest in questManager.ActiveQuests)
         {
             if (quest == null || quest.Potion == null) continue;
-            if (questManager.PendingDeliveries.Contains(quest)) continue;
+            if (questManager.DeliveredQuests.Contains(quest)) continue;
             if (crafted.Remove(quest.Potion)) continue;
 
             result.Add(quest);

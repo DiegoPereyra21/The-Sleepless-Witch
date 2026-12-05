@@ -21,12 +21,12 @@ MonoBehaviour:
   ofeliaNote: "Atravesar paredes es lindo. Volver a tener cuerpo, m\xE1s."
   model: {fileID: 4934367283631050906, guid: 7cccfbe143a34c34fa755980f3465330, type: 3}
   ingredients:
-  - item: {fileID: 11400000, guid: c9be85a1e97fb7048984aa2f5849034f, type: 2}
+  - item: {fileID: 11400000, guid: f040f4ab777c52e40b3a5bb6af14e13b, type: 2}
     state: 1
     amount: 2
-  - item: {fileID: 11400000, guid: 6fdfb97b68293be43a68816a6544a3ee, type: 2}
-    state: 1
-    amount: 2
-  - item: {fileID: 11400000, guid: f6ae417d5710f0e448489672d37a404a, type: 2}
-    state: 1
+  - item: {fileID: 11400000, guid: a8e0b8ff55d9e914ea7e09c204f903ac, type: 2}
+    state: 0
+    amount: 1
+  - item: {fileID: 11400000, guid: 3ddc0b359b13e7c43b560c21fe3b528c, type: 2}
+    state: 0
     amount: 1

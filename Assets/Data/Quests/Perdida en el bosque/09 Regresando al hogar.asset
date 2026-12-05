@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Regresando al hogar
   client: {fileID: 11400000, guid: ebbd34b360003d04d82ea8eba66f520b, type: 2}
   potion: {fileID: 11400000, guid: 09db0339a5ef0cc44ae31445c08c16e1, type: 2}
-  moneyReward: 14
+  moneyReward: 11
   availableDay: 4
   summaryEs: "Deawen quiere una poci\xF3n de anfibio para cruzar las aguas."
   summaryEn: Deawen wants an amphibian potion to cross the water.

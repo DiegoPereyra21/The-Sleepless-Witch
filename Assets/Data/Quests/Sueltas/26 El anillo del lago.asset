@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: El anillo del lago
   client: {fileID: 11400000, guid: 1446baf22ed33db4397892662ab94bff, type: 2}
   potion: {fileID: 11400000, guid: 09db0339a5ef0cc44ae31445c08c16e1, type: 2}
-  moneyReward: 14
+  moneyReward: 11
   availableDay: 2
   summaryEs: "Toradiel necesita una poci\xF3n de anfibio para buscar un anillo en
     el lago."

@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Alistando el campo
   client: {fileID: 11400000, guid: 66f62adb723c8a14f830ff921cc0af47, type: 2}
   potion: {fileID: 11400000, guid: e3cf01db7f6870346b2393e4daabacc7, type: 2}
-  moneyReward: 18
+  moneyReward: 14
   availableDay: 1
   summaryEs: "Meredil pide una poci\xF3n de prisa para hacer trampa en una carrera."
   summaryEn: Meredil asks for a haste potion to cheat in a race.

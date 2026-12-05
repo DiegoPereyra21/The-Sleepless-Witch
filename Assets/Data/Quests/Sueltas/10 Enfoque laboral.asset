@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Enfoque laboral
   client: {fileID: 11400000, guid: b4354927b5cacf74c997c0c102e2c504, type: 2}
   potion: {fileID: 11400000, guid: 40833a3db79b044459627a5ccd9b5313, type: 2}
-  moneyReward: 14
+  moneyReward: 11
   availableDay: 2
   summaryEs: "Feifefiz necesita una poci\xF3n de concentraci\xF3n para ordenar la
     bodega."

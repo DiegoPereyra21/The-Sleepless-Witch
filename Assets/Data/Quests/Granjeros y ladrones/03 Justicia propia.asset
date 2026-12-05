@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Justicia propia
   client: {fileID: 11400000, guid: 93f240bcdf6e7fd418d0cde3b2afceee, type: 2}
   potion: {fileID: 11400000, guid: 89a02107a22beee4184f0a4990a1a007, type: 2}
-  moneyReward: 18
+  moneyReward: 14
   availableDay: 4
   summaryEs: "Ayud\xE1 a Aeor a vengarse con una poci\xF3n laxante."
   summaryEn: Help Aeor get his revenge with a laxative potion.

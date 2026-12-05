@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Heridas de caza a hurtadillas
   client: {fileID: 11400000, guid: 24d31fc279bcefb4291aa0d5ec65e990, type: 2}
   potion: {fileID: 11400000, guid: 7754d975d3fb1ed488eba903ebab1675, type: 2}
-  moneyReward: 14
+  moneyReward: 11
   availableDay: 3
   summaryEs: "Galaer quiere una poci\xF3n curativa para su amigo cercano."
   summaryEn: Galaer wants a healing potion for his close friend.

@@ -262,7 +262,7 @@ public class QuestJournalUI : MonoBehaviour
     // covered = la quest ya no necesita ingredientes (poción hecha, empaquetada o entregada).
     private void ApplyQuestStatus(VisualElement card, QuestData quest, bool covered)
     {
-        bool delivered = questManager.PendingDeliveries.Contains(quest);
+        bool delivered = questManager.DeliveredQuests.Contains(quest);
         bool packed = !delivered && covered && unassignedParcels.Remove(quest.Potion);
 
         if (!delivered && !covered) return;

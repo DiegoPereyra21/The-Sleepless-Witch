@@ -22,12 +22,12 @@ MonoBehaviour:
   ofeliaNote: Cerrar las ventanas antes de probarla. El viento sur no perdona.
   model: {fileID: 678515908760259906, guid: 3e3f94b064ea7fa4c8fc5df4dfffcd1f, type: 3}
   ingredients:
-  - item: {fileID: 11400000, guid: eb70433d7f9733b4fa22b9235f36b5ff, type: 2}
-    state: 1
-    amount: 1
   - item: {fileID: 11400000, guid: f6ae417d5710f0e448489672d37a404a, type: 2}
     state: 1
-    amount: 3
-  - item: {fileID: 11400000, guid: f80b318ae5282834ab04b0f725614fc9, type: 2}
+    amount: 1
+  - item: {fileID: 11400000, guid: eb70433d7f9733b4fa22b9235f36b5ff, type: 2}
     state: 1
+    amount: 2
+  - item: {fileID: 11400000, guid: 6fdfb97b68293be43a68816a6544a3ee, type: 2}
+    state: 0
     amount: 1

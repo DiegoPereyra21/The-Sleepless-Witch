@@ -68,17 +68,14 @@
             <ui:VisualElement name="StatusIndicatorsRoot">
                 <ui:VisualElement name="StatusSlot1" class="status-slot">
                     <ui:Label name="StatusName1" text="Inventario" class="status-name" style="font-size: 18px;"/>
-                    <ui:Image name="StatusIcon1" class="status-icon" style="background-image: resource(&quot;Icons/icono_inventario&quot;);"/>
                     <ui:Label name="StatusAmount1" text="0/20" class="status-amount" style="color: rgb(220, 170, 120);"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="StatusSlot2" class="status-slot">
                     <ui:Label name="StatusName2" text="Sanidad" class="status-name" style="font-size: 18px;"/>
-                    <ui:Image name="StatusIcon2" class="status-icon" style="background-image: resource(&quot;Icons/3&quot;);"/>
                     <ui:Label name="StatusAmount2" text="75" class="status-amount" style="color: rgb(220, 170, 120);"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="StatusSlot3" class="status-slot">
                     <ui:Label name="StatusName3" text="Oro" class="status-name" style="font-size: 18px;"/>
-                    <ui:Image name="StatusIcon3" class="status-icon" style="background-image: resource(&quot;Icons/icono_moneda&quot;);"/>
                     <ui:Label name="StatusAmount3" text="30" class="status-amount" style="color: rgb(220, 170, 120);"/>
                 </ui:VisualElement>
                 <ui:VisualElement picking-mode="Ignore" class="panel__frame"/>

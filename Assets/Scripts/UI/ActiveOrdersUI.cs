@@ -75,6 +75,9 @@ public class ActiveOrdersUI : MonoBehaviour
     {
         if (Keyboard.current == null || !Keyboard.current.jKey.wasPressedThisFrame) return;
 
+        // Con una carta abierta encima, J no hace nada: primero se cierra la carta
+        if (isOpen && OrderScreenUI.IsOpen) return;
+
         if (isOpen) Close();
         else if (Time.timeScale > 0f && !OrderScreenUI.IsOpen) Open();
     }
@@ -101,6 +104,8 @@ public class ActiveOrdersUI : MonoBehaviour
     public void Close()
     {
         if (!isOpen) return;
+
+        OrderScreenUI.CloseReadOnly();
 
         isOpen = false;
         HideDeletePopup();
@@ -145,7 +150,7 @@ public class ActiveOrdersUI : MonoBehaviour
         VisualElement card = orderTemplate.Instantiate().Q<VisualElement>("OrderCard_01");
         card.RemoveFromHierarchy();
 
-        bool delivered = questManager.PendingDeliveries.Contains(quest);
+        bool delivered = questManager.DeliveredQuests.Contains(quest);
         string summary = BuildSummary(quest, delivered);
         string recipe = BuildRecipe(quest);
 
@@ -157,17 +162,26 @@ public class ActiveOrdersUI : MonoBehaviour
         card.Q<Label>("GoldAmount").text = quest.MoneyReward.ToString();
         ClientData.ApplyPortrait(card.Q<VisualElement>("ClientPortrait"), quest.Client);
 
-        // Receta alterna con el resumen del pedido
+        // La receta abre el grimorio en la hoja de la poción; si no tiene hoja, alterna con el resumen del pedido
         Button recipeButton = card.Q<Button>("OpenRecipeButton");
         recipeButton.text = GameText.Pick("Receta", "Recipe");
         recipeButton.SetEnabled(!string.IsNullOrEmpty(recipe));
         bool showingRecipe = false;
         recipeButton.clicked += () =>
         {
+            if (OpenGrimoirePage(quest)) return;
+
             showingRecipe = !showingRecipe;
             description.text = showingRecipe ? recipe : summary;
             recipeButton.text = showingRecipe ? GameText.Pick("Pedido", "Order") : GameText.Pick("Receta", "Recipe");
         };
+
+        // Tocar la tarjeta abre la carta del pedido
+        card.RegisterCallback<ClickEvent>(evt =>
+        {
+            if (evt.target is VisualElement target && (target is Button || target.GetFirstAncestorOfType<Button>() != null)) return;
+            OpenLetter(quest);
+        });
 
         // Lo ya dejado en el buzón no se puede descartar
         Button removeButton = card.Q<Button>("RemoveOrderButton");
@@ -177,6 +191,31 @@ public class ActiveOrdersUI : MonoBehaviour
         return card;
     }
 
+    // La carta se ve encima de la lista: esta se esconde y vuelve al cerrarla
+    private void OpenLetter(QuestData quest)
+    {
+        if (OrderScreenUI.Instance == null) return;
+
+        overlay.style.display = DisplayStyle.None;
+        OrderScreenUI.Instance.ShowLetter(quest, () =>
+        {
+            if (isOpen) overlay.style.display = DisplayStyle.Flex;
+        });
+    }
+
+    private bool OpenGrimoirePage(QuestData quest)
+    {
+        GrimoireController grimoire = GrimoireController.Instance;
+        if (grimoire == null || quest.Potion == null) return false;
+
+        // El libro pausa por su cuenta: primero se suelta la pausa de la lista
+        Close();
+        if (grimoire.OpenAtPotion(quest.Potion)) return true;
+
+        Open();
+        return false;
+    }
+
     private string BuildSummary(QuestData quest, bool delivered)
     {
         string potion = quest.Potion != null ? quest.Potion.DisplayName : "";
@@ -184,10 +223,10 @@ public class ActiveOrdersUI : MonoBehaviour
             ? potion
             : GameText.Pick($"Para {quest.ClientName}: {potion}", $"For {quest.ClientName}: {potion}");
 
-        // La descripción de la misión reemplaza al estado; lo entregado sigue avisando que la paga llega al dormir
+        // La descripción de la misión reemplaza al estado; lo entregado avisa que ya se cobró
         string status;
         if (delivered)
-            status = GameText.Pick("Entregado: la paga llega al intentar descansar", "Delivered: payment arrives when you try to rest");
+            status = GameText.Pick($"Entregado: cobraste {quest.MoneyReward} de oro", $"Delivered: you earned {quest.MoneyReward} gold");
         else if (quest.HasSummary)
             status = quest.Summary;
         else if (QuestRequirements.GetUncoveredQuests(questManager).Contains(quest))

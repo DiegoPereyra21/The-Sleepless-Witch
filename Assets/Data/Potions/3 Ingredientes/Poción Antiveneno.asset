@@ -22,12 +22,12 @@ MonoBehaviour:
   ofeliaNote: Tener siempre una a mano. Siempre. Lo digo por experiencia.
   model: {fileID: 5194397245997810006, guid: 1e3082aeb32de0a47b190e2499a4df9c, type: 3}
   ingredients:
-  - item: {fileID: 11400000, guid: ed085998d2c65804d8e1a37831b36fae, type: 2}
-    state: 1
-    amount: 2
-  - item: {fileID: 11400000, guid: f040f4ab777c52e40b3a5bb6af14e13b, type: 2}
-    state: 1
-    amount: 2
   - item: {fileID: 11400000, guid: 3ddc0b359b13e7c43b560c21fe3b528c, type: 2}
     state: 1
+    amount: 2
+  - item: {fileID: 11400000, guid: ed085998d2c65804d8e1a37831b36fae, type: 2}
+    state: 1
+    amount: 1
+  - item: {fileID: 11400000, guid: 6fdfb97b68293be43a68816a6544a3ee, type: 2}
+    state: 0
     amount: 1

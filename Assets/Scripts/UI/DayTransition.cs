@@ -196,20 +196,18 @@ public class DayTransition : MonoBehaviour
         }
     }
 
-    public void PlayDayIntro(int day, int moneyBeforeSleep, Action onComplete = null)
+    public void PlayDayIntro(int day, Action onComplete = null)
     {
         if (transitionCoroutine != null) return;
-        transitionCoroutine = StartCoroutine(PlayDayIntroRoutine(day, moneyBeforeSleep, onComplete));
+        transitionCoroutine = StartCoroutine(PlayDayIntroRoutine(day, onComplete));
     }
 
-    private IEnumerator PlayDayIntroRoutine(int day, int moneyBeforeSleep, Action onComplete)
+    private IEnumerator PlayDayIntroRoutine(int day, Action onComplete)
     {
         PauseGame();
 
-        int earnedToday = GameProgressManager.Instance.Money - moneyBeforeSleep;
-        moneyValue.text = earnedToday > 0
-            ? $"{moneyBeforeSleep} + {earnedToday}"
-            : moneyBeforeSleep.ToString();
+        // El oro de los pedidos ya se cobró al entregarlos
+        moneyValue.text = GameProgressManager.Instance.Money.ToString();
 
         sanityValue.text = GetSanityText();
         inventoryItemContainer.style.display = DisplayStyle.None;
@@ -257,13 +255,13 @@ public class DayTransition : MonoBehaviour
     }
 
     // Partida nueva: pantalla negra con lo que le pasó a Ofelia, y recién ahí el día 1
-    public void PlayNewGameIntro(int day, int money)
+    public void PlayNewGameIntro(int day)
     {
         if (transitionCoroutine != null) return;
-        transitionCoroutine = StartCoroutine(PlayNewGameIntroRoutine(day, money));
+        transitionCoroutine = StartCoroutine(PlayNewGameIntroRoutine(day));
     }
 
-    private IEnumerator PlayNewGameIntroRoutine(int day, int money)
+    private IEnumerator PlayNewGameIntroRoutine(int day)
     {
         PauseGame();
         SetHudVisible(false);
@@ -303,7 +301,7 @@ public class DayTransition : MonoBehaviour
         // El panel del día aparece por encima del negro y recién entonces se retira la pantalla de historia
         transitionPanel.BringToFront();
 
-        yield return PlayDayIntroRoutine(day, money, () =>
+        yield return PlayDayIntroRoutine(day, () =>
         {
             winScreen.style.display = DisplayStyle.None;
             winLabel.style.fontSize = StyleKeyword.Null;

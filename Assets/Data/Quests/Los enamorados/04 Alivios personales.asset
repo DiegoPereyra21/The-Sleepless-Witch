@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Alivios personales
   client: {fileID: 11400000, guid: 50eb64c06cf24014c9867e168e866e11, type: 2}
   potion: {fileID: 11400000, guid: ec4df1e222be70f45bb3728ca066b698, type: 2}
-  moneyReward: 14
+  moneyReward: 11
   availableDay: 2
   summaryEs: "Aeltur pide una poci\xF3n antiveneno para su amada."
   summaryEn: Aeltur asks for an antivenom potion for his beloved.

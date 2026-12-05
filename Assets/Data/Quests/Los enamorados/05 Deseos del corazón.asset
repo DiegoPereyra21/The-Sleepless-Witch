@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "Deseos del coraz\xF3n"
   client: {fileID: 11400000, guid: 50eb64c06cf24014c9867e168e866e11, type: 2}
   potion: {fileID: 11400000, guid: 60e09424dd646994b803b6057e63f690, type: 2}
-  moneyReward: 10
+  moneyReward: 11
   availableDay: 3
   summaryEs: "Aeltur quiere una poci\xF3n de relajaci\xF3n para pedirle matrimonio
     a su novia."

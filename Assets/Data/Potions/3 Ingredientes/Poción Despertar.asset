@@ -22,9 +22,12 @@ MonoBehaviour:
   ofeliaNote: Una sola por noche. Con dos empiezo a charlar con las ollas.
   model: {fileID: 4915837485952909435, guid: 4df3671bb26493343a355fc429d1e1e2, type: 3}
   ingredients:
-  - item: {fileID: 11400000, guid: ed085998d2c65804d8e1a37831b36fae, type: 2}
-    state: 1
-    amount: 3
   - item: {fileID: 11400000, guid: eb70433d7f9733b4fa22b9235f36b5ff, type: 2}
     state: 0
     amount: 2
+  - item: {fileID: 11400000, guid: f80b318ae5282834ab04b0f725614fc9, type: 2}
+    state: 1
+    amount: 1
+  - item: {fileID: 11400000, guid: ed085998d2c65804d8e1a37831b36fae, type: 2}
+    state: 0
+    amount: 1

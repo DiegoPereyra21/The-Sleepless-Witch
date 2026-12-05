@@ -44,7 +44,7 @@ public class BedInteraction : TriggerInteractable
         PotionData sleepPotion = GameDatabase.Instance.SleepPotion;
         if (HomeStorage.Instance.RemoveCraftedPotion(sleepPotion))
         {
-            questManager.ProcessPendingDeliveries();
+            questManager.CompleteDelivered();
             questManager.Save();
             HomeStorage.Instance.Save();
             ending = true;
@@ -54,20 +54,18 @@ public class BedInteraction : TriggerInteractable
 
         if (GameProgressManager.Instance.CurrentDay >= GameProgressManager.TotalDays)
         {
-            questManager.ProcessPendingDeliveries();
+            questManager.CompleteDelivered();
             questManager.Save();
             ending = true;
             dayTransition.PlayLoseEnding();
             return;
         }
 
-        int moneyBeforeSleep = GameProgressManager.Instance.Money;
-
         HomeStorage.Instance.ReturnCauldronToPantry(); //lo que quedó en el caldero vuelve a su mesa
-        questManager.ProcessPendingDeliveries();
+        questManager.CompleteDelivered();
         GameProgressManager.Instance.Sleep();
         GameSaveSystem.SaveAll(questManager);
-        dayTransition.PlayDayIntro(GameProgressManager.Instance.CurrentDay, moneyBeforeSleep);
+        dayTransition.PlayDayIntro(GameProgressManager.Instance.CurrentDay);
     }
 
     private IEnumerator WinRoutine(PlayerInteractor player, PotionData potion)
@@ -87,8 +85,8 @@ public class BedInteraction : TriggerInteractable
         if (!progress.ConsumeWelcomeFade()) return;
 
         if (progress.ConsumeStoryIntro())
-            dayTransition.PlayNewGameIntro(progress.CurrentDay, progress.Money);
+            dayTransition.PlayNewGameIntro(progress.CurrentDay);
         else
-            dayTransition.PlayDayIntro(progress.CurrentDay, progress.Money);
+            dayTransition.PlayDayIntro(progress.CurrentDay);
     }
 }

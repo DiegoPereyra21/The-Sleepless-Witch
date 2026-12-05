@@ -29,8 +29,30 @@ namespace Game.Collectibles
         [SerializeField] private List<SpawnEntry> entries = new List<SpawnEntry>();
         private readonly List<Vector3> spawnedPositions = new List<Vector3>();
 
+        // Cuántos spawners siguen repartiendo: la pantalla de carga espera a que sea 0
+        public static int Pending { get; private set; }
+
+        // Se reparte de a poco por cuadro para no congelar la escena al arrancar
+        private const float FrameBudgetMs = 3f;
+
         private void Start()
         {
+            StartCoroutine(SpawnRoutine());
+        }
+
+        private void OnDisable()
+        {
+            if (running) { running = false; Pending = Mathf.Max(0, Pending - 1); }
+        }
+
+        private bool running;
+
+        private System.Collections.IEnumerator SpawnRoutine()
+        {
+            running = true;
+            Pending++;
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+
             foreach (var entry in entries)
             {
                 if (entry.prefab == null) continue;
@@ -74,8 +96,16 @@ namespace Game.Collectibles
 
                         Instantiate(entry.prefab, spawnPos, rotation, transform);
                     }
+
+                    if (clock.Elapsed.TotalMilliseconds > FrameBudgetMs)
+                    {
+                        yield return null;
+                        clock.Restart();
+                    }
                 }
             }
+
+            if (running) { running = false; Pending = Mathf.Max(0, Pending - 1); }
         }
 
         // Que lo recién nacido no atraviese lápidas, rejas ni muebles

@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Racha de mala suerte
   client: {fileID: 11400000, guid: e33c18097a17cd446a51c1428e5beafc, type: 2}
   potion: {fileID: 11400000, guid: 7b4b5d4673a7d86478facb632ff80182, type: 2}
-  moneyReward: 18
+  moneyReward: 14
   availableDay: 2
   summaryEs: "Olvereth quiere una poci\xF3n de azar para volver a pescar algo."
   summaryEn: Olvereth wants a luck potion so he can catch something again.

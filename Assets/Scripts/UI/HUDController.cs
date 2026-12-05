@@ -41,7 +41,6 @@ public class HUDController : MonoBehaviour
     private int shownCapacity = -1;
     private int shownSanity = -1;
     private int shownMoney = -1;
-    private int shownPending = -1;
     private int shownDay = -1;
 
     private void OnEnable()
@@ -54,6 +53,7 @@ public class HUDController : MonoBehaviour
         ingredientItems = root.Q<VisualElement>("IngredientListItems");
         BuildIngredientTabs();
         dayLabel = root.Q<Label>("DayLabel");
+        shortcutButtons = null;
 
         statusNames = new[] { root.Q<Label>("StatusName1"), root.Q<Label>("StatusName2"), root.Q<Label>("StatusName3") };
         statusAmounts = new[] { root.Q<Label>("StatusAmount1"), root.Q<Label>("StatusAmount2"), root.Q<Label>("StatusAmount3") };
@@ -62,7 +62,7 @@ public class HUDController : MonoBehaviour
         statusNames[1].text = GameText.Pick("Sanidad", "Sanity");
         statusNames[2].text = GameText.Pick("Oro", "Gold");
 
-        shownCount = shownCapacity = shownSanity = shownMoney = shownPending = shownDay = -1;
+        shownCount = shownCapacity = shownSanity = shownMoney = shownDay = -1;
         shownObjective = null;
         BuildObjectiveDecoration();
 
@@ -142,6 +142,8 @@ public class HUDController : MonoBehaviour
             }
         }
 
+        UpdateShortcutsVisibility();
+
         if (Time.timeScale > 0f && Keyboard.current != null && Keyboard.current.cKey.wasPressedThisFrame)
             ToggleIngredientList();
 
@@ -166,15 +168,10 @@ public class HUDController : MonoBehaviour
             statusAmounts[1].text = shownSanity + "%";
         }
 
-        // Lo entregado se cobra al dormir: mientras tanto se ve aparte, en verde
-        int pending = questManager != null ? questManager.PendingReward : 0;
-        if (progress.Money != shownMoney || pending != shownPending)
+        if (progress.Money != shownMoney)
         {
             shownMoney = progress.Money;
-            shownPending = pending;
-            statusAmounts[2].text = pending > 0
-                ? $"{shownMoney} <size=70%><color=#8FD16A>+{pending}</color></size>"
-                : shownMoney.ToString();
+            statusAmounts[2].text = shownMoney.ToString();
         }
 
         if (progress.CurrentDay != shownDay)
@@ -190,6 +187,29 @@ public class HUDController : MonoBehaviour
             if (CanEvaluate() && (shownObjective != EvaluateObjective(progress.IsOutside, QuestRequirements.GetUncoveredQuests(questManager)) || shownOutside != progress.IsOutside))
                 RefreshQuests();
         }
+    }
+
+    // Mientras se está en la mesa de crafteo los íconos de atajos de los costados se esconden
+    private VisualElement shortcutButtons;
+    private CraftingRoom craftingRoom;
+    private bool shortcutsHidden;
+
+    private void UpdateShortcutsVisibility()
+    {
+        if (shortcutButtons == null)
+        {
+            shortcutButtons = GetComponent<UIDocument>().rootVisualElement.Q<VisualElement>("ClockButtons");
+            shortcutsHidden = false;
+        }
+        if (shortcutButtons == null) return;
+
+        if (craftingRoom == null) craftingRoom = FindFirstObjectByType<CraftingRoom>();
+
+        bool hide = craftingRoom != null && craftingRoom.IsInside;
+        if (hide == shortcutsHidden) return;
+
+        shortcutsHidden = hide;
+        shortcutButtons.style.display = hide ? DisplayStyle.None : DisplayStyle.Flex;
     }
 
     private bool CanEvaluate() =>
@@ -313,6 +333,8 @@ public class HUDController : MonoBehaviour
         if (shownObjective != objective || shownOutside != isOutside)
         {
             autoSelectPending = true;
+            // Un objetivo nuevo trae una lista nueva: si se había cerrado con C, vuelve a mostrarse
+            ingredientListOpen = true;
             bool first = shownObjective == null;
             shownObjective = objective;
             shownOutside = isOutside;
@@ -438,10 +460,14 @@ public class HUDController : MonoBehaviour
 
         selectedOrder = Mathf.Clamp(selectedOrder, 0, orders.Count - 1);
 
+        // Lo que tiene el jugador se reparte en orden: el pedido 1 se queda con lo suyo y el 2 solo con lo que sobra.
+        // Así dos pedidos que piden el mismo ingrediente no muestran los dos 3/3 con un solo juego de 3 en el canasto
+        List<Dictionary<ItemData, int>> missingByOrder = SplitMissingByOrder(orders, covered);
+
         // Terminado = ya preparado o con todos sus ingredientes en el canasto
         List<bool> done = new List<bool>();
         for (int i = 0; i < orders.Count; i++)
-            done.Add(covered[i] || HasAllIngredients(orders[i].Value));
+            done.Add(covered[i] || missingByOrder[i].Count == 0);
 
         bool selectedJustFinished = done[selectedOrder] && !doneOrders.Contains(orders[selectedOrder].Key);
         int popped = -1;
@@ -478,11 +504,12 @@ public class HUDController : MonoBehaviour
         else
         {
             // Lo ya procesado de más (ej. molido cuando iba entero) no cuenta: hay que juntar otro
-            List<QuestRequirements.Shortfall> missing = ShortfallOf(orders[selectedOrder].Value);
+            Dictionary<ItemData, int> missing = missingByOrder[selectedOrder];
 
             foreach (KeyValuePair<ItemData, int> pair in QuestRequirements.GetItemTotals(orders[selectedOrder].Value))
             {
-                int have = pair.Value - MissingOf(missing, pair.Key);
+                missing.TryGetValue(pair.Key, out int missingAmount);
+                int have = pair.Value - missingAmount;
                 ingredientItems.Add(BuildIngredientLine(pair.Key, Mathf.Clamp(have, 0, pair.Value), pair.Value, true));
             }
         }
@@ -495,24 +522,36 @@ public class HUDController : MonoBehaviour
         }
     }
 
-    private bool HasAllIngredients(PotionData potion) => ShortfallOf(potion).Count == 0;
-
     private readonly List<QuestRequirements.Shortfall> shortfallBuffer = new List<QuestRequirements.Shortfall>();
 
-    private List<QuestRequirements.Shortfall> ShortfallOf(PotionData potion)
+    // Lo que le falta a cada pedido, contando que los anteriores ya se llevaron lo que había
+    private List<Dictionary<ItemData, int>> SplitMissingByOrder(List<KeyValuePair<string, PotionData>> orders, List<bool> covered)
     {
-        QuestRequirements.FillShortfall(new[] { potion }, inventory, shortfallBuffer);
-        return shortfallBuffer;
-    }
+        List<Dictionary<ItemData, int>> result = new List<Dictionary<ItemData, int>>();
+        List<PotionData> claimed = new List<PotionData>();
+        Dictionary<ItemData, int> previous = new Dictionary<ItemData, int>();
 
-    private static int MissingOf(List<QuestRequirements.Shortfall> list, ItemData item)
-    {
-        foreach (QuestRequirements.Shortfall entry in list)
+        for (int i = 0; i < orders.Count; i++)
         {
-            if (entry.Item == item) return entry.Missing;
+            Dictionary<ItemData, int> own = new Dictionary<ItemData, int>();
+            result.Add(own);
+            if (covered[i]) continue;
+
+            claimed.Add(orders[i].Value);
+            QuestRequirements.FillShortfall(claimed, inventory, shortfallBuffer);
+
+            Dictionary<ItemData, int> current = new Dictionary<ItemData, int>();
+            foreach (QuestRequirements.Shortfall entry in shortfallBuffer)
+            {
+                current[entry.Item] = entry.Missing;
+                previous.TryGetValue(entry.Item, out int before);
+                if (entry.Missing > before) own[entry.Item] = entry.Missing - before;
+            }
+
+            previous = current;
         }
 
-        return 0;
+        return result;
     }
 
     private static VisualElement BuildIngredientLine(ItemData item, int have, int total, bool compact)
@@ -530,7 +569,7 @@ public class HUDController : MonoBehaviour
         Sprite icon = item.GetIcon(ItemState.Raw);
         if (icon != null)
         {
-            int size = compact ? 26 : 30;
+            int size = compact ? 36 : 40;
             Image image = new Image { sprite = icon, scaleMode = ScaleMode.ScaleToFit };
             image.style.width = size;
             image.style.height = size;

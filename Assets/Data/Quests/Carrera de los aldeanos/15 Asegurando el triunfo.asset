@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Asegurando el triunfo
   client: {fileID: 11400000, guid: 6d6ce2c1c3348c943a503a9b561ab5a2, type: 2}
   potion: {fileID: 11400000, guid: f3bbd8fb0c7b6f7458ab82c030ee18d0, type: 2}
-  moneyReward: 14
+  moneyReward: 11
   availableDay: 3
   summaryEs: "Loserdar quiere una poci\xF3n de vigor arcano para poder terminar la
     carrera."

@@ -22,12 +22,12 @@ MonoBehaviour:
   ofeliaNote: Etiquetar BIEN el frasco. No es jugo de uva.
   model: {fileID: 5194397245997810006, guid: 8f966cd8b683f2d45be41bf0cd07003b, type: 3}
   ingredients:
-  - item: {fileID: 11400000, guid: a8e0b8ff55d9e914ea7e09c204f903ac, type: 2}
-    state: 0
-    amount: 2
   - item: {fileID: 11400000, guid: f80b318ae5282834ab04b0f725614fc9, type: 2}
     state: 1
     amount: 2
+  - item: {fileID: 11400000, guid: a8e0b8ff55d9e914ea7e09c204f903ac, type: 2}
+    state: 0
+    amount: 1
   - item: {fileID: 11400000, guid: 4fc1050208336f54781f3543f3583c2a, type: 2}
     state: 0
     amount: 1

@@ -36,4 +36,4 @@ MonoBehaviour:
   processedNote: 
   harvestNote: "No crece en este bosque, solo se puede obtener mediante intercambio
     m\xE1gico pagando 100 monedas a Dadelin."
-  harvestImage: {fileID: 0}
+  harvestImage: {fileID: 21300000, guid: 49acc5a44d474f98a0e19da2786a60c4, type: 3}

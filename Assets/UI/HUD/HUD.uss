@@ -156,7 +156,7 @@
     position: absolute;
     left: 25px;
     top: 100px;
-    width: 340px;
+    width: 400px;
     max-height: 800px;
     padding: 14px 18px 16px 18px;
     background-color: rgba(28, 12, 38, 0.93);
@@ -165,9 +165,9 @@
 }
 
 #IngredientListTitle {
-    height: 36px;
+    height: 42px;
     color: rgb(255, 214, 74);
-    font-size: 25px;
+    font-size: 30px;
     -unity-font-style: bold;
     margin-bottom: 8px;
 }
@@ -184,7 +184,7 @@
 
 .ingredient-line {
     flex-shrink: 0;
-    min-height: 40px;
+    min-height: 46px;
     margin-bottom: 6px;
 }
 
@@ -239,13 +239,13 @@
 
 .ingredient-hint {
     margin-top: 6px;
-    font-size: 19px;
+    font-size: 23px;
     color: rgba(255, 238, 200, 0.55);
 }
 
 .ingredient-mission {
     color: rgb(220, 170, 120);
-    font-size: 22px;
+    font-size: 27px;
     -unity-font-style: bold;
     white-space: normal;
     margin-top: 2px;
@@ -260,9 +260,9 @@
 }
 
 .ingredient-entry--compact {
-    min-height: 30px;
+    min-height: 36px;
     padding: 3px 6px;
-    font-size: 21px;
+    font-size: 28px;
 }
 
 .ingredient-entry--done {
@@ -270,10 +270,10 @@
 }
 
 .ingredient-entry {
-    min-height: 38px;
+    min-height: 44px;
     padding: 6px;
     color: rgb(255, 238, 200);
-    font-size: 23px;
+    font-size: 28px;
     white-space: normal;
 }
 

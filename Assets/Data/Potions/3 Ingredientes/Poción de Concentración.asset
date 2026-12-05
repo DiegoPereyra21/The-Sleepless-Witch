@@ -22,12 +22,12 @@ MonoBehaviour:
   ofeliaNote: "Hecha especialmente para m\xED. Si est\xE1s leyendo esto, tomala."
   model: {fileID: 8284658585461249048, guid: 0441686f2f9e1cd42b93f1b6f6a17ed5, type: 3}
   ingredients:
-  - item: {fileID: 11400000, guid: 92abb7ebae28c1f4a92111fea5d0a941, type: 2}
-    state: 0
-    amount: 2
-  - item: {fileID: 11400000, guid: f80b318ae5282834ab04b0f725614fc9, type: 2}
+  - item: {fileID: 11400000, guid: a8e0b8ff55d9e914ea7e09c204f903ac, type: 2}
     state: 1
     amount: 1
-  - item: {fileID: 11400000, guid: c9be85a1e97fb7048984aa2f5849034f, type: 2}
-    state: 1
+  - item: {fileID: 11400000, guid: eb70433d7f9733b4fa22b9235f36b5ff, type: 2}
+    state: 0
+    amount: 1
+  - item: {fileID: 11400000, guid: 3ddc0b359b13e7c43b560c21fe3b528c, type: 2}
+    state: 0
     amount: 2

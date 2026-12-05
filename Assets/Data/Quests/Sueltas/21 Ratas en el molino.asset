@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Ratas en el molino
   client: {fileID: 11400000, guid: 6fe91351b829b8844a9bb69935c43062, type: 2}
   potion: {fileID: 11400000, guid: e5727bf847cadc648a1a17c8049adfeb, type: 2}
-  moneyReward: 14
+  moneyReward: 11
   availableDay: 2
   summaryEs: Brannoc necesita veneno para las ratas del molino.
   summaryEn: Brannoc needs poison for the rats in the mill.

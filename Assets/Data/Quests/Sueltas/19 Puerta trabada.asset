@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Puerta trabada
   client: {fileID: 11400000, guid: f5279cc19a122074da639c6657916c54, type: 2}
   potion: {fileID: 11400000, guid: d4937d4aa15197546aaa060ca2f8a92c, type: 2}
-  moneyReward: 14
+  moneyReward: 11
   availableDay: 2
   summaryEs: "Cearindril necesita una poci\xF3n de \xE1cido para entrar a su casa."
   summaryEn: Cearindril needs an acid potion to get back into the house.

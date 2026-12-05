@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "Preparaci\xF3n de viaje"
   client: {fileID: 11400000, guid: 46614c234e82f224abd59edeff1d69ae, type: 2}
   potion: {fileID: 11400000, guid: 055851faf71ee9343860697131602862, type: 2}
-  moneyReward: 14
+  moneyReward: 11
   availableDay: 2
   summaryEs: "Del\u2019romir quiere una poci\xF3n de fuego interior para un viaje
     largo."

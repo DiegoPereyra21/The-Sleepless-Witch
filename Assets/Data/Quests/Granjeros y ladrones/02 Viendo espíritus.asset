@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "Viendo esp\xEDritus"
   client: {fileID: 11400000, guid: 93f240bcdf6e7fd418d0cde3b2afceee, type: 2}
   potion: {fileID: 11400000, guid: f1125af579d2f7c44b69cdfa428c9127, type: 2}
-  moneyReward: 10
+  moneyReward: 8
   availableDay: 3
   summaryEs: "Aeor quiere una poci\xF3n de visi\xF3n verdadera para ver qu\xE9 le
     roba el grano."

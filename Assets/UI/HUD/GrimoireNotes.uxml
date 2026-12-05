@@ -22,7 +22,7 @@
             <ui:Label text="- Si cumplo un pedido antes de intentar descansar, al otro día ese cliente me vuelve a escribir y su historia sigue. Si no, se corta... y me entero por carta." class="notes-text"/>
             <ui:Label text="- Con la J veo los pedidos que acepté y qué me falta para cada uno." class="notes-text"/>
             <ui:Label text="Lo más importante" class="notes-subtitle"/>
-            <ui:Label text="El gato me vende el Ojo de Leprechaun por 100 monedas. Con él preparo la Poción del Sueño Pesado y por fin duermo de verdad. Tengo hasta el quinto día: el último ya no hay pedidos, solo tiempo para la poción." class="notes-text notes-highlight"/>
+            <ui:Label text="El gato me vende el Ojo de Leprechaun por 100 monedas. Con él preparo la Poción del Sueño Pesado y por fin duermo de verdad. Tengo hasta el quinto día: ese día todavía puedo cumplir pedidos, pero la poción tiene que quedar lista antes de dormir." class="notes-text notes-highlight"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Herraje apresurado
   client: {fileID: 11400000, guid: 7e7ff7a3ad3f8a441a37d1ef5b5ddb5f, type: 2}
   potion: {fileID: 11400000, guid: e3cf01db7f6870346b2393e4daabacc7, type: 2}
-  moneyReward: 24
+  moneyReward: 19
   availableDay: 2
   summaryEs: "Mordrir necesita una poci\xF3n de prisa para terminar su trabajo r\xE1pido."
   summaryEn: Mordrir needs a haste potion to get his work done fast.

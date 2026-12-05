@@ -11,7 +11,9 @@ public class LoadingScreen : MonoBehaviour
     // La escena nueva arma todo en sus primeros cuadros: se espera un poco antes de destaparla
     private const float SettleTime = 0.4f;
     private const float SpinSpeed = 140f;
-    private const float IconSize = 110f;
+    private const float IconSize = 260f;
+    // La espiral que gira es más chica que la mancha para quedar toda adentro
+    private const float SpiralFill = 0.74f;
 
     public static bool IsLoading { get; private set; }
 
@@ -52,24 +54,31 @@ public class LoadingScreen : MonoBehaviour
         bgRect.offsetMax = Vector2.zero;
         bg.GetComponent<Image>().color = Color.black;
 
-        GameObject iconGo = new GameObject("Canasto", typeof(RectTransform), typeof(RawImage));
-        iconGo.transform.SetParent(transform, false);
-        icon = (RectTransform)iconGo.transform;
-        icon.anchorMin = icon.anchorMax = new Vector2(0.5f, 0f);
-        icon.pivot = new Vector2(0.5f, 0.5f);
-        icon.anchoredPosition = new Vector2(0f, IconSize + 20f);
+        // Mancha fija detrás y espiral girando encima, centradas en el mismo punto
+        RectTransform back = BuildIcon("Fondo espiral", "Icons/espiral_fondo", IconSize);
+        icon = BuildIcon("Espiral", "Icons/icono_espiral_fuera", IconSize * SpiralFill);
+        back.anchoredPosition = icon.anchoredPosition = new Vector2(0f, IconSize * 0.5f + 30f);
+    }
 
-        Texture2D tex = Resources.Load<Texture2D>("Icons/icono_inventario");
-        RawImage raw = iconGo.GetComponent<RawImage>();
-        raw.texture = tex;
-        float aspect = tex != null ? (float)tex.width / tex.height : 1f;
-        icon.sizeDelta = new Vector2(IconSize * aspect, IconSize);
+    private RectTransform BuildIcon(string objectName, string resource, float height)
+    {
+        GameObject iconGo = new GameObject(objectName, typeof(RectTransform), typeof(RawImage));
+        iconGo.transform.SetParent(transform, false);
+        RectTransform rect = (RectTransform)iconGo.transform;
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+
+        Texture2D tex = Resources.Load<Texture2D>(resource);
+        iconGo.GetComponent<RawImage>().texture = tex;
+        // Las dos imágenes son casi cuadradas; el ancho de la textura importada puede venir cambiado, así que no se usa
+        rect.sizeDelta = new Vector2(height, height);
+        return rect;
     }
 
     private void Update()
     {
         if (icon != null)
-            icon.Rotate(0f, 0f, -SpinSpeed * Time.unscaledDeltaTime);
+            icon.Rotate(0f, 0f, -SpinSpeed * Mathf.Min(Time.unscaledDeltaTime, 0.033f));
     }
 
     private IEnumerator LoadRoutine(string sceneName)
@@ -77,9 +86,13 @@ public class LoadingScreen : MonoBehaviour
         yield return FadeTo(1f);
 
         float shownAt = Time.unscaledTime;
+        // Carga en segundo plano con poca prioridad: la espiral sigue girando fluida
+        ThreadPriority previous = Application.backgroundLoadingPriority;
+        Application.backgroundLoadingPriority = ThreadPriority.Low;
         AsyncOperation op = SceneManager.LoadSceneAsync(sceneName);
         if (op == null)
         {
+            Application.backgroundLoadingPriority = previous;
             // Escena que no está en el build: no dejar la pantalla tapada para siempre
             IsLoading = false;
             Destroy(gameObject);
@@ -93,6 +106,15 @@ public class LoadingScreen : MonoBehaviour
         op.allowSceneActivation = true;
         while (!op.isDone)
             yield return null;
+        Application.backgroundLoadingPriority = previous;
+
+        // El reparto de ítems del mapa se hace de a poco: se espera a que termine, con tope por si algo falla
+        float waited = 0f;
+        while (Game.Collectibles.CollectibleSpawner.Pending > 0 && waited < 8f)
+        {
+            waited += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            yield return null;
+        }
 
         float settle = 0f;
         while (settle < SettleTime)

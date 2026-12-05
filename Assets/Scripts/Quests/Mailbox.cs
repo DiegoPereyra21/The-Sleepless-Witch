@@ -115,11 +115,10 @@ public class Mailbox : Interactable
         System.Random random = new System.Random(seed + day * 7919);
 
         List<QuestData> catalog = BuildCatalog();
-        // El último día no llegan pedidos (se cobrarían recién al dormir, y esa noche termina todo):
-        // solo las cartas de las historias. Por eso las historias tienen que terminar el día anterior
-        int lastOrderDay = GameProgressManager.TotalDays - 1;
-        int lanes = day > lastOrderDay ? 0 : day == 1 ? FirstDayLanes : LaneCount;
-        int daysLeft = lastOrderDay - day + 1;
+        // Como la paga es inmediata, el último día también llegan pedidos: sirven para juntar el oro justo.
+        // Las historias tienen que alcanzar a terminarse dentro de la partida
+        int lanes = day == 1 ? FirstDayLanes : LaneCount;
+        int daysLeft = GameProgressManager.TotalDays - day + 1;
 
         for (int lane = 0; lane < LaneCount; lane++)
         {
@@ -287,8 +286,6 @@ public class Mailbox : Interactable
             string message;
             if (GameProgressManager.Instance.SleepIngredientObtained)
                 message = "Ya no tengo cabeza para más pedidos. Ahora solo importa la poción del sueño pesado.";
-            else if (!TutorialModeFlag.IsActive && GameProgressManager.Instance.CurrentDay >= GameProgressManager.TotalDays)
-                message = "Hoy no espero pedidos: lo que entregue ya no lo cobraría a tiempo. Lo único que importa es la poción del sueño pesado.";
             else
                 message = HomeStorage.Instance.Packages.Count > 0
                     ? "No hay cartas, y ningún paquete mío coincide con un pedido."
@@ -314,20 +311,20 @@ public class Mailbox : Interactable
 
         foreach (QuestData quest in questManager.ActiveQuests)
         {
-            if (quest == null || questManager.PendingDeliveries.Contains(quest)) continue;
+            if (quest == null || questManager.DeliveredQuests.Contains(quest)) continue;
             if (parcels.Remove(quest.Potion)) result.Add(quest);
         }
 
         return result;
     }
 
-    // La paga llega al despertar
+    // La paga se cobra en el momento
     private void Deliver(List<QuestData> quests)
     {
         foreach (QuestData quest in quests)
         {
             HomeStorage.Instance.RemovePackage(quest.Potion);
-            questManager.MarkPendingDelivery(quest);
+            questManager.MarkDelivered(quest);
         }
 
         GameSaveSystem.SaveAll(questManager);
@@ -336,8 +333,8 @@ public class Mailbox : Interactable
         foreach (QuestData quest in quests) reward += quest.MoneyReward;
 
         DialogueUI.Instance.ShowMessage("Ofelia", quests.Count == 1
-            ? $"Dejé el paquete en el buzón. +{reward} de oro por cobrar cuando duerma."
-            : $"Dejé {quests.Count} paquetes en el buzón. +{reward} de oro por cobrar cuando duerma.");
+            ? $"Dejé el paquete en el buzón. Cobré {reward} de oro."
+            : $"Dejé {quests.Count} paquetes en el buzón. Cobré {reward} de oro.");
 
         OnDelivered?.Invoke();
     }

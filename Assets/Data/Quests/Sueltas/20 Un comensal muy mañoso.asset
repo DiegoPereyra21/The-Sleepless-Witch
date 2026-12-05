@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "Un comensal muy ma\xF1oso"
   client: {fileID: 11400000, guid: 8e5bfde2a2ebd0a409343f7d64367bb6, type: 2}
   potion: {fileID: 11400000, guid: d66f877dfea2bb2428dce39dbf0277fc, type: 2}
-  moneyReward: 18
+  moneyReward: 14
   availableDay: 2
   summaryEs: "Eallis quiere una poci\xF3n podrida para que todo lo dem\xE1s le sepa
     rico."

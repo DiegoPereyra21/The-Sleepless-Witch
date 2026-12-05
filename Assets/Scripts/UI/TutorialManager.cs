@@ -259,7 +259,7 @@ public class TutorialManager : MonoBehaviour
     {
         foreach (QuestData quest in questManager.ActiveQuests)
         {
-            if (!questManager.PendingDeliveries.Contains(quest))
+            if (!questManager.DeliveredQuests.Contains(quest))
                 return false;
         }
 
@@ -469,10 +469,10 @@ public class TutorialManager : MonoBehaviour
         if (doorInteraction != null) doorInteraction.EntryBlocked = false;
         GameProgressManager.Instance.BreakDawn(); // en el tutorial el amanecer llega acá
         int pay = 0;
-        foreach (QuestData delivered in questManager.PendingDeliveries)
+        foreach (QuestData delivered in questManager.DeliveredQuests)
             pay += delivered.MoneyReward;
 
-        Show("Ya amaneció. Cobrás " + TutorialUI.Item(pay + " monedas") + " al despertar. Subí a la cama.");
+        Show("Ya amaneció. Cobraste " + TutorialUI.Item(pay + " monedas") + " por los pedidos. Subí a la cama.");
     }
 
     // Llega otra carta: se vuelve a mirar el buzón, ahora con un pedido más largo

@@ -21,12 +21,12 @@ MonoBehaviour:
   ofeliaNote: Guardarla en vidrio. Nunca en la mano.
   model: {fileID: 3692877725328737120, guid: 474da7a8e12c6be49b2d3b2b9c0fe194, type: 3}
   ingredients:
-  - item: {fileID: 11400000, guid: 4fc1050208336f54781f3543f3583c2a, type: 2}
-    state: 0
-    amount: 1
-  - item: {fileID: 11400000, guid: a1b53aafc693db4418bdbd86d418e289, type: 2}
+  - item: {fileID: 11400000, guid: eb70433d7f9733b4fa22b9235f36b5ff, type: 2}
     state: 0
     amount: 2
-  - item: {fileID: 11400000, guid: f6ae417d5710f0e448489672d37a404a, type: 2}
+  - item: {fileID: 11400000, guid: f80b318ae5282834ab04b0f725614fc9, type: 2}
     state: 1
+    amount: 1
+  - item: {fileID: 11400000, guid: f040f4ab777c52e40b3a5bb6af14e13b, type: 2}
+    state: 0
     amount: 1

@@ -12743,7 +12743,7 @@ MonoBehaviour:
   lightIntensity: 16
   sparkleColor: {r: 1, g: 0.86, b: 0.5, a: 1}
   sparkleCount: 18
-  pace: 0.65
+  pace: 0.42
   flightDuration: 1
 --- !u!114 &133304903599816963
 MonoBehaviour:

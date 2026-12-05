@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Casa perdida
   client: {fileID: 11400000, guid: ebbd34b360003d04d82ea8eba66f520b, type: 2}
   potion: {fileID: 11400000, guid: feb569f1568ed474094c77425c51c792, type: 2}
-  moneyReward: 14
+  moneyReward: 11
   availableDay: 3
   summaryEs: "Deawen quiere una poci\xF3n de polvo de hadas para volar hasta su casa."
   summaryEn: Deawen wants a fairy dust potion to fly back home.

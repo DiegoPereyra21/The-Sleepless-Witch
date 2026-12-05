@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "El buen pr\xF3jimo"
   client: {fileID: 11400000, guid: ca00aaba9573fc941b6ba83b4a5b5bbd, type: 2}
   potion: {fileID: 11400000, guid: 1aac4414f1fb501428b2ddc810fe0062, type: 2}
-  moneyReward: 10
+  moneyReward: 8
   availableDay: 1
   summaryEs: "Moardat necesita una poci\xF3n de invisibilidad para robar grano."
   summaryEn: Moardat needs an invisibility potion to steal grain.

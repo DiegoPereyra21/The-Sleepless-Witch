@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Noche de bodas
   client: {fileID: 11400000, guid: 50eb64c06cf24014c9867e168e866e11, type: 2}
   potion: {fileID: 11400000, guid: f3bbd8fb0c7b6f7458ab82c030ee18d0, type: 2}
-  moneyReward: 14
+  moneyReward: 11
   availableDay: 4
   summaryEs: "Aeltur quiere una poci\xF3n de vigor arcano."
   summaryEn: Aeltur wants an arcane vigour potion.

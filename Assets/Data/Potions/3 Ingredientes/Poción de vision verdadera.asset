@@ -24,7 +24,10 @@ MonoBehaviour:
   ingredients:
   - item: {fileID: 11400000, guid: 20e2ca4a60d7f5f4287a10424bfc7183, type: 2}
     state: 0
-    amount: 3
-  - item: {fileID: 11400000, guid: a8e0b8ff55d9e914ea7e09c204f903ac, type: 2}
+    amount: 1
+  - item: {fileID: 11400000, guid: eb70433d7f9733b4fa22b9235f36b5ff, type: 2}
     state: 1
-    amount: 2
+    amount: 1
+  - item: {fileID: 11400000, guid: 6fdfb97b68293be43a68816a6544a3ee, type: 2}
+    state: 0
+    amount: 1

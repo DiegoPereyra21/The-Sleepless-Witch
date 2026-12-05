@@ -12,19 +12,9 @@ public class QuestManager : MonoBehaviour
 
     public IReadOnlyList<QuestData> ActiveQuests => activeQuests;
 
-    private readonly List<QuestData> pendingDeliveries = new List<QuestData>();
-    public IReadOnlyList<QuestData> PendingDeliveries => pendingDeliveries;
-
-    // Oro de los paquetes ya dejados en el buzón: se cobra al dormir
-    public int PendingReward
-    {
-        get
-        {
-            int total = 0;
-            foreach (QuestData quest in pendingDeliveries) total += quest.MoneyReward;
-            return total;
-        }
-    }
+    // Pedidos ya entregados: se pagaron en el momento y siguen en la lista hasta que se duerme
+    private readonly List<QuestData> deliveredQuests = new List<QuestData>();
+    public IReadOnlyList<QuestData> DeliveredQuests => deliveredQuests;
     public const int MaxActiveQuests = 3;
 
     // Quests ya entregadas: algunas cartas esperan a que otra se haya entregado
@@ -51,28 +41,28 @@ public class QuestManager : MonoBehaviour
         return true;
     }
 
-    public void MarkPendingDelivery(QuestData quest)
+    // El paquete llegó al buzón: la paga se cobra ahora
+    public void MarkDelivered(QuestData quest)
     {
-        if (pendingDeliveries.Contains(quest)) return;
-        pendingDeliveries.Add(quest);
+        if (deliveredQuests.Contains(quest)) return;
+        deliveredQuests.Add(quest);
+        GameProgressManager.Instance.AddMoney(quest.MoneyReward);
         OnQuestsChanged?.Invoke();
     }
 
-    public void ProcessPendingDeliveries()
+    // Al dormir los pedidos entregados se dan por cumplidos (ya están pagos)
+    public void CompleteDelivered()
     {
-        foreach (QuestData quest in pendingDeliveries)
-        {
-            GameProgressManager.Instance.AddMoney(quest.MoneyReward);
+        foreach (QuestData quest in deliveredQuests)
             CompleteQuest(quest);
-        }
 
-        pendingDeliveries.Clear();
+        deliveredQuests.Clear();
     }
 
     // El jugador desiste de un pedido activo; no vuelve a aparecer en el buzón
     public bool AbandonQuest(QuestData quest)
     {
-        if (!activeQuests.Contains(quest) || pendingDeliveries.Contains(quest)) return false;
+        if (!activeQuests.Contains(quest) || deliveredQuests.Contains(quest)) return false;
 
         activeQuests.Remove(quest);
         OnQuestsChanged?.Invoke();
@@ -95,9 +85,10 @@ public class QuestManager : MonoBehaviour
         foreach (QuestData quest in activeQuests)
             data.questIds.Add(quest.Id);
 
-        foreach (QuestData quest in pendingDeliveries)
+        foreach (QuestData quest in deliveredQuests)
             data.pendingDeliveryIds.Add(quest.Id);
 
+        data.paidOnDelivery = true;
         data.completedIds.AddRange(completedIds);
 
         string json = JsonUtility.ToJson(data);
@@ -110,7 +101,7 @@ public class QuestManager : MonoBehaviour
     public void Load()
     {
         activeQuests.Clear();
-        pendingDeliveries.Clear();
+        deliveredQuests.Clear();
         completedIds.Clear();
 
         if (TutorialModeFlag.IsActive)
@@ -139,11 +130,26 @@ public class QuestManager : MonoBehaviour
         if (data.completedIds != null)
             completedIds.UnionWith(data.completedIds);
 
+        bool migrated = false;
         foreach (string id in data.pendingDeliveryIds)
         {
             QuestData quest = database.FindQuest(id);
-            if (quest != null)
-                pendingDeliveries.Add(quest);
+            if (quest == null) continue;
+
+            deliveredQuests.Add(quest);
+            // Las partidas viejas cobraban recién al dormir: lo entregado sin cobrar se paga ahora
+            if (!data.paidOnDelivery && GameProgressManager.Instance != null)
+            {
+                GameProgressManager.Instance.AddMoney(quest.MoneyReward);
+                migrated = true;
+            }
+        }
+
+        // Se guarda ya, o cada carga volvería a pagar lo mismo
+        if (migrated)
+        {
+            GameProgressManager.Instance.Save();
+            Save();
         }
 
         OnQuestsChanged?.Invoke();
@@ -156,6 +162,7 @@ public class QuestManager : MonoBehaviour
         public List<string> questIds = new List<string>();
         public List<string> pendingDeliveryIds = new List<string>();
         public List<string> completedIds = new List<string>();
+        public bool paidOnDelivery;
     }
 
     // Con el ojo de leprechaun lo único que importa es la poción del sueño:

@@ -22,6 +22,12 @@ public class InteractableOutline : MonoBehaviour
         SetHighlighted(false);
     }
 
+    // Por si el contorno del dibujo quedó prendido de origen: se vuelve a apagar al activarse y en el primer cuadro,
+    // así nada arranca resaltado hasta que se lo mire
+    private void OnEnable() => Apply();
+
+    private void Start() => Apply();
+
     public void SetHighlighted(bool value)
     {
         highlighted = value;

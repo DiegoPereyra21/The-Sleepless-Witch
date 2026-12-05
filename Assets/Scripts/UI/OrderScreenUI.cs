@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -29,6 +30,10 @@ public class OrderScreenUI : MonoBehaviour
     private bool busy;
     private int totalLetters;
     private int decidedLetters;
+
+    // Carta que se abre desde la lista de pedidos: solo se lee, no se acepta ni se rechaza
+    private bool readOnly;
+    private Action onClosed;
 
     private class Card
     {
@@ -82,6 +87,7 @@ public class OrderScreenUI : MonoBehaviour
         mailbox = source;
         isOpen = true;
         busy = false;
+        readOnly = false;
         decidedLetters = 0;
 
         stack.Clear();
@@ -103,6 +109,40 @@ public class OrderScreenUI : MonoBehaviour
         pauseScope.Begin();
     }
 
+    // Muestra la carta de un pedido ya aceptado, sin botones de decisión. "closed" se llama al cerrarla.
+    public void ShowLetter(QuestData quest, Action closed)
+    {
+        if (isOpen || quest == null) return;
+
+        mailbox = null;
+        isOpen = true;
+        busy = false;
+        readOnly = true;
+        onClosed = closed;
+        decidedLetters = 0;
+
+        stack.Clear();
+        cards.Clear();
+
+        Card card = BuildCard(quest, null);
+        cards.Add(card);
+        stack.Add(card.Panel);
+        totalLetters = 1;
+
+        Arrange(false);
+        overlay.style.display = DisplayStyle.Flex;
+        // La lista de pedidos que la abrió ya tiene el juego en pausa: la carta no vuelve a pausar ni a soltar nada
+    }
+
+    // Cierra la carta de solo lectura sin avisar a quien la abrió (por ejemplo, porque se cierra la lista entera)
+    public static void CloseReadOnly()
+    {
+        if (!IsOpen || !Instance.readOnly) return;
+
+        Instance.onClosed = null;
+        Instance.Close();
+    }
+
     public void Close()
     {
         if (!isOpen) return;
@@ -111,7 +151,12 @@ public class OrderScreenUI : MonoBehaviour
         overlay.style.display = DisplayStyle.None;
         stack.Clear();
         cards.Clear();
-        pauseScope.End();
+        if (!readOnly) pauseScope.End();
+
+        Action callback = onClosed;
+        onClosed = null;
+        readOnly = false;
+        callback?.Invoke();
     }
 
     private Card BuildCard(QuestData letter, Mailbox.StoryNote? note)
@@ -176,13 +221,7 @@ public class OrderScreenUI : MonoBehaviour
 
     private static string BuildMessage(QuestData letter, string body)
     {
-        string potion = letter.Potion != null ? letter.Potion.DisplayName : "";
-        string request = "";
-
-        if (!string.IsNullOrEmpty(potion))
-            request = GameText.Pick($"Necesito: {potion}.", $"I need: {potion}.") + "\n";
-
-        request += GameText.Pick($"Pago: {letter.MoneyReward} monedas.", $"Reward: {letter.MoneyReward} coins.");
+        string request = GameText.Pick($"Pago: {letter.MoneyReward} monedas.", $"Reward: {letter.MoneyReward} coins.");
 
         // Si el último párrafo ya firma con el nombre del cliente, el pedido va antes de la despedida
         string client = letter.ClientName;
@@ -273,6 +312,13 @@ public class OrderScreenUI : MonoBehaviour
 
         Card top = cards[0];
 
+        if (readOnly)
+        {
+            top.Accept.style.display = DisplayStyle.None;
+            top.Reject.style.display = DisplayStyle.None;
+            return;
+        }
+
         // Las noticias no piden nada: se guardan y listo
         if (top.Note.HasValue)
         {
@@ -297,6 +343,9 @@ public class OrderScreenUI : MonoBehaviour
     private void RefreshCounter()
     {
         if (counter == null) return;
+
+        counter.style.display = readOnly ? DisplayStyle.None : DisplayStyle.Flex;
+        if (readOnly) return;
 
         int current = Mathf.Min(decidedLetters + 1, totalLetters);
         counter.text = GameText.Pick($"Carta {current} de {totalLetters}", $"Letter {current} of {totalLetters}");

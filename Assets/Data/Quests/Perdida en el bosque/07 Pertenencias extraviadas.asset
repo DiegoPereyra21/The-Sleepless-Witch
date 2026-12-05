@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Pertenencias extraviadas
   client: {fileID: 11400000, guid: ebbd34b360003d04d82ea8eba66f520b, type: 2}
   potion: {fileID: 11400000, guid: f1125af579d2f7c44b69cdfa428c9127, type: 2}
-  moneyReward: 10
+  moneyReward: 8
   availableDay: 2
   summaryEs: "Deawen necesita una poci\xF3n de visi\xF3n verdadera para encontrar
     sus cosas."

@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Medidas desesperadas
   client: {fileID: 11400000, guid: 6d6ce2c1c3348c943a503a9b561ab5a2, type: 2}
   potion: {fileID: 11400000, guid: 29aa132c2346ab74085940edb3c37967, type: 2}
-  moneyReward: 20
+  moneyReward: 16
   availableDay: 2
   summaryEs: "Loserdar quiere una poci\xF3n de exilio para asustar a sus rivales."
   summaryEn: Loserdar wants an exile potion to scare his rivals.

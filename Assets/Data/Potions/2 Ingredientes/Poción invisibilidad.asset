@@ -22,9 +22,9 @@ MonoBehaviour:
   ofeliaNote: "La prob\xE9 para esquivar visitas. Funcion\xF3 hasta que estornud\xE9."
   model: {fileID: 8409905227460784093, guid: ce93568f9d53f9d49848498ad5535cb4, type: 3}
   ingredients:
-  - item: {fileID: 11400000, guid: 20e2ca4a60d7f5f4287a10424bfc7183, type: 2}
+  - item: {fileID: 11400000, guid: 3ddc0b359b13e7c43b560c21fe3b528c, type: 2}
     state: 0
-    amount: 1
+    amount: 2
   - item: {fileID: 11400000, guid: 6fdfb97b68293be43a68816a6544a3ee, type: 2}
     state: 1
-    amount: 2
+    amount: 1

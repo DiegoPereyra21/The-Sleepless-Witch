@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Una siesta, por favor
   client: {fileID: 11400000, guid: 87012aab3f36a9348b953c74d099ef97, type: 2}
   potion: {fileID: 11400000, guid: 87f9f695e80fedd40b6dfdff621d5abc, type: 2}
-  moneyReward: 14
+  moneyReward: 11
   availableDay: 2
   summaryEs: "Sarunel necesita una poci\xF3n de sue\xF1o para descansar un rato."
   summaryEn: Sarunel needs a sleeping potion to rest for a while.

@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Salida de caza a hurtadillas
   client: {fileID: 11400000, guid: 684db6993b9fdd7469648ad967c9d714, type: 2}
   potion: {fileID: 11400000, guid: 1dca3eb51ad38b1479332792fac0254e, type: 2}
-  moneyReward: 20
+  moneyReward: 16
   availableDay: 2
   summaryEs: "Dearfel pide una poci\xF3n de sangre falsa para poder salir de cacer\xEDa."
   summaryEn: Dearfel asks for a fake blood potion so he can go hunting.
