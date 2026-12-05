@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 3659460660bfc5e4f86a14c46a784996
+guid: 02537b5ae26a01d4781c766855021697
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
@@ -99,9 +99,9 @@ ModelImporter:
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
-  animationType: 2
+  animationType: 3
   humanoidOversampling: 1
-  avatarSetup: 0
+  avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0

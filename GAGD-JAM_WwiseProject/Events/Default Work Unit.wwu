@@ -119,6 +119,17 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_MUS_BadEnding" ID="{7E1E765A-C713-4BFA-9868-B9B78C6C1442}">
+					<ChildrenList>
+						<Action Name="" ID="{8F79E32F-3DD4-44F7-BC72-A5DF58E5B4DA}" ShortID="613131299">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="WistfulWaltzLoop" ID="{331D3662-F286-467A-BC08-EB4485737FF7}" WorkUnitID="{129C928C-6633-4E7A-A9C1-A240A4FE716E}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

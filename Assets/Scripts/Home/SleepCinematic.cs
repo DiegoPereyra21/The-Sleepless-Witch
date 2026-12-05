@@ -26,6 +26,12 @@ public class SleepCinematic : MonoBehaviour
     [Tooltip("Pausa al terminar de beber antes de pasar a negro")]
     [SerializeField, Min(0f)] private float endPause = 0.8f;
 
+    public Transform StandPoint => standPoint;
+    public Transform CameraAnchor => cameraAnchor;
+    public Transform CloseAnchor => closeAnchor;
+    public float FieldOfView => fieldOfView;
+    public float CloseFieldOfView => closeFieldOfView;
+
     public bool IsReady => standPoint != null && cameraAnchor != null && closeAnchor != null && drinkClip != null;
 
     public IEnumerator Play(PlayerInteractor player, Interactable owner)

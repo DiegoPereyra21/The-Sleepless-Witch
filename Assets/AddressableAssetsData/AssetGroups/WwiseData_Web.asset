@@ -140,6 +140,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a91750c783d58344db782c2c5abbe345
+    m_Address: Assets/WwiseData/Bank/Web/Event/Play_MUS_BadEnding.bnk
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d5c8dc22c0f63664d8e27d4015540fbf
     m_Address: Assets/WwiseData/Bank/Web/Event/Play_STG_Pickup.bnk
     m_ReadOnly: 0
@@ -152,6 +157,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d8cbc50a525d9e94f861a7242cfef047
     m_Address: Assets/WwiseData/Bank/Web/Media/1028783762.wem
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: df5245a44e225c44b976cd77e03c44b3
+    m_Address: Assets/WwiseData/Bank/Web/Media/168746497.wem
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

@@ -1,0 +1,46 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "4214630550",
+    "Type": "Event",
+    "GUID": "{7E1E765A-C713-4BFA-9868-B9B78C6C1442}",
+    "Language": "SFX",
+    "Hash": "{0F98BDE0-4E0E-ECA2-20E1-CC86D77E1A45}",
+    "ObjectPath": "Play_MUS_BadEnding",
+    "ShortName": "Play_MUS_BadEnding",
+    "Path": "Event/Play_MUS_BadEnding.bnk",
+    "Media": [
+     {
+      "Id": "168746497",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "Music\\Wistful Waltz.wav",
+      "Path": "Media/168746497.wem",
+      "CachePath": "CB/{CBCCDD93-DAFA-9226-9254-59E12B5EB144}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "4214630550",
+      "Name": "Play_MUS_BadEnding",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_MUS_BadEnding",
+      "GUID": "{7E1E765A-C713-4BFA-9868-B9B78C6C1442}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "168746497"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{AE71A543-6E4A-9294-17F9-59A93F5A4DBC}"
+ }
+}

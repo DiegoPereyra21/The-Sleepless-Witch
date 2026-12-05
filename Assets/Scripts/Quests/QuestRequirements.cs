@@ -32,7 +32,7 @@ public static class QuestRequirements
         HomeStorage storage = HomeStorage.Instance;
 
         if (progress == null || database == null || storage == null) return null;
-        if (!progress.SleepIngredientObtained || database.SleepPotion == null) return null;
+        if (!progress.SleepIngredientObtained || progress.SleepIngredientPending || database.SleepPotion == null) return null;
 
         return storage.HasCraftedPotion(database.SleepPotion) ? null : database.SleepPotion;
     }

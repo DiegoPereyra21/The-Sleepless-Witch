@@ -12,7 +12,7 @@ public class HUDController : MonoBehaviour
 
     private enum Objective
     {
-        CheckMailbox, Gather, GoHome, Brew, Pack, Deliver, BrewSleepPotion, BuySpecial, Rest
+        CheckMailbox, Gather, GoHome, Brew, Pack, Deliver, BrewSleepPotion, BuySpecial, CollectParcel, Rest
     }
 
     private const float ObjectivePollInterval = 0.5f;
@@ -225,6 +225,9 @@ public class HUDController : MonoBehaviour
         if (database != null && database.SleepPotion != null && storage.HasCraftedPotion(database.SleepPotion))
             return Objective.Rest;
 
+        // Pagado el ingrediente, lo primero es ir al buzón por él
+        if (progress.SleepIngredientPending) return Objective.CollectParcel;
+
         // Con el ojo de leprechaun en la mano, la poción del sueño pesado también hay que juntarla y prepararla
         bool brewingSleep = QuestRequirements.GetSleepPotionToBrew() != null;
         bool anythingToBrew = uncovered.Count > 0 || brewingSleep;
@@ -264,6 +267,10 @@ public class HUDController : MonoBehaviour
             case Objective.Pack: return GameText.Pick("Empaquetar pedidos", "Pack the orders");
             case Objective.Deliver: return GameText.Pick("Entregar pedidos al buzón", "Deliver orders to the mailbox");
             case Objective.BrewSleepPotion: return GameText.Pick("Preparar poción de sueño pesado", "Brew the deep sleep potion");
+            case Objective.CollectParcel:
+                return isOutside
+                    ? GameText.Pick("Recoger el paquete de Faelim en el buzón", "Pick up Faelim's parcel at the mailbox")
+                    : GameText.Pick("Salir a recoger el paquete de Faelim", "Go pick up Faelim's parcel");
             case Objective.BuySpecial: return GameText.Pick("Comprar ingrediente especial", "Buy the special ingredient");
             default: return GameText.Pick("Recostarse un rato", "Lie down for a while");
         }

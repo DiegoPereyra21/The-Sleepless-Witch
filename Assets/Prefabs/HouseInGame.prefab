@@ -1057,8 +1057,6 @@ MonoBehaviour:
   lookOffset: {x: 0, y: 0, z: 0}
   lookMargin: 0
   potionCost: 100
-  inventory: {fileID: 0}
-  basketDisplay: {fileID: 0}
 --- !u!114 &2202517281324824666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12407,6 +12405,7 @@ GameObject:
   m_Component:
   - component: {fileID: 273680581873183732}
   - component: {fileID: 5839986804055797748}
+  - component: {fileID: 3543208266994303479}
   m_Layer: 0
   m_Name: HouseInGame
   m_TagString: Untagged
@@ -12450,6 +12449,23 @@ MonoBehaviour:
   lights:
   - {fileID: 3625876864772568588}
   - {fileID: 5054520216565035356}
+  outdoorLights:
+  - {fileID: 2264565017175269120}
+  checkInterval: 0.25
+--- !u!114 &3543208266994303479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7291524775721839060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56ff3450eace084429256dcb6c591061, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteriorViewDistance
+  layerName: Collectible
+  distance: 80
 --- !u!1 &7304925949304051051
 GameObject:
   m_ObjectHideFlags: 0
@@ -24089,6 +24105,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: de323ad2a3cfdf243b60d73fd46c988c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9110855824203687824}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: de323ad2a3cfdf243b60d73fd46c988c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4195752841345359852}
   m_SourcePrefab: {fileID: 100100000, guid: de323ad2a3cfdf243b60d73fd46c988c, type: 3}
 --- !u!23 &7593447912376769211 stripped
 MeshRenderer:
@@ -24177,6 +24196,7 @@ MonoBehaviour:
   lookMargin: 0
   questManager: {fileID: 0}
   cinematic: {fileID: 9110855824203687824}
+  shadowCinematic: {fileID: 4195752841345359852}
 --- !u!114 &8987404575913721677
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24249,6 +24269,45 @@ MonoBehaviour:
   playSeconds: 6.3
   blendTime: 0.4
   endPause: 0.8
+--- !u!114 &4195752841345359852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8242050026911153006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e15986978c016a489721880fa59633d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowCinematic
+  scene: {fileID: 9110855824203687824}
+  poseClip: {fileID: -203655887218126122, guid: b3cee4897ed2da44ea589770c5d60190, type: 3}
+  blendTime: 0.9
+  liftHeight: 0.85
+  liftSeconds: 4.8
+  bobHeight: 0.05
+  bobSeconds: 2.6
+  spinSpeed: 6
+  darkenDelay: 0
+  darkenSeconds: 7
+  endPause: 2.6
+  smokeMaterial: {fileID: 2100000, guid: b324ee29fd3435d42af1a90d37110b5d, type: 2}
+  smokeRate: 30
+  smokeRamp: 2.2
+  eyeMaterial: {fileID: 2100000, guid: 49e5034dba6e7b946a7dcd72534fa048, type: 2}
+  eyeCenter: {x: 0, y: 0.175, z: 0.29}
+  eyeSpacing: 0.22
+  eyeSize: 0.32
+  eyePush: 0.4
+  eyeStart: 0.35
+  endingMusic:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 869a493c943caa444b79a95047aa6f4e, type: 2}
+  pushAmount: 0.1
+  cameraFollow: 1.5
+  wideBonus: 22
 --- !u!4 &8730918887727161812 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: de323ad2a3cfdf243b60d73fd46c988c, type: 3}

@@ -196,13 +196,47 @@ public class DayTransition : MonoBehaviour
         }
     }
 
-    public void PlayDayIntro(int day, Action onComplete = null)
+    // withCatPage: al dormir, del día 2 en adelante, una página corta del gato contando cómo va todo
+    public void PlayDayIntro(int day, Action onComplete = null, bool withCatPage = false)
     {
         if (transitionCoroutine != null) return;
-        transitionCoroutine = StartCoroutine(PlayDayIntroRoutine(day, onComplete));
+        transitionCoroutine = StartCoroutine(PlayDayIntroRoutine(day, onComplete, withCatPage));
     }
 
-    private IEnumerator PlayDayIntroRoutine(int day, Action onComplete)
+    // Texto provisional de Faelim narrando cómo va Ofelia; el último se repite si la partida llega más lejos
+    private static string CatPage(int day)
+    {
+        int total = GameProgressManager.TotalDays;
+        int left = Mathf.Max(0, total - day);
+        int missing = Mathf.Max(0, SleepPotionBox.DefaultCost - GameProgressManager.Instance.Money);
+
+        if (day >= total)
+        {
+            return GameText.Pick(
+                "Hoy llega el paquete. Ofelia apenas se sostiene en pie y las ojeras ya le llegan al suelo. Si hoy no hay poción, no habrá mañana en que descansar.",
+                "The parcel arrives today. Ofelia can barely stand and her dark circles reach the floor. If there's no potion today, there will be no tomorrow to rest in.");
+        }
+
+        if (day == 2)
+        {
+            return GameText.Pick(
+                $"Ofelia se despertó con más ojeras que ayer. Faltan {left} días para que llegue el paquete, y ella sigue fingiendo que no está tan cansada.",
+                $"Ofelia woke up with even darker circles than yesterday. {left} days until the parcel arrives, and she keeps pretending she isn't that tired.");
+        }
+
+        if (missing > 0)
+        {
+            return GameText.Pick(
+                $"A Ofelia todavía le faltan {missing} monedas para abrir el sello del paquete, y quedan {left} días. Murmura que un pedido más y duerme... pero ambos sabemos que no es cierto.",
+                $"Ofelia is still {missing} coins short of breaking the parcel's seal, with {left} days left. She mutters that one more order and she'll sleep... but we both know that isn't true.");
+        }
+
+        return GameText.Pick(
+            $"Ofelia ya juntó el oro para el sello. Solo quedan {left} días de espera, y ella los llena de pociones para no pensar en la almohada.",
+            $"Ofelia has already gathered the gold for the seal. Only {left} days of waiting remain, and she fills them with potions so she won't think about her pillow.");
+    }
+
+    private IEnumerator PlayDayIntroRoutine(int day, Action onComplete, bool withCatPage = false)
     {
         PauseGame();
 
@@ -231,10 +265,30 @@ public class DayTransition : MonoBehaviour
             daySubtitle.text = GameText.Pick("El sol ya está alto...", "The sun is already up...");
         }
 
+        // La página de Faelim va primero, sobre negro; después entra el cartel del día con sus datos
+        bool catPage = withCatPage && day >= 2 && !TutorialModeFlag.IsActive;
+        if (catPage)
+        {
+            winScreen.style.display = DisplayStyle.Flex;
+            winScreen.style.opacity = 0f;
+            winLabel.style.fontSize = 44;
+            winLabel.text = "";
+
+            yield return FadeElement(winScreen, 0f, 1f);
+            yield return ShowStoryPages(new[] { CatPage(day) });
+        }
+
         transitionPanel.style.display = DisplayStyle.Flex;
         transitionPanel.style.opacity = 0f;
+        if (catPage) transitionPanel.BringToFront();
 
         yield return Fade(0f, 1f);
+
+        if (catPage)
+        {
+            winScreen.style.display = DisplayStyle.None;
+            winLabel.style.fontSize = StyleKeyword.Null;
+        }
 
         Coroutine breathingCoroutine = StartCoroutine(BreatheSubtitle());
         yield return new WaitForSecondsRealtime(textDuration);
@@ -283,14 +337,20 @@ public class DayTransition : MonoBehaviour
         string[] pages =
         {
             GameText.Pick(
-                "Hace noches que no puedo dormir.\nY una bruja sin dormir... empieza a perder la cabeza.",
-                "I haven't slept in nights.\nAnd a witch without sleep... starts to lose her mind."),
+                "En las profundidades del bosque encantado, vivía una bruja muy despistada. Sin embargo, sus dificultades para dormir eran lo que ahora más le preocupaba.",
+                "In the depths of the enchanted forest lived a very absent-minded witch. Yet her trouble sleeping was what worried her most now."),
             GameText.Pick(
-                $"La poción de sueño me ayudaría, pero me quedé sin el ingrediente especial.\nYa lo encargué, pero tendré que pagarle {cost} de oro al gato en {days} días o no me lo dará.",
-                $"A sleep potion would help me, but I ran out of the special ingredient.\nI've already ordered it, but I'll have to pay the cat {cost} gold in {days} days or he won't give it to me."),
+                "\"Anoche tomé mi última poción del sueño pesado, ¡este insomnio me tiene harta!\", exclamó ella frustrada, ya que su receta especial era lo único que la ayudaba a dormir.",
+                "\"Last night I drank my last deep sleep potion, this insomnia has me fed up!\", she exclaimed in frustration, since her special recipe was the only thing that helped her sleep."),
             GameText.Pick(
-                $"Hasta entonces voy a juntar ingredientes en el bosque, preparar pociones y cumplir pedidos.\nTengo {days} días para reunir el oro del gato.",
-                $"Until then I'll gather ingredients in the forest, brew potions and fill orders.\nI have {days} days to raise the cat's gold.")
+                $"\"Ya envié a Faelim a encargar el ingrediente que me falta, pero llega en {days - 1} días. Debería ponerme a preparar pedidos para ganar oro\", pensó cansada para sí misma.",
+                $"\"I've already sent Faelim to order the ingredient I'm missing, but it arrives in {days - 1} days. I should start preparing orders to earn gold\", she thought wearily to herself."),
+            GameText.Pick(
+                $"\"Si no tengo {cost} monedas a tiempo, no voy a poder abrir el sello mágico del paquete... Malditos mercaderes avaros, ¡¿qué tan difícil puede ser conseguir el ojo de leprechaun?! ¡Qué descaro!\"",
+                $"\"If I don't have {cost} coins in time, I won't be able to break the package's magic seal... Damn greedy merchants, how hard can it be to get a leprechaun's eye?! The nerve!\""),
+            GameText.Pick(
+                $"\"Mi cuerpo existe arraigado al mundo mortal, por lo que no puedo estar más de {days} días sin dormir. Los entes de mi naturaleza colapsamos de formas retorcidas que quisiera no experimentar...\", recordó la bruja levantándose a trabajar.",
+                $"\"My body exists rooted in the mortal world, so I can't go more than {days} days without sleep. Beings of my nature collapse in twisted ways I'd rather not experience...\", the witch remembered as she got up to work.")
         };
 
         yield return ShowStoryPages(pages);
@@ -453,8 +513,8 @@ public class DayTransition : MonoBehaviour
         string[] pages =
         {
             GameText.Pick(
-                "El gato cumplió su palabra.\nCon el ingrediente especial, la poción de sueño quedó lista.",
-                "The cat kept his word.\nWith the special ingredient, the sleep potion was finally ready."),
+                "Faelim cumplió su palabra.\nCon el ingrediente especial, la poción de sueño quedó lista.",
+                "Faelim kept his word.\nWith the special ingredient, the sleep potion was finally ready."),
             GameText.Pick(
                 "Un trago, y el bosque por fin se quedó en silencio.\nAl fin puedo descansar de verdad.",
                 "One sip, and the forest finally went quiet.\nAt last I can truly rest."),
@@ -482,12 +542,13 @@ public class DayTransition : MonoBehaviour
         element.style.opacity = to;
     }
 
-    public void PlayLoseEnding()
+    // beforeExit corre al terminar el texto, antes de volver al menú (por ejemplo, para bajar la música)
+    public void PlayLoseEnding(IEnumerator beforeExit = null)
     {
-        StartCoroutine(PlayLoseEndingRoutine());
+        StartCoroutine(PlayLoseEndingRoutine(beforeExit));
     }
 
-    private IEnumerator PlayLoseEndingRoutine()
+    private IEnumerator PlayLoseEndingRoutine(IEnumerator beforeExit)
     {
         endingPlaying = true;
         PauseGame();
@@ -509,8 +570,8 @@ public class DayTransition : MonoBehaviour
                     "Tenía el ingrediente especial, pero no llegué a preparar la poción.\nEl tiempo se me escurrió entre los dedos.",
                     "I had the special ingredient, but I never managed to brew the potion.\nTime slipped through my fingers.")
                 : GameText.Pick(
-                    "Llegó el día y no tenía el oro.\nEl gato se fue con el ingrediente especial y no volvió a mirarme.",
-                    "The day came and I didn't have the gold.\nThe cat left with the special ingredient and never looked back."),
+                    "Llegó el día y no tenía el oro.\nFaelim se fue con el ingrediente especial y no volvió a mirarme.",
+                    "The day came and I didn't have the gold.\nFaelim left with the special ingredient and never looked back."),
             GameText.Pick(
                 "Sin la poción, las noches se hicieron eternas...\ny la locura terminó de consumirme.",
                 "Without the potion, the nights became endless...\nand madness finally consumed me."),
@@ -518,6 +579,8 @@ public class DayTransition : MonoBehaviour
         };
 
         yield return ShowStoryPages(pages);
+
+        if (beforeExit != null) yield return beforeExit;
 
         Time.timeScale = 1f;
         LoadingScreen.Load("MainMenu");

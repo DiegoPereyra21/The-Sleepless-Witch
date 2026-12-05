@@ -710,6 +710,41 @@
     ]
    },
    {
+    "Id": "4214630550",
+    "Type": "Event",
+    "GUID": "{7E1E765A-C713-4BFA-9868-B9B78C6C1442}",
+    "Language": "SFX",
+    "Hash": "{0F98BDE0-4E0E-ECA2-20E1-CC86D77E1A45}",
+    "ObjectPath": "Play_MUS_BadEnding",
+    "ShortName": "Play_MUS_BadEnding",
+    "Path": "Event/Play_MUS_BadEnding.bnk",
+    "Media": [
+     {
+      "Id": "168746497",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "Music\\Wistful Waltz.wav",
+      "Path": "Media/168746497.wem",
+      "CachePath": "CB/{CBCCDD93-DAFA-9226-9254-59E12B5EB144}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "4214630550",
+      "Name": "Play_MUS_BadEnding",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_MUS_BadEnding",
+      "GUID": "{7E1E765A-C713-4BFA-9868-B9B78C6C1442}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "168746497"
+       }
+      ]
+     }
+    ]
+   },
+   {
     "Id": "4243441902",
     "Type": "Event",
     "GUID": "{00063086-C8F5-4E31-B546-3BA30C57B3FC}",
@@ -732,6 +767,6 @@
     ]
    }
   ],
-  "FileHash": "{EF49CB75-1D50-2675-9A8D-7BA86EF4BA21}"
+  "FileHash": "{C2FEC307-3BA8-C943-CE27-EB7B87EE4C95}"
  }
 }

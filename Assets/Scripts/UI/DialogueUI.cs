@@ -14,6 +14,10 @@ public class DialogueUI : MonoBehaviour
 
     private const string PortraitClass = "has-portrait";
 
+    // Margen que se deja entre el cartel y las listas del costado
+    private const float SideClearance = 24f;
+
+    private VisualElement uiRoot;
     private VisualElement root;
     private Label nameLabel;
     private Label textLabel;
@@ -23,7 +27,7 @@ public class DialogueUI : MonoBehaviour
     {
         Instance = this;
 
-        VisualElement uiRoot = GetComponent<UIDocument>().rootVisualElement;
+        uiRoot = GetComponent<UIDocument>().rootVisualElement;
         root = uiRoot.Q<VisualElement>("ConversationPanel");
         nameLabel = root.Q<Label>("ConversationName");
         textLabel = root.Q<Label>("Conversation");
@@ -73,6 +77,13 @@ public class DialogueUI : MonoBehaviour
     {
         isShowing = true;
         root.style.display = DisplayStyle.Flex;
+
+        // Con el layout ya calculado se aparta de la lista de ingredientes y sus pestañas
+        for (int frame = 0; frame < 5 && root.worldBound.width <= 0f; frame++)
+            yield return null;
+        yield return null;
+        AvoidSidePanels();
+
         yield return Fade(0f, 1f);
 
         yield return new WaitForSeconds(duration);
@@ -83,6 +94,42 @@ public class DialogueUI : MonoBehaviour
         activeRoutine = null;
     }
     
+    // Centrado abajo de la brújula; si choca con la lista de ingredientes (a la izquierda) se corre a la derecha de ella
+    private void AvoidSidePanels()
+    {
+        root.style.left = StyleKeyword.Null;
+        root.style.translate = StyleKeyword.Null;
+        root.style.maxWidth = StyleKeyword.Null;
+        root.style.top = StyleKeyword.Null;
+        root.MarkDirtyRepaint();
+
+        float limit = 0f;
+        foreach (string name in new[] { "IngredientPickupList", "IngredientTabs", "QuestJournalRoot" })
+        {
+            VisualElement side = uiRoot.Q<VisualElement>(name);
+            if (side == null || side.resolvedStyle.display == DisplayStyle.None) continue;
+            if (side.resolvedStyle.visibility == Visibility.Hidden) continue;
+
+            Rect bounds = side.worldBound;
+            if (bounds.width <= 0f || bounds.height <= 0f) continue;
+            limit = Mathf.Max(limit, bounds.xMax);
+        }
+
+        // Pasa el ancho que le toca antes de medir
+        Rect panel = root.worldBound;
+        if (limit <= 0f || panel.width <= 0f) return;
+
+        limit += SideClearance;
+        if (panel.xMin >= limit) return;
+
+        float screenWidth = uiRoot.panel.visualTree.layout.width;
+        float maxWidth = Mathf.Max(320f, screenWidth - limit - SideClearance);
+
+        root.style.maxWidth = maxWidth;
+        root.style.translate = new Translate(0, 0);
+        root.style.left = limit;
+    }
+
     private IEnumerator Fade(float from, float to)
     {
         float elapsed = 0f;

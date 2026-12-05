@@ -336,6 +336,25 @@
 				</Event>
 			</Events>
 		</SoundBank>
+		<SoundBank Id="4214630550" Type="Event" GUID="{7E1E765A-C713-4BFA-9868-B9B78C6C1442}" Language="SFX" Hash="{0F98BDE0-4E0E-ECA2-20E1-CC86D77E1A45}">
+			<ObjectPath>Play_MUS_BadEnding</ObjectPath>
+			<ShortName>Play_MUS_BadEnding</ShortName>
+			<Path>Event/Play_MUS_BadEnding.bnk</Path>
+			<Media>
+				<File Id="168746497" Language="SFX" Streaming="false" Location="Loose">
+					<ShortName>Music\Wistful Waltz.wav</ShortName>
+					<Path>Media/168746497.wem</Path>
+					<CachePath>CB/{CBCCDD93-DAFA-9226-9254-59E12B5EB144}.wem</CachePath>
+				</File>
+			</Media>
+			<Events>
+				<Event Id="4214630550" Name="Play_MUS_BadEnding" ObjectPath="\Events\Default Work Unit\Play_MUS_BadEnding" GUID="{7E1E765A-C713-4BFA-9868-B9B78C6C1442}" DurationType="Infinite">
+					<MediaRefs>
+						<MediaRef Id="168746497"/>
+					</MediaRefs>
+				</Event>
+			</Events>
+		</SoundBank>
 		<SoundBank Id="4243441902" Type="Event" GUID="{00063086-C8F5-4E31-B546-3BA30C57B3FC}" Language="SFX" Hash="{FDB06760-B43A-5E05-07E3-677004BC09A6}">
 			<ObjectPath>Stop_MUS_MainMenu</ObjectPath>
 			<ShortName>Stop_MUS_MainMenu</ShortName>
@@ -345,5 +364,5 @@
 			</Events>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{2C355D51-41B0-AA0C-CF0C-FFC34EBEA457}</FileHash>
+	<FileHash>{556C68BF-0981-04B7-A5FF-48BAC71BF0D7}</FileHash>
 </SoundBanksInfo>

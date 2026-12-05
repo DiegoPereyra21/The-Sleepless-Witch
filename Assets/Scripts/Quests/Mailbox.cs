@@ -72,6 +72,9 @@ public class Mailbox : Interactable
     public IReadOnlyList<StoryNote> Notes => notes;
     public bool HasMail => inbox.Count > 0 || notes.Count > 0;
 
+    // El ingrediente especial ya pagado espera en el buzón hasta que Ofelia lo recoja
+    public bool HasSleepParcel => GameProgressManager.Instance.SleepIngredientPending;
+
     public int RemainingCount => GameProgressManager.Instance.SleepIngredientObtained ? notes.Count : inbox.Count + notes.Count;
 
     private void Awake() => Load();
@@ -250,6 +253,8 @@ public class Mailbox : Interactable
     {
         get
         {
+            if (HasSleepParcel) return Localized("Recoger el paquete de Faelim", "Pick up Faelim's parcel");
+
             int count = DeliverableCount;
             if (count == 0) return Localized("Revisar el buzón", "Check the mailbox");
 
@@ -264,6 +269,12 @@ public class Mailbox : Interactable
     // Primero se dejan los paquetes; sin nada para dejar, se leen las cartas
     public override void Interact(PlayerInteractor player)
     {
+        if (HasSleepParcel)
+        {
+            CollectSleepParcel();
+            return;
+        }
+
         List<QuestData> deliverable = FindDeliverable();
         if (deliverable.Count > 0)
         {
@@ -302,6 +313,32 @@ public class Mailbox : Interactable
         }
 
         OrderScreenUI.Instance.Open(this);
+    }
+
+    private void CollectSleepParcel()
+    {
+        PlayerInventory inventory = FindFirstObjectByType<PlayerInventory>();
+        ItemData ingredient = GameDatabase.Instance.SleepIngredient;
+
+        if (inventory == null || ingredient == null) return;
+
+        if (!inventory.TryAdd(ingredient))
+        {
+            DialogueUI.Instance.ShowMessage("Ofelia", GameText.Pick(
+                "Tengo el canasto lleno, no puedo llevarme el paquete todavía.",
+                "My basket is full, I can't take the parcel yet."));
+            return;
+        }
+
+        BasketDisplay basket = FindFirstObjectByType<BasketDisplay>();
+        if (basket != null) basket.Drop(ingredient, transform.position + Vector3.up * 1.5f);
+
+        GameProgressManager.Instance.MarkSleepIngredientCollected();
+        GameProgressManager.Instance.Save();
+
+        DialogueUI.Instance.ShowMessage("Ofelia", GameText.Pick(
+            "Faelim dejó el paquete en el buzón. ¡El ojo de leprechaun! Ahora a preparar la poción del sueño pesado.",
+            "Faelim left the parcel in the mailbox. The leprechaun's eye! Now to brew the deep sleep potion."));
     }
 
     private List<QuestData> FindDeliverable()

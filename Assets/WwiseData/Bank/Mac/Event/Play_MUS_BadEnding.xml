@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SoundBanksInfo Platform="Mac" BasePlatform="Mac" SchemaVersion="16" SoundBankVersion="172">
+	<SoundBanks>
+		<SoundBank Id="4214630550" Type="Event" GUID="{7E1E765A-C713-4BFA-9868-B9B78C6C1442}" Language="SFX" Hash="{0F98BDE0-4E0E-ECA2-20E1-CC86D77E1A45}">
+			<ObjectPath>Play_MUS_BadEnding</ObjectPath>
+			<ShortName>Play_MUS_BadEnding</ShortName>
+			<Path>Event/Play_MUS_BadEnding.bnk</Path>
+			<Media>
+				<File Id="168746497" Language="SFX" Streaming="false" Location="Loose">
+					<ShortName>Music\Wistful Waltz.wav</ShortName>
+					<Path>Media/168746497.wem</Path>
+					<CachePath>CB/{CBCCDD93-DAFA-9226-9254-59E12B5EB144}.wem</CachePath>
+				</File>
+			</Media>
+			<Events>
+				<Event Id="4214630550" Name="Play_MUS_BadEnding" ObjectPath="\Events\Default Work Unit\Play_MUS_BadEnding" GUID="{7E1E765A-C713-4BFA-9868-B9B78C6C1442}" DurationType="Infinite">
+					<MediaRefs>
+						<MediaRef Id="168746497"/>
+					</MediaRefs>
+				</Event>
+			</Events>
+		</SoundBank>
+	</SoundBanks>
+	<FileHash>{A70AF319-270C-658B-0FE8-811AB9552D74}</FileHash>
+</SoundBanksInfo>

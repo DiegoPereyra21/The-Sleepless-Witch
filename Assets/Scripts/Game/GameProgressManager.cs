@@ -48,6 +48,9 @@ public class GameProgressManager : MonoBehaviour
 
     public bool SleepIngredientObtained { get; private set; }
 
+    // Pagado a Faelim pero todavía en el buzón: hay que ir a recogerlo
+    public bool SleepIngredientPending { get; private set; }
+
     public bool TrySpendMoney(int amount)
     {
         if (Money < amount) return false;
@@ -58,6 +61,12 @@ public class GameProgressManager : MonoBehaviour
     public void MarkSleepIngredientObtained()
     {
         SleepIngredientObtained = true;
+        SleepIngredientPending = true;
+    }
+
+    public void MarkSleepIngredientCollected()
+    {
+        SleepIngredientPending = false;
     }
 
     public bool IsOutside { get; private set; }
@@ -137,6 +146,12 @@ public class GameProgressManager : MonoBehaviour
         }
 
         AkUnitySoundEngine.SetSwitch("TimeOfDay", IsNightActive ? "Night" : "Day", gameObject);
+    }
+
+    // Apaga la música de la casa con un fundido, para que otra cosa (un final) ocupe su lugar
+    public void FadeOutMusic(float seconds)
+    {
+        timeOfDayMusic.Stop(gameObject, Mathf.RoundToInt(seconds * 1000f));
     }
 
     private void StartMusic()
@@ -235,6 +250,7 @@ public class GameProgressManager : MonoBehaviour
         CurrentDay = 1;
         Money = 0;
         SleepIngredientObtained = false;
+        SleepIngredientPending = false;
         pendingStoryIntro = !TutorialModeFlag.IsActive;
         RequestWelcomeFade();
         StartNight();
@@ -274,7 +290,8 @@ public class GameProgressManager : MonoBehaviour
             isDay = !IsNightActive,
             nightTimeRemaining = NightTimeRemaining,
             dayTimeRemaining = DayTimeRemaining,
-            sleepIngredientObtained = SleepIngredientObtained
+            sleepIngredientObtained = SleepIngredientObtained,
+            sleepIngredientPending = SleepIngredientPending
         };
         string json = JsonUtility.ToJson(data);
 
@@ -311,6 +328,7 @@ public class GameProgressManager : MonoBehaviour
         NightTimeRemaining = data.isDay ? 0f : data.nightTimeRemaining > 0f ? data.nightTimeRemaining : nightDuration;
         DayTimeRemaining = data.dayTimeRemaining;
         SleepIngredientObtained = data.sleepIngredientObtained;
+        SleepIngredientPending = data.sleepIngredientObtained && data.sleepIngredientPending;
 
         // Las partidas viejas pagaban el ojo y lo recibían al día siguiente: se devuelve lo pagado
         if (data.sleepIngredientPurchased && !data.sleepIngredientObtained)
@@ -347,6 +365,7 @@ public class GameProgressManager : MonoBehaviour
         public float dayTimeRemaining;
         public bool sleepIngredientPurchased; //solo se lee, de partidas viejas
         public bool sleepIngredientObtained;
+        public bool sleepIngredientPending;
     }
     //fix no dejaba recolectar objetos 
     public void ResumeNight()

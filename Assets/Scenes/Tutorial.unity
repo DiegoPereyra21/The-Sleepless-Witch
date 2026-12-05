@@ -645,6 +645,10 @@ PrefabInstance:
       propertyPath: playerController
       value: 
       objectReference: {fileID: 1460837694}
+    - target: {fileID: 1083816014182988055, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1563482294408249439, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
@@ -652,6 +656,10 @@ PrefabInstance:
     - target: {fileID: 1583848654272445013, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764891872668285742, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2166817073692332614, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
       propertyPath: playerRoot
@@ -701,6 +709,10 @@ PrefabInstance:
       propertyPath: questManager
       value: 
       objectReference: {fileID: 1952524287}
+    - target: {fileID: 4476287608234598128, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4763481179810547892, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
@@ -708,6 +720,10 @@ PrefabInstance:
     - target: {fileID: 4776783998241400924, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 5422584779674494188, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5493438591194862085, guid: 1e4ef9b36895ee942a7c73a32c2fc293, type: 3}
       propertyPath: questManager

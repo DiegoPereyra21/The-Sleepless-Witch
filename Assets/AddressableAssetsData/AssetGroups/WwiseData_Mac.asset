@@ -90,6 +90,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 60cd684fe90cb8c48a3e8f0efd9066a9
+    m_Address: Assets/WwiseData/Bank/Mac/Event/Play_MUS_BadEnding.bnk
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 670426239974db74899aebf2e3c7f3d5
     m_Address: Assets/WwiseData/Bank/Mac/Media/504329888.wem
     m_ReadOnly: 0
@@ -127,6 +132,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 930668f4ece949547b708386c9a2564b
     m_Address: Assets/WwiseData/Bank/Mac/Media/869888867.wem
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 93583c191cf90864695776ad4bfba959
+    m_Address: Assets/WwiseData/Bank/Mac/Media/168746497.wem
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

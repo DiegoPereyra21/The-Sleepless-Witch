@@ -7,6 +7,8 @@ public class BedInteraction : TriggerInteractable
     [SerializeField] private QuestManager questManager;
     [Tooltip("Final bueno: Ofelia bebe la poción antes de la pantalla final")]
     [SerializeField] private SleepCinematic cinematic;
+    [Tooltip("Final malo: Ofelia levita y se vuelve una sombra antes de la pantalla final")]
+    [SerializeField] private ShadowCinematic shadowCinematic;
     private DayTransition dayTransition;
 
     private SleepPrompt prompt;
@@ -57,7 +59,7 @@ public class BedInteraction : TriggerInteractable
             questManager.CompleteDelivered();
             questManager.Save();
             ending = true;
-            dayTransition.PlayLoseEnding();
+            StartCoroutine(LoseRoutine(player));
             return;
         }
 
@@ -65,7 +67,7 @@ public class BedInteraction : TriggerInteractable
         questManager.CompleteDelivered();
         GameProgressManager.Instance.Sleep();
         GameSaveSystem.SaveAll(questManager);
-        dayTransition.PlayDayIntro(GameProgressManager.Instance.CurrentDay);
+        dayTransition.PlayDayIntro(GameProgressManager.Instance.CurrentDay, null, true);
     }
 
     private IEnumerator WinRoutine(PlayerInteractor player, PotionData potion)
@@ -77,6 +79,17 @@ public class BedInteraction : TriggerInteractable
         }
 
         dayTransition.PlayWinEnding();
+    }
+
+    private IEnumerator LoseRoutine(PlayerInteractor player)
+    {
+        if (shadowCinematic != null && shadowCinematic.IsReady)
+        {
+            dayTransition.HideHud();
+            yield return shadowCinematic.Play(player, this);
+        }
+
+        dayTransition.PlayLoseEnding(shadowCinematic != null ? shadowCinematic.FadeOutMusic(1.5f) : null);
     }
 
     private void Start()

@@ -196,21 +196,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IntroSequence
   slides:
   - backgroundImage: {fileID: 2800000, guid: cb0316811ae8d1e48946533f71943d2f, type: 3}
-    text: "En un rinc\xF3n apartado del bosque viv\xEDa una bruja con un problema
-      serio: hac\xEDa semanas que no lograba dormir una noche entera. Su \xFAnica
-      cura era una Poci\xF3n del Sue\xF1o Pesado... y esa noche descubri\xF3 que
-      se le hab\xEDa acabado."
+    text: "Anoche tom\xE9 mi \xFAltima poci\xF3n de sue\xF1o pesado, \xA1este insomnio me tiene harta! Aparte de mi receta especial nada me hace dormir..."
   - backgroundImage: {fileID: 2800000, guid: cb0316811ae8d1e48946533f71943d2f, type: 3}
-    text: "Para prepararla necesitaba un ingrediente rar\xEDsimo y car\xEDsimo, que
-      no crec\xEDa en ning\xFAn lugar cercano. Conseguirlo le iba a costar una fortuna
-      que, por supuesto, no ten\xEDa."
+    text: "Ya envi\xE9 a Faelim a encargar el ingrediente que me falta, pero llega en 4 d\xEDas. Deber\xEDa ponerme a preparar pedidos para ganar oro."
   - backgroundImage: {fileID: 2800000, guid: cb0316811ae8d1e48946533f71943d2f, type: 3}
-    text: "No le quedaba otra: tendr\xEDa que volver a tomar encargos de los aldeanos,
-      preparando pociones a cambio de monedas, hasta juntar lo suficiente para comprarlo."
+    text: "Si no tengo 100 monedas a tiempo no voy a poder abrir el sello m\xE1gico del paquete... \xA1malditos mercaderes avaros, cada mes suben el precio! \xBFQu\xE9 tal dif\xEDcil puede ser conseguir el ojo de un leprechaun?!"
   - backgroundImage: {fileID: 2800000, guid: cb0316811ae8d1e48946533f71943d2f, type: 3}
-    text: "Pero el insomnio no perdona: cada noche que pasaba sin dormir, algo en
-      su cabeza se iba soltando un poco m\xE1s. No ten\xEDa mucho tiempo antes de
-      perderse a s\xED misma por completo."
+    text: "Mi cuerpo existe arraigado al mundo mortal, no puedo estar m\xE1s de 5 d\xEDas sin dormir... los entes de mi naturaleza colapsamos de formas retorcidas que quisiera no experimentar..."
   continuePrompt: "Presion\xE1 E para continuar"
   finishPrompt: "Presion\xE1 E para comenzar la historia"
   fadeDuration: 0.5

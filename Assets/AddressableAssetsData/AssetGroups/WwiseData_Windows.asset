@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: WwiseData_Windows
   m_GUID: 9949b0ae8892bc24dbf7a1558339e282
   m_SerializeEntries:
+  - m_GUID: 0395d2aaede3f3e4891cd3508451caa5
+    m_Address: Assets/WwiseData/Bank/Windows/Event/Play_MUS_BadEnding.bnk
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 069a76c67a547ed4d97134e5d5eb508b
     m_Address: Assets/WwiseData/Bank/Windows/Media/358363011.wem
     m_ReadOnly: 0
@@ -102,6 +107,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8a82dd3cb9dffbc46952fa4cff4dda50
     m_Address: Assets/WwiseData/Bank/Windows/Media/228208572.wem
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8b01dcb6968e0464fb35609755054d9d
+    m_Address: Assets/WwiseData/Bank/Windows/Media/168746497.wem
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
