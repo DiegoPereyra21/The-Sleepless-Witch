@@ -2,16 +2,16 @@
     <Style src="project://database/Assets/UI/Grimoire/Grimoire.uss?fileID=7433441132597879392&amp;guid=5554ec0bfe576cd42a3a5492c445645b&amp;type=3#Grimoire"/>
     <ui:VisualElement name="Grimoire" class="grimoire">
         <ui:VisualElement name="BookContainer" class="book-container" style="height: 94%; width: 91%;">
-            <ui:VisualElement name="BookBackground" class="book-background" style="top: -10px;"/>
+            <ui:VisualElement name="BookBackground" class="book-background"/>
             <ui:VisualElement name="LeftPage" class="book-page left-page" style="background-image: none;">
                 <ui:VisualElement name="LeftPageContent" class="page-content"/>
             </ui:VisualElement>
             <ui:VisualElement name="BookSpine" class="book-spine" style="height: 873px;"/>
             <ui:VisualElement name="RightPage" class="book-page right-page">
                 <ui:VisualElement name="RightPageContent" class="page-content"/>
-                <ui:Button name="NextPageButton" text="›" class="page-button next-page" style="bottom: -1px; right: 0; background-image: resource(&quot;Icons/icono_esquina_oscuro1&quot;); background-color: rgba(100, 78, 126, 0); width: 128px; height: 128px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; border-top-left-radius: 0%; border-top-right-radius: 0%; border-bottom-right-radius: 0%; border-bottom-left-radius: 0%; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
+                <ui:Button name="NextPageButton" text="›" class="page-button next-page" style="bottom: 7px; right: 7px;"/>
             </ui:VisualElement>
-            <ui:Button name="PreviousPageButton" text="‹" class="page-button previous-page" style="bottom: 62px; left: 66px; width: 128px; height: 128px; background-color: rgba(100, 78, 126, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; border-top-left-radius: 0%; border-top-right-radius: 0%; border-bottom-right-radius: 0%; border-bottom-left-radius: 0%; background-image: resource(&quot;Icons/icono_esquina_oscuro2&quot;); rotate: 0; background-repeat: no-repeat no-repeat; translate: 0 14px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
+            <ui:Button name="PreviousPageButton" text="‹" class="page-button previous-page" style="bottom: 60px; left: 72px;"/>
             <ui:VisualElement name="PageIndicator" class="page-indicator" style="display: none; bottom: 13px; left: 840px;">
                 <ui:Label name="CurrentPage" text="1"/>
                 <ui:Label name="PageSeparator" text="/"/>
