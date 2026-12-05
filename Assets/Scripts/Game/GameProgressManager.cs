@@ -19,6 +19,8 @@ public class GameProgressManager : MonoBehaviour
 
     public event Action OnNightStarted;
     public event Action OnDayStarted;
+    // Solo cuando la noche termina de verdad (no al retomar una partida ya de día)
+    public event Action OnDawnBroke;
 
     [Header("Audio")]
     [SerializeField] private AK.Wwise.Event timeOfDayMusic;
@@ -206,6 +208,7 @@ public class GameProgressManager : MonoBehaviour
         Save();
 
         OnDayStarted?.Invoke();
+        OnDawnBroke?.Invoke();
     }
 
 

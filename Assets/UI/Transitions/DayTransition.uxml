@@ -2,8 +2,13 @@
     <ui:Template name="SleepPrompt" src="../HUD/SleepPrompt.uxml"/>
     <Style src="project://database/Assets/UI/Transitions/DayTransition.uss?fileID=7433441132597879392&amp;guid=23f04898b18fa0c419a01653055a5cbd&amp;type=3#DayTransition"/>
     <ui:VisualElement name="TransitionDayPanel" enabled="true" class="day-transition-panel" style="flex-grow: 1; display: none;">
+        <ui:VisualElement name="SkyStage" picking-mode="Ignore" class="sky-stage">
+            <ui:VisualElement name="SkyBodyOut" picking-mode="Ignore" class="sky-body"/>
+            <ui:VisualElement name="SkyBodyIn" picking-mode="Ignore" class="sky-body"/>
+        </ui:VisualElement>
         <ui:Label text="Dia 1" name="DayTransitionTitle" class="day-transition-title" style="-unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/JimNightshade-Regular.ttf?fileID=12800000&amp;guid=18f4c9b27a364ec4582c28b0363973e9&amp;type=3#JimNightshade-Regular&quot;); font-size: 160px;"/>
         <ui:Label text="Label" name="DayTransitionSubtitle" class="day-transition-subtitle" style="font-size: 100px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/JimNightshade-Regular.ttf?fileID=12800000&amp;guid=18f4c9b27a364ec4582c28b0363973e9&amp;type=3#JimNightshade-Regular&quot;); text-shadow: 0 0 10px rgba(0, 0, 0, 0);"/>
+        <ui:VisualElement name="SkySpacer" picking-mode="Ignore" class="sky-spacer"/>
         <ui:VisualElement name="TransitionIcons" class="transition-icons" style="flex-grow: 1; top: 150px; display: flex;">
             <ui:VisualElement name="Item1" class="transition-item" style="flex-grow: 1;">
                 <ui:Image name="money" class="transition-icon"/>
