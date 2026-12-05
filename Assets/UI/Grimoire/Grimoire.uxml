@@ -1,13 +1,13 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/Grimoire/Grimoire.uss?fileID=7433441132597879392&amp;guid=5554ec0bfe576cd42a3a5492c445645b&amp;type=3#Grimoire"/>
     <ui:VisualElement name="Grimoire" class="grimoire">
-        <ui:VisualElement name="BookContainer" class="book-container" style="height: 94%; width: 91%;">
-            <ui:VisualElement name="BookBackground" class="book-background" style="top: 2px; left: -29px;"/>
-            <ui:VisualElement name="LeftPage" class="book-page left-page" style="background-image: none;">
+        <ui:VisualElement name="BookContainer" class="book-container" style="height: 94%; width: 91%; display: flex;">
+            <ui:VisualElement name="BookBackground" class="book-background" style="top: 1px; left: -29px;"/>
+            <ui:VisualElement name="LeftPage" class="book-page left-page" style="background-image: resource(&quot;OldorWeathered Paper Bundle/paper6&quot;); -unity-background-image-tint-color: rgba(255, 255, 255, 0.588); border-left-color: rgb(180, 128, 55); border-right-color: rgb(180, 128, 55); border-top-color: rgb(180, 128, 55); border-bottom-color: rgb(180, 128, 55); border-top-width: 5px; border-bottom-width: 5px; border-left-width: 5px;">
                 <ui:VisualElement name="LeftPageContent" class="page-content"/>
             </ui:VisualElement>
-            <ui:VisualElement name="BookSpine" class="book-spine" style="height: 873px;"/>
-            <ui:VisualElement name="RightPage" class="book-page right-page">
+            <ui:VisualElement name="BookSpine" class="book-spine" style="height: 928px; background-color: rgb(181, 129, 56);"/>
+            <ui:VisualElement name="RightPage" class="book-page right-page" style="background-image: resource(&quot;OldorWeathered Paper Bundle/paper6 - Copy&quot;); -unity-background-image-tint-color: rgba(255, 255, 255, 0.588); border-top-width: 5px; border-right-width: 0; border-bottom-width: 5px; border-left-width: 5px; border-left-color: rgb(181, 129, 56); border-right-color: rgb(181, 129, 56); border-top-color: rgb(181, 129, 56); border-bottom-color: rgb(181, 129, 56);">
                 <ui:VisualElement name="RightPageContent" class="page-content"/>
                 <ui:Button name="NextPageButton" text="›" class="page-button next-page" style="bottom: -3px; right: -4px; background-color: rgba(100, 78, 126, 0); background-image: resource(&quot;Icons/icono_esquina_oscuro1&quot;); width: 128px; height: 128px; border-top-left-radius: 0%; border-top-right-radius: 0%; border-bottom-right-radius: 0%; border-bottom-left-radius: 0%; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
             </ui:VisualElement>
