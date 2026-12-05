@@ -55,15 +55,11 @@ public class RandomVisualVariant : MonoBehaviour
 
         currentInstance = Instantiate(model, transform.position, transform.rotation, transform);
 
-        List<Renderer> visible = new List<Renderer>();
-        foreach (Renderer candidate in currentInstance.GetComponentsInChildren<Renderer>())
-            if (candidate.enabled) visible.Add(candidate);
-
-        if (outlineRenderer != null && visible.Count > 0)
+        if (outlineRenderer != null && currentInstance.TryGetComponent(out Renderer renderer))
         {
             bool wasEnabled = outlineRenderer.enabled;
 
-            outlineRenderer.UpdateRenderers(visible);
+            outlineRenderer.UpdateRenderers(new List<Renderer> { renderer });
 
             if (!wasEnabled)
             {
