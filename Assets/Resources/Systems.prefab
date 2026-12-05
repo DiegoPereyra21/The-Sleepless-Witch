@@ -77,8 +77,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0771c177c36fcdb47b695f2685b1ad41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameProgressManager
-  nightDuration: 400
-  dayDuration: 250
+  nightDuration: 20
+  dayDuration: 30
   dawnFraction: 0.25
   timeOfDayMusic:
     idInternal: 0

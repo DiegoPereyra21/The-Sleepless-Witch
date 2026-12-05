@@ -54,6 +54,25 @@ public class DayTransition : MonoBehaviour
     private Label inventoryValue;
     private Label sanityValue;
 
+    // Sol y luna: el que estaba se va cerrando los ojos y el otro llega abriéndolos
+    private const float SkyFadeOut = 2.5f; // el fondo negro se va de a poco
+    private const float SkyDuration = 6.5f;
+    private const float SkyHoldStart = 0.8f;
+    private const float SkyHoldEnd = 0.9f;
+    private const float MoonAspect = 1428f / 1485f;
+    private const float SunAspect = 1429f / 1457f;
+    private const int SkyFrames = 4;
+
+    private VisualElement skyStage;
+    private VisualElement skySpacer;
+    private VisualElement skyBodyOut;
+    private VisualElement skyBodyIn;
+    private VisualElement transitionIcons;
+    private Texture2D[] moonFrames;
+    private Texture2D[] sunFrames;
+    private bool skyRunning;
+    private GameProgressManager subscribedProgress;
+
     private void Awake()
     {
         current = this;
@@ -70,6 +89,11 @@ public class DayTransition : MonoBehaviour
         sanityValue = root.Q<Label>("SanityValue");
 
         inventoryItemContainer = root.Q<VisualElement>("Item2");
+        transitionIcons = root.Q<VisualElement>("TransitionIcons");
+        skyStage = root.Q<VisualElement>("SkyStage");
+        skySpacer = root.Q<VisualElement>("SkySpacer");
+        skyBodyOut = root.Q<VisualElement>("SkyBodyOut");
+        skyBodyIn = root.Q<VisualElement>("SkyBodyIn");
 
         winScreen = root.Q<VisualElement>("WinScreen");
         winLabel = root.Q<Label>("WinLabel");
@@ -89,6 +113,26 @@ public class DayTransition : MonoBehaviour
 
         transitionPanel.style.display = DisplayStyle.None;
         transitionPanel.style.opacity = 0f;
+    }
+
+    private void Start()
+    {
+        subscribedProgress = GameProgressManager.Instance;
+        if (subscribedProgress != null) subscribedProgress.OnDawnBroke += HandleDawn;
+    }
+
+    private void OnDestroy()
+    {
+        if (subscribedProgress != null) subscribedProgress.OnDawnBroke -= HandleDawn;
+        if (current == this) current = null;
+    }
+
+    // Al amanecer sale la luna y llega el sol. El tutorial cierra con su propia pantalla
+    private void HandleDawn()
+    {
+        if (TutorialModeFlag.IsActive || endingPlaying) return;
+
+        PlayDayIntro(GameProgressManager.Instance.CurrentDay);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -247,6 +291,19 @@ public class DayTransition : MonoBehaviour
 
         SetHudVisible(false);
 
+        // Con el sol y la luna el cartel se ordena distinto; de día no lleva los datos
+        bool toNight = GameProgressManager.Instance.IsNightActive;
+        bool sky = !TutorialModeFlag.IsActive && LoadSkyFrames();
+        bool showStats = TutorialModeFlag.IsActive || toNight;
+
+        transitionPanel.EnableInClassList("sky-mode", sky);
+        transitionIcons.style.display = showStats ? DisplayStyle.Flex : DisplayStyle.None;
+        transitionIcons.style.top = sky ? new StyleLength(StyleKeyword.Auto) : new StyleLength(150f);
+        skySpacer.style.height = 540f;
+        // Con los datos debajo del astro hay que achicarlos para que entren en la pantalla
+        transitionIcons.style.transformOrigin = new TransformOrigin(Length.Percent(50f), Length.Percent(100f));
+        transitionIcons.style.scale = sky && showStats ? new Scale(new Vector3(0.62f, 0.62f, 1f)) : new StyleScale(StyleKeyword.Null);
+
         if (TutorialModeFlag.IsActive)
         {
             dayTitle.text = GameText.Pick("Tutorial completo", "Tutorial complete");
@@ -281,6 +338,8 @@ public class DayTransition : MonoBehaviour
         transitionPanel.style.opacity = 0f;
         if (catPage) transitionPanel.BringToFront();
 
+        if (sky) StartCoroutine(PlaySky(toNight, showStats));
+
         yield return Fade(0f, 1f);
 
         if (catPage)
@@ -291,20 +350,127 @@ public class DayTransition : MonoBehaviour
 
         Coroutine breathingCoroutine = StartCoroutine(BreatheSubtitle());
         yield return new WaitForSecondsRealtime(textDuration);
+        while (skyRunning) yield return null;
         StopCoroutine(breathingCoroutine);
         daySubtitle.RemoveFromClassList("breathing");
 
         onComplete?.Invoke();
         IntroTextShown?.Invoke();
 
-        yield return Fade(1f, 0f);
+        yield return Fade(1f, 0f, sky ? SkyFadeOut : fadeDuration);
 
         transitionPanel.style.display = DisplayStyle.None;
+        transitionPanel.RemoveFromClassList("sky-mode");
 
         SetHudVisible(true);
 
         ResumeGame();
         transitionCoroutine = null;
+    }
+
+    // Las ocho imágenes de los ojos (1 cerrados, 4 abiertos); sin ellas el cartel sale como siempre
+    private bool LoadSkyFrames()
+    {
+        if (skyStage == null || skySpacer == null || skyBodyOut == null || skyBodyIn == null || transitionIcons == null)
+            return false;
+
+        if (moonFrames == null)
+        {
+            Texture2D[] moon = new Texture2D[SkyFrames + 1];
+            Texture2D[] sun = new Texture2D[SkyFrames + 1];
+            for (int i = 1; i <= SkyFrames; i++)
+            {
+                moon[i] = Resources.Load<Texture2D>("Icons/luna_" + i);
+                sun[i] = Resources.Load<Texture2D>("Icons/sol_" + i);
+                if (moon[i] == null || sun[i] == null) return false;
+            }
+
+            moonFrames = moon;
+            sunFrames = sun;
+        }
+
+        return true;
+    }
+
+    // Se va el que estaba al centro, hacia abajo a la izquierda, cerrando los ojos;
+    // llega el otro desde abajo a la derecha, abriéndolos hasta quedar en el centro
+    private IEnumerator PlaySky(bool toNight, bool withStats)
+    {
+        skyRunning = true;
+        skyBodyOut.style.opacity = 0f;
+        skyBodyIn.style.opacity = 0f;
+
+        // Unos cuadros para que el cartel termine de acomodarse y se sepa dónde queda el centro
+        for (int i = 0; i < 10; i++)
+        {
+            yield return null;
+            if (skySpacer.layout.height > 1f && skyStage.layout.width > 1f) break;
+        }
+
+        bool laidOut = skySpacer.layout.height > 1f && skyStage.layout.width > 1f;
+        Rect stage = laidOut ? skyStage.layout : new Rect(0f, 0f, 1920f, 1080f);
+        Vector2 center = laidOut ? skyStage.WorldToLocal(skySpacer.worldBound.center) : new Vector2(stage.width * 0.5f, stage.height * 0.6f);
+        float height = laidOut ? skySpacer.layout.height * 0.92f : 320f;
+        Texture2D[] outFrames = toNight ? sunFrames : moonFrames;
+        Texture2D[] inFrames = toNight ? moonFrames : sunFrames;
+        float outAspect = toNight ? SunAspect : MoonAspect;
+        float inAspect = toNight ? MoonAspect : SunAspect;
+
+        Vector2 reach = new Vector2(stage.width * 0.40f, stage.height * 0.20f);
+        Vector2 outEnd = center + new Vector2(-reach.x, reach.y);
+        Vector2 outControl = center + new Vector2(-reach.x * 0.8f, 0f);
+        Vector2 inStart = center + new Vector2(reach.x, reach.y);
+        Vector2 inControl = center + new Vector2(reach.x * 0.8f, 0f);
+
+        float moveTime = SkyDuration - SkyHoldStart - SkyHoldEnd;
+        float elapsed = 0f;
+
+        while (elapsed < SkyDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float p = Mathf.Clamp01((elapsed - SkyHoldStart) / moveTime);
+            float eased = Mathf.SmoothStep(0f, 1f, p);
+
+            // El que sale: del centro hacia abajo a la izquierda, ojos de 4 a 1
+            int outFrame = elapsed < SkyHoldStart ? SkyFrames : (p < 0.2f ? 2 : 1); // abierto, y al irse solo los cierra (2 y 1)
+            PlaceSkyBody(skyBodyOut, outFrames[outFrame], outAspect, height,
+                Bezier(center, outControl, outEnd, eased),
+                Mathf.Lerp(1f, 0.7f, eased), Mathf.Lerp(0f, -18f, eased),
+                1f - Mathf.SmoothStep(0f, 1f, (p - 0.5f) / 0.5f));
+
+            // El que llega: de abajo a la derecha al centro, ojos de 1 a 4
+            int inFrame = p < 0.6f ? 1 : Mathf.Clamp(2 + Mathf.FloorToInt((p - 0.6f) / 0.4f * 3f), 2, SkyFrames); // cerrados el 60 %, los ojos se abren en el último 40 %
+            PlaceSkyBody(skyBodyIn, inFrames[inFrame], inAspect, height,
+                Bezier(inStart, inControl, center, eased),
+                Mathf.Lerp(0.7f, 1f, eased), Mathf.Lerp(18f, 0f, eased),
+                Mathf.SmoothStep(0f, 1f, p / 0.4f));
+
+            yield return null;
+        }
+
+        PlaceSkyBody(skyBodyOut, outFrames[1], outAspect, height, outEnd, 0.7f, -18f, 0f);
+        PlaceSkyBody(skyBodyIn, inFrames[SkyFrames], inAspect, height, center, 1f, 0f, 1f);
+        skyRunning = false;
+    }
+
+    private static Vector2 Bezier(Vector2 a, Vector2 control, Vector2 b, float t)
+    {
+        float u = 1f - t;
+        return u * u * a + 2f * u * t * control + t * t * b;
+    }
+
+    private static void PlaceSkyBody(VisualElement body, Texture2D frame, float aspect, float height,
+        Vector2 center, float scale, float degrees, float opacity)
+    {
+        float width = height * aspect;
+        body.style.backgroundImage = new StyleBackground(frame);
+        body.style.width = width;
+        body.style.height = height;
+        body.style.left = center.x - width * 0.5f;
+        body.style.top = center.y - height * 0.5f;
+        body.style.scale = new Scale(new Vector3(scale, scale, 1f));
+        body.style.rotate = new Rotate(new Angle(degrees, AngleUnit.Degree));
+        body.style.opacity = opacity;
     }
 
     // Resalta en naranja lo importante de la historia
@@ -464,15 +630,16 @@ public class DayTransition : MonoBehaviour
         Time.timeScale = previousTimeScale;
     }
 
-    private IEnumerator Fade(float from, float to)
+    private IEnumerator Fade(float from, float to, float duration = -1f)
     {
+        if (duration < 0f) duration = fadeDuration;
         float elapsed = 0f;
 
-        while (elapsed < fadeDuration)
+        while (elapsed < duration)
         {
             elapsed += Time.unscaledDeltaTime;
 
-            float t = Mathf.Clamp01(elapsed / fadeDuration);
+            float t = Mathf.Clamp01(elapsed / duration);
 
             transitionPanel.style.opacity =
                 Mathf.Lerp(from, to, t);

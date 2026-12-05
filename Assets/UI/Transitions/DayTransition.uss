@@ -50,6 +50,55 @@
     translate: 0 3px;
 }
 
+/* sol y luna: el título arriba y el astro en el centro */
+.sky-stage {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: none;
+}
+
+.sky-body {
+    position: absolute;
+    opacity: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.sky-spacer {
+    display: none;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.day-transition-panel.sky-mode {
+    justify-content: flex-start;
+    padding-top: 20px;
+    background-color: rgb(0, 0, 0);
+}
+
+.day-transition-panel.sky-mode .sky-stage {
+    display: flex;
+}
+
+.day-transition-panel.sky-mode .sky-spacer {
+    display: flex;
+}
+
+/* el subtítulo pegado al título y los datos abajo, sin estorbar */
+.day-transition-panel.sky-mode .day-transition-subtitle {
+    margin-top: -55px;
+}
+
+.day-transition-panel.sky-mode .transition-icons {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    flex-grow: 0;
+}
+
 /* iconos */
 .transition-icons {
     flex-direction: row;
