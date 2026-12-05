@@ -270,7 +270,7 @@ public class DayTransition : MonoBehaviour
         {
             winScreen.style.display = DisplayStyle.Flex;
             winScreen.style.opacity = 0f;
-            winLabel.style.fontSize = 44;
+            winLabel.style.fontSize = 74;
             winLabel.text = "";
 
             yield return FadeElement(winScreen, 0f, 1f);
@@ -325,7 +325,7 @@ public class DayTransition : MonoBehaviour
         // Arranca ya en negro: así no se ve la casa un instante antes del texto
         winScreen.style.display = DisplayStyle.Flex;
         winScreen.style.opacity = 1f;
-        winLabel.style.fontSize = 56;
+        winLabel.style.fontSize = 64;
         winLabel.text = "";
 
         // Mientras la pantalla de carga sigue arriba no corre la historia
@@ -342,7 +342,7 @@ public class DayTransition : MonoBehaviour
                 $"Había una vez, en las profundidades del {Hl("bosque encantado")}, una bruja muy {Hl("despistada")}. Ahora sus dificultades para dormir eran lo que más le preocupaba.",
                 $"Once upon a time, in the depths of the {Hl("enchanted forest")}, there lived a very {Hl("absent-minded")} witch. Now her trouble sleeping was what worried her most."),
             GameText.Pick(
-                $"\"Anoche tomé mi última {Hl("poción de sueño pesado")}.\" Exclamaba ella frustrada, ya que su receta especial era lo único que la ayudaba a dormir.",
+                $"\"Anoche tomé mi ultima {Hl("poción de sueño pesado")}.\" Exclamaba ella frustada, ya que su receta especial era lo único que a dormir la ayudaba.",
                 $"\"Last night I drank my last {Hl("Deep Sleep Potion")}.\" she cried, frustrated, since her special recipe was the only thing that helped her sleep."),
             GameText.Pick(
                 $"\"Ya envié a {Hl("Faelim")} a encargar el ingrediente que faltaba, pero llegará en {Hl(days + " días")}. Debería ponerme a preparar pedidos para ganar oro\", pensó cansada mientras se acostaba.",
@@ -392,7 +392,7 @@ public class DayTransition : MonoBehaviour
             winLabel.style.opacity = 0f;
             yield return FadeElement(winLabel, 0f, 1f);
 
-            yield return new WaitForSecondsRealtime(1.2f);
+            yield return new WaitForSecondsRealtime(0.8f);
             hint.style.opacity = 1f;
 
             while (!AnyInputPressed())
@@ -506,7 +506,7 @@ public class DayTransition : MonoBehaviour
 
         winScreen.style.display = DisplayStyle.Flex;
         winScreen.style.opacity = 0f;
-        winLabel.style.fontSize = 56;
+        winLabel.style.fontSize = 64;
         winLabel.text = "";
 
         yield return FadeElement(winScreen, 0f, 1f);
@@ -611,7 +611,7 @@ public class DayTransition : MonoBehaviour
 
         winScreen.style.display = DisplayStyle.Flex;
         winScreen.style.opacity = 0f;
-        winLabel.style.fontSize = 56;
+        winLabel.style.fontSize = 64;
         winLabel.text = "";
 
         yield return FadeElement(winScreen, 0f, 1f);

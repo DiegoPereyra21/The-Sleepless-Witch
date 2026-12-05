@@ -18,7 +18,7 @@ public class IntroSequence : MonoBehaviour
     [SerializeField] private string continuePrompt = "Presioná E para continuar";
     [SerializeField] private string finishPrompt = "Presioná E para comenzar la historia";
     [SerializeField] private float fadeDuration = 0.5f;
-    [SerializeField] private float typewriterSpeed = 60f;
+    [SerializeField] private float textFadeDuration = 0.9f;
 
     private VisualElement root;
     private VisualElement background;
@@ -128,38 +128,22 @@ public class IntroSequence : MonoBehaviour
         fadeOverlay.style.opacity = to;
     }
 
+    // El texto aparece entero con un fundido suave
     private IEnumerator TypeText(string fullText, bool isLastSlide)
     {
         isTyping = true;
-        textLabel.text = "";
+        textLabel.text = fullText;
+        textLabel.style.opacity = 0f;
 
-        float secondsPerChar = 1f / typewriterSpeed;
-        float timer = 0f;
-        int shown = 0;
-
-        while (shown < fullText.Length)
+        float elapsed = 0f;
+        while (elapsed < textFadeDuration)
         {
-            timer += Time.deltaTime;
-
-            while (timer >= secondsPerChar && shown < fullText.Length)
-            {
-                timer -= secondsPerChar;
-                shown++;
-
-                // Las etiquetas de color no se escriben de a letra: se saltan enteras
-                while (shown < fullText.Length && fullText[shown - 1] == '<')
-                {
-                    int close = fullText.IndexOf('>', shown);
-                    if (close < 0) break;
-                    shown = close + 1;
-                }
-
-                textLabel.text = fullText.Substring(0, shown);
-            }
-
+            elapsed += Time.deltaTime;
+            textLabel.style.opacity = Mathf.Clamp01(elapsed / textFadeDuration);
             yield return null;
         }
 
+        textLabel.style.opacity = 1f;
         isTyping = false;
         promptLabel.text = isLastSlide ? finishPrompt : continuePrompt;
         promptLabel.style.display = DisplayStyle.Flex;
@@ -171,6 +155,7 @@ public class IntroSequence : MonoBehaviour
 
         bool isLastSlide = currentIndex == slides.Length - 1;
         textLabel.text = slides[currentIndex].text;
+        textLabel.style.opacity = 1f;
         isTyping = false;
 
         promptLabel.text = isLastSlide ? finishPrompt : continuePrompt;

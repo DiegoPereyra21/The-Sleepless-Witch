@@ -198,7 +198,7 @@ MonoBehaviour:
   - backgroundImage: {fileID: 2800000, guid: cb0316811ae8d1e48946533f71943d2f, type: 3}
     text: "Hab\xEDa una vez, en las profundidades del bosque encantado, una bruja muy <color=#F2A33A>despistada</color>. Ahora sus dificultades para dormir eran lo que m\xE1s le preocupaba."
   - backgroundImage: {fileID: 2800000, guid: cb0316811ae8d1e48946533f71943d2f, type: 3}
-    text: "\"Anoche tom\xE9 mi \xFAltima <color=#F2A33A>poci\xF3n de sue\xF1o pesado</color>.\" Exclamaba ella frustrada, ya que su receta especial era lo \xFAnico que la ayudaba a dormir."
+    text: "\"Anoche tom\xE9 mi ultima <color=#F2A33A>poci\xF3n de sue\xF1o pesado</color>.\" Exclamaba ella frustada, ya que su receta especial era lo \xFAnico que a dormir la ayudaba."
   - backgroundImage: {fileID: 2800000, guid: cb0316811ae8d1e48946533f71943d2f, type: 3}
     text: "\"Ya envi\xE9 a <color=#F2A33A>Faelim</color> a encargar el ingrediente que faltaba, pero llegar\xE1 en <color=#F2A33A>5 d\xEDas</color>. Deber\xEDa ponerme a preparar pedidos para ganar oro\", pens\xF3 cansada mientras se acostaba."
   - backgroundImage: {fileID: 2800000, guid: cb0316811ae8d1e48946533f71943d2f, type: 3}
@@ -208,7 +208,6 @@ MonoBehaviour:
   continuePrompt: "Presion\xE1 E para continuar"
   finishPrompt: "Presion\xE1 E para comenzar la historia"
   fadeDuration: 0.5
-  typewriterSpeed: 60
 --- !u!114 &594691659
 MonoBehaviour:
   m_ObjectHideFlags: 0
