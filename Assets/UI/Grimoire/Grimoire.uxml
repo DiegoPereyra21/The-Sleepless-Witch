@@ -19,7 +19,7 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="QuickAccessTabs" class="quick-access-tabs" style="-unity-text-align: upper-left; justify-content: flex-start; align-items: auto; flex-shrink: 1; flex-grow: 0; top: 108px; right: 38px;">
-            <ui:Button name="StartTab" text="Inicio" class="quick-tab start-tab"/>
+            <ui:Button name="StartTab" text="Inicio" class="quick-tab start-tab" style="padding-top: 10px; padding-left: 10px; padding-bottom: 10px; padding-right: 10px;"/>
             <ui:Button name="IngredientsTab" text="Ingredientes" class="quick-tab ingredients-tab"/>
             <ui:Button name="PotionsTab" text="Pociones" class="quick-tab potions-tab"/>
             <ui:Button name="NotesTab" text="Notas" class="quick-tab notes-tab" style="display: none;"/>
